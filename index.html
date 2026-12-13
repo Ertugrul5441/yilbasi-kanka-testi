@@ -608,6 +608,54 @@
             gap: 8px;
             padding: 3px 0;
         }
+        .demo-tag {
+            display: inline-block;
+            background: rgba(148, 163, 184, 0.22);
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            color: #cbd5e1;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 999px;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+        .btn-danger-sm {
+            background: rgba(239, 68, 68, 0.18);
+            border: 1px solid rgba(248, 113, 113, 0.45);
+            color: #fecaca;
+            padding: 5px 9px;
+            font-size: 11.5px;
+            border-radius: 10px;
+            font-weight: 800;
+            transition: all 0.2s;
+        }
+        .btn-danger-sm:hover { background: rgba(239, 68, 68, 0.35); color: #fff; }
+        .btn-danger-sm.confirming {
+            background: #dc2626;
+            border-color: #fef08a;
+            color: #fff;
+        }
+        .cloud-panel {
+            background: rgba(15, 29, 48, 0.72);
+            border: 1.5px solid rgba(56, 189, 248, 0.38);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 14px;
+            font-size: 12.5px;
+            color: #cbd5e1;
+        }
+        .cloud-panel summary {
+            cursor: pointer;
+            font-weight: 800;
+            color: #7dd3fc;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .cloud-panel summary::-webkit-details-marker { display: none; }
 
         #toast-container {
             position: fixed;
@@ -774,11 +822,30 @@
                 <button id="btn-preview-friend" class="btn btn-ghost btn-sm" type="button">👀 Önizle (Skor Kaydetmez)</button>
             </div>
 
+            <!-- Çoklu Cihaz Bulut Bağlantısı (GitHub Pages / Harici Barındırma İçin) -->
+            <details id="cloud-setup-panel" class="cloud-panel">
+                <summary>
+                    <span>☁️ Çoklu Cihaz Bulut Bağlantısı (Farklı Telefonlardan Canlı Skor)</span>
+                    <span id="cloud-summary-badge" class="badge-pill" style="font-size:11px;">Ayarla</span>
+                </summary>
+                <div style="margin-top:10px; line-height:1.5;">
+                    <p style="margin-bottom:8px;">
+                        GitHub Pages gibi statik sitelerde farklı telefonlardan çözen arkadaşlarının skorlarını anında görmek için ücretsiz <strong>Firebase Realtime Database</strong> adresini buraya yapıştırabilirsin. Kaydettiğinde paylaştığın linke otomatik eklenir!
+                    </p>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <input id="input-cloud-db-url" class="text-input" type="url" placeholder="https://projen-default-rtdb.europe-west1.firebasedatabase.app" style="flex:1; min-width:200px; padding:10px 12px; font-size:13px;">
+                        <button id="btn-save-cloud-url" class="btn btn-green btn-sm" type="button">💾 Bağla</button>
+                        <button id="btn-clear-cloud-url" class="btn btn-ghost btn-sm" type="button">Temizle</button>
+                    </div>
+                </div>
+            </details>
+
             <!-- Noel Baba'nın 10 Evlik Dostluk Köyü -->
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                 <h3 style="font-size:17px; color:#fde68a;">🏡 Noel Baba'nın 10 Evlik Dostluk Köyü</h3>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
                     <button id="btn-share-add-sample" class="btn btn-ghost btn-sm" type="button">✨ Örnek Arkadaş Ekle</button>
+                    <button id="btn-share-clear-samples" class="btn btn-ghost btn-sm" type="button">🧹 Örnekleri Sil</button>
                     <button id="btn-share-download-png" class="btn btn-gold btn-sm" type="button">📸 Sahneyi İndir (PNG)</button>
                 </div>
             </div>
@@ -788,7 +855,10 @@
             <div class="leaderboard-box">
                 <div class="lb-header">
                     <h3 style="font-size:16px; color:#fde68a;">🏆 Canlı Dostluk Sıralaması (Kim Ne Yaptı?)</h3>
-                    <span id="share-lb-status" class="lb-status">🟢 Canlı</span>
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <button id="btn-share-refresh-lb" class="btn btn-ghost btn-sm" type="button" style="padding:4px 10px; font-size:11.5px;">🔄 Skorları Yenile</button>
+                        <span id="share-lb-status" class="lb-status">🟡 Yerel Mod</span>
+                    </div>
                 </div>
                 <div id="share-leaderboard-list"></div>
             </div>
@@ -858,6 +928,7 @@
                 <h3 style="font-size:16px; color:#fde68a;">🏡 Noel Baba'nın 10 Evlik Köyündeki Evin</h3>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
                     <button id="btn-res-add-sample" class="btn btn-ghost btn-sm" type="button">✨ Örnek Arkadaş Ekle</button>
+                    <button id="btn-res-clear-samples" class="btn btn-ghost btn-sm" type="button">🧹 Örnekleri Sil</button>
                     <button id="btn-res-download-png" class="btn btn-gold btn-sm" type="button">📸 Sahneyi İndir (PNG)</button>
                 </div>
             </div>
@@ -867,7 +938,10 @@
             <div class="leaderboard-box" style="margin-bottom:16px;">
                 <div class="lb-header">
                     <h3 style="font-size:16px; color:#fde68a;">🏆 Canlı Dostluk Sıralaması</h3>
-                    <span id="res-lb-status" class="lb-status">🟢 Canlı</span>
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <button id="btn-res-refresh-lb" class="btn btn-ghost btn-sm" type="button" style="padding:4px 10px; font-size:11.5px;">🔄 Skorları Yenile</button>
+                        <span id="res-lb-status" class="lb-status">🟡 Yerel Mod</span>
+                    </div>
                 </div>
                 <div id="result-leaderboard-list"></div>
             </div>
@@ -895,7 +969,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const CloudDB = {
             ready: false,
@@ -942,8 +1016,20 @@
                         s: Number(entry.s) || 0,
                         g: JSON.stringify(entry.g || []),
                         t: Number(entry.t) || Date.now(),
+                        isDemo: Boolean(entry.isDemo),
                         uid: this.user.uid
                     });
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            },
+
+            async deleteScore(docId) {
+                if (!this.ready || !this.user || !this.db || !docId) return false;
+                try {
+                    const dRef = doc(this.db, 'artifacts', this.appId, 'public', 'data', 'yilbasi_scores', docId);
+                    await deleteDoc(dRef);
                     return true;
                 } catch (e) {
                     return false;
@@ -963,10 +1049,12 @@
                                 let guesses = [];
                                 try { guesses = JSON.parse(data.g || '[]'); } catch (err) {}
                                 items.push({
+                                    docId: d.id,
                                     n: data.n || 'Misafir',
                                     s: Math.max(0, Math.min(10, Number(data.s) || 0)),
                                     g: guesses,
                                     t: Number(data.t) || 0,
+                                    isDemo: Boolean(data.isDemo),
                                     uid: data.uid || ''
                                 });
                             }
@@ -993,6 +1081,9 @@
     <script>
     (function () {
         'use strict';
+
+        // İstersen kendi Firebase Realtime Database URL'ini buraya doğrudan yazabilirsin:
+        const CUSTOM_FIREBASE_DB_URL = "";
 
         /* =========================================================
            1. WEB AUDIO API: SÖZSÜZ YILBAŞI MÜZİĞİ & SES EFEKTLERİ
@@ -1297,8 +1388,100 @@
         }
 
         /* =========================================================
-           3. SAHNE YARDIMCILARI (CANLILAR, EŞYALAR & ARKA PLANLAR)
+           3. SAHNE YARDIMCILARI (GÖKYÜZÜ, İÇ MEKAN, CANLILAR & DÜKKANLAR)
            ========================================================= */
+        function drawSkyBackdrop(mode = 'night', uid = 'sky') {
+            if (mode === 'day') {
+                return `
+                    <defs>
+                        <linearGradient id="sg_${uid}" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#0284c7"/>
+                            <stop offset="55%" stop-color="#38bdf8"/>
+                            <stop offset="100%" stop-color="#bae6fd"/>
+                        </linearGradient>
+                        <radialGradient id="sun_${uid}" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#fef9c3"/>
+                            <stop offset="45%" stop-color="#fde047" stop-opacity="0.85"/>
+                            <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <rect width="320" height="190" fill="url(#sg_${uid})"/>
+                    <!-- Parlayan Güneş & Işınlar -->
+                    <circle cx="268" cy="36" r="38" fill="url(#sun_${uid})"/>
+                    <circle cx="268" cy="36" r="16" fill="#fef08a"/>
+                    <g stroke="#fef08a" stroke-width="1.6" opacity="0.55" stroke-linecap="round">
+                        <line x1="268" y1="8" x2="268" y2="15"/><line x1="268" y1="57" x2="268" y2="64"/>
+                        <line x1="240" y1="36" x2="247" y2="36"/><line x1="289" y1="36" x2="296" y2="36"/>
+                        <line x1="248" y1="16" x2="253" y2="21"/><line x1="283" y1="51" x2="288" y2="56"/>
+                    </g>
+                    <!-- Katmanlı Bulutlar & Uçan Kuşlar -->
+                    <g fill="#ffffff" opacity="0.85">
+                        <ellipse cx="64" cy="34" rx="22" ry="9"/><ellipse cx="78" cy="28" rx="16" ry="10"/><ellipse cx="48" cy="34" rx="14" ry="7"/>
+                        <ellipse cx="176" cy="46" rx="18" ry="7"/><ellipse cx="188" cy="42" rx="12" ry="8"/>
+                    </g>
+                    <path d="M122,28 Q126,23 130,28 Q134,23 138,28 M146,38 Q149,34 152,38 Q155,34 158,38" fill="none" stroke="#1e3a5f" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+                `;
+            }
+            if (mode === 'sunset') {
+                return `
+                    <defs>
+                        <linearGradient id="sg_${uid}" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#312e81"/>
+                            <stop offset="48%" stop-color="#be185d"/>
+                            <stop offset="100%" stop-color="#fb923c"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="320" height="190" fill="url(#sg_${uid})"/>
+                    <circle cx="160" cy="112" r="28" fill="#fde047" opacity="0.85"/>
+                    <g fill="#ffffff" opacity="0.7">
+                        <circle cx="38" cy="22" r="1.4"/><circle cx="94" cy="16" r="1.2"/><circle cx="242" cy="24" r="1.5"/><circle cx="286" cy="18" r="1.2"/>
+                    </g>
+                `;
+            }
+            // Gece Gökyüzü (Ay, Yıldızlar, Kuzey Işığı & Kar)
+            return `
+                <defs>
+                    <linearGradient id="sg_${uid}" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#050d1e"/>
+                        <stop offset="55%" stop-color="#0d2545"/>
+                        <stop offset="100%" stop-color="#1b3b63"/>
+                    </linearGradient>
+                    <radialGradient id="moon_${uid}" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#fef9c3" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <rect width="320" height="190" fill="url(#sg_${uid})"/>
+                <path d="M0,48 Q90,14 180,44 T320,30 L320,76 Q210,92 120,62 T0,82 Z" fill="#34d399" opacity="0.12"/>
+                <!-- Parlayan Hilal Ay -->
+                <circle cx="272" cy="34" r="28" fill="url(#moon_${uid})"/>
+                <circle cx="272" cy="34" r="13" fill="#fef08a"/>
+                <circle cx="278" cy="30" r="11" fill="#091a33"/>
+                <!-- Çok Boyutlu Yıldızlar -->
+                <g fill="#fef9c3">
+                    <circle cx="28" cy="22" r="1.8"/><circle cx="64" cy="40" r="1.1"/><circle cx="98" cy="18" r="2.1"/>
+                    <circle cx="144" cy="32" r="1.3"/><circle cx="188" cy="16" r="1.9"/><circle cx="222" cy="38" r="1.2"/>
+                    <circle cx="304" cy="54" r="1.5"/><circle cx="118" cy="48" r="1"/>
+                </g>
+            `;
+        }
+
+        function drawRoomInterior(wallTop = '#31233d', wallBot = '#21172b', floorCol = '#52382c', rugCol = '#881337') {
+            return `
+                <rect width="320" height="138" fill="${wallTop}"/>
+                <rect x="0" y="96" width="320" height="42" fill="${wallBot}" opacity="0.45"/>
+                <!-- Süpürgelik & Ahşap Parke Zemin -->
+                <rect x="0" y="132" width="320" height="6" fill="#78350f"/>
+                <rect x="0" y="138" width="320" height="52" fill="${floorCol}"/>
+                <g stroke="rgba(0,0,0,0.22)" stroke-width="1.2">
+                    <line x1="0" y1="152" x2="320" y2="152"/><line x1="0" y1="168" x2="320" y2="168"/>
+                    <line x1="64" y1="138" x2="48" y2="190"/><line x1="160" y1="138" x2="160" y2="190"/><line x1="256" y1="138" x2="272" y2="190"/>
+                </g>
+                <!-- Desenli Salon Halısı -->
+                <ellipse cx="160" cy="172" rx="126" ry="17" fill="${rugCol}" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5 3"/>
+            `;
+        }
+
         function drawSleepingCat(x, y, scale = 1, col = '#f59e0b') {
             return `
                 <g transform="translate(${x},${y}) scale(${scale})">
@@ -1401,26 +1584,32 @@
         }
 
         function drawSnowyWindow(x, y, w, h, mode = 'night') {
-            const bg = mode === 'morning' ? '#bae6fd' : (mode === 'rain' ? '#1e3a5f' : '#0c2742');
+            const bg = mode === 'morning' ? '#7dd3fc' : (mode === 'rain' ? '#1e3a5f' : '#091d36');
             const skyExtra = mode === 'morning'
-                ? `<circle cx="${x + w - 20}" cy="${y + 18}" r="11" fill="#fde047"/>`
-                : `<circle cx="${x + w - 18}" cy="${y + 18}" r="9" fill="#fef08a"/><circle cx="${x + w - 14}" cy="${y + 16}" r="7.5" fill="${bg}"/>`;
+                ? `<circle cx="${x + w - 18}" cy="${y + 18}" r="11" fill="#fde047"/><circle cx="${x + w - 18}" cy="${y + 18}" r="16" fill="#fef08a" opacity="0.3"/>`
+                : `<circle cx="${x + w - 18}" cy="${y + 18}" r="8.5" fill="#fef08a"/><circle cx="${x + w - 14}" cy="${y + 16}" r="7" fill="${bg}"/>
+                   <circle cx="${x + 14}" cy="${y + 14}" r="1.4" fill="#fef9c3"/><circle cx="${x + 30}" cy="${y + 22}" r="1.1" fill="#fef9c3"/><circle cx="${x + w/2}" cy="${y + 12}" r="1.5" fill="#fef9c3"/>`;
             const weather = mode === 'rain'
                 ? `<g stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round">
                        <line x1="${x+16}" y1="${y+16}" x2="${x+12}" y2="${y+30}"/><line x1="${x+42}" y1="${y+24}" x2="${x+38}" y2="${y+38}"/>
                        <line x1="${x+w-24}" y1="${y+32}" x2="${x+w-28}" y2="${y+46}"/>
                    </g>`
                 : `<g fill="#fff" opacity="0.85">
-                       <circle cx="${x+18}" cy="${y+20}" r="2"/><circle cx="${x+w/2}" cy="${y+32}" r="2.2"/><circle cx="${x+w-24}" cy="${y+44}" r="1.8"/>
+                       <circle cx="${x+18}" cy="${y+26}" r="1.8"/><circle cx="${x+w/2}" cy="${y+34}" r="2"/><circle cx="${x+w-24}" cy="${y+44}" r="1.6"/>
                    </g>`;
             return `
                 <g>
                     <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${bg}" stroke="#78350f" stroke-width="4.5"/>
                     ${skyExtra}
-                    <polygon points="${x+18},${y+h-2} ${x+30},${y+h-28} ${x+42},${y+h-2}" fill="#065f46"/>
+                    <path d="M${x+2},${y+h-2} Q${x+w*0.5},${y+h-16} ${x+w-2},${y+h-2} Z" fill="#e2e8f0"/>
+                    <polygon points="${x+14},${y+h-4} ${x+24},${y+h-26} ${x+34},${y+h-4}" fill="#065f46"/>
                     ${weather}
-                    <line x1="${x + w/2}" y1="${y}" x2="${x + w/2}" y2="${y + h}" stroke="#78350f" stroke-width="3.5"/>
-                    <line x1="${x}" y1="${y + h/2}" x2="${x + w}" y2="${y + h/2}" stroke="#78350f" stroke-width="3.5"/>
+                    <line x1="${x + w/2}" y1="${y}" x2="${x + w/2}" y2="${y + h}" stroke="#78350f" stroke-width="3.2"/>
+                    <line x1="${x}" y1="${y + h/2}" x2="${x + w}" y2="${y + h/2}" stroke="#78350f" stroke-width="3.2"/>
+                    <!-- Kumaş Perdeler -->
+                    <path d="M${x-5},${y-3} L${x+11},${y-3} Q${x+6},${y+h*0.5} ${x+12},${y+h+4} L${x-5},${y+h+4} Z" fill="#991b1b" opacity="0.88"/>
+                    <path d="M${x+w+5},${y-3} L${x+w-11},${y-3} Q${x+w-6},${y+h*0.5} ${x+w-12},${y+h+4} L${x+w+5},${y+h+4} Z" fill="#991b1b" opacity="0.88"/>
+                    <rect x="${x-7}" y="${y-5}" width="${w+14}" height="4" rx="2" fill="#d97706"/>
                 </g>
             `;
         }
@@ -1547,14 +1736,12 @@
             switch (sceneType) {
                 case 'tv_sofa':
                     content = `
-                        <rect width="320" height="190" fill="#2c2137"/>
-                        <rect x="0" y="136" width="320" height="54" fill="#47332b"/>
-                        <ellipse cx="160" cy="172" rx="125" ry="18" fill="#7f1d1d" stroke="#fbbf24" stroke-width="1.5"/>
-                        ${drawSnowyWindow(14, 12, 66, 52, 'night')}
-                        ${drawFramedArt(142, 16, 48, 30, 'mountain')}
+                        ${drawRoomInterior('#2c2137', '#1d1426', '#4a3329', '#7f1d1d')}
+                        ${drawSnowyWindow(14, 14, 68, 52, 'night')}
+                        ${drawFramedArt(136, 16, 48, 30, 'mountain')}
                         ${drawFloorLamp(258, 62)}
                         ${drawChristmasTree(292, 86, 0.85)}
-                        <!-- Geniş Ekran TV, Hoparlör & TV Ünitesi -->
+                        <!-- Geniş Ekran TV, Hoparlörler & TV Ünitesi -->
                         <rect x="14" y="76" width="102" height="60" rx="5" fill="#0f172a" stroke="#64748b" stroke-width="3"/>
                         <rect x="20" y="82" width="90" height="48" rx="3" fill="#0284c7" opacity="0.6"/>
                         <polygon points="58,96 76,106 58,116" fill="#fde047"/>
@@ -1575,14 +1762,14 @@
 
                 case 'family_dinner':
                     content = `
-                        <rect width="320" height="190" fill="#361f22"/>
-                        <rect x="0" y="140" width="320" height="50" fill="#4a2c20"/>
+                        ${drawRoomInterior('#3b2024', '#261316', '#4a2c20', '#7c2d12')}
                         ${drawSnowyWindow(14, 16, 68, 56, 'night')}
+                        ${drawFramedArt(96, 18, 42, 26, 'family')}
                         ${drawChristmasTree(286, 84, 0.85)}
                         <!-- Sıcak Avize -->
                         <line x1="160" y1="0" x2="160" y2="20" stroke="#fbbf24" stroke-width="2.5"/>
                         <path d="M132,26 Q160,14 188,26 Z" fill="#fbbf24"/>
-                        <circle cx="160" cy="28" r="16" fill="#fde047" opacity="0.22"/>
+                        <circle cx="160" cy="28" r="18" fill="#fde047" opacity="0.24"/>
                         <!-- Geyik Ailesi -->
                         ${renderDeerChar(charId, 86, 86, 0.84, { pose: 'sitting', expr: 'happy' })}
                         ${renderDeerChar('deer_kid', 160, 98, 0.68, { pose: 'sitting', expr: 'excited' })}
@@ -1676,14 +1863,14 @@
 
                 case 'market_shop':
                     content = `
-                        <rect width="320" height="190" fill="#0f233b"/>
+                        ${drawSkyBackdrop('day', uid)}
                         <rect x="0" y="146" width="320" height="44" fill="#cbd5e1"/>
                         <!-- Tabelalı MANAV / MARKET Dükkanı & Dış Meyve Kasaları -->
-                        ${drawShopfront(12, 22, 118, 124, 'MANAV & MARKET', 'market')}
-                        ${drawShopfront(224, 34, 86, 112, 'FIRIN 🥖', 'bakery')}
+                        ${drawShopfront(12, 26, 118, 120, 'MANAV & MARKET', 'market')}
+                        ${drawShopfront(224, 38, 86, 108, 'FIRIN 🥖', 'bakery')}
                         ${renderDeerChar(charId, 194, 96, 0.9, { pose: 'full', outfit: 'coat', expr: 'happy' })}
                         <!-- Metal Market Arabası -->
-                        <path d="M104,112 L168,112 L160,148 L112,148 Z" fill="rgba(226,232,240,0.28)" stroke="#334155" stroke-width="2.5"/>
+                        <path d="M104,112 L168,112 L160,148 L112,148 Z" fill="rgba(226,232,240,0.35)" stroke="#334155" stroke-width="2.5"/>
                         <circle cx="120" cy="158" r="7" fill="#0f172a"/><circle cx="152" cy="158" r="7" fill="#0f172a"/>
                         <circle cx="126" cy="108" r="9" fill="#10b981"/><rect x="138" y="96" width="16" height="18" rx="2" fill="#f59e0b"/>
                     `;
@@ -1691,11 +1878,11 @@
 
                 case 'shopping_street':
                     content = `
-                        <rect width="320" height="190" fill="#10253f"/>
+                        ${drawSkyBackdrop('sunset', uid)}
                         <rect x="0" y="144" width="320" height="46" fill="#cbd5e1"/>
                         <!-- Tabelalı BUTİK & KAHVECİ Dükkanları -->
-                        ${drawShopfront(10, 26, 108, 118, 'BUTİK ✨', 'boutique')}
-                        ${drawShopfront(208, 28, 102, 116, 'KAHVECİ ☕', 'cafe')}
+                        ${drawShopfront(10, 28, 108, 116, 'BUTİK ✨', 'boutique')}
+                        ${drawShopfront(208, 30, 102, 114, 'KAHVECİ ☕', 'cafe')}
                         <!-- Geyik & Renkli Alışveriş Poşetleri + Köpek -->
                         ${renderDeerChar(charId, 158, 94, 0.9, { pose: 'full', outfit: 'coat', expr: 'excited' })}
                         <rect x="116" y="122" width="20" height="24" rx="3" fill="#ef4444"/><rect x="180" y="124" width="20" height="22" rx="3" fill="#10b981"/>
@@ -1721,16 +1908,16 @@
 
                 case 'snow_walk':
                     content = `
-                        <rect width="320" height="190" fill="#0c2742"/>
+                        ${drawSkyBackdrop('night', uid)}
                         <ellipse cx="160" cy="182" rx="190" ry="42" fill="#e2e8f0"/>
                         <!-- Arka Planda KİTAPÇI Dükkanı, Sokak Lambası & Demir Kollu Park Bankı -->
-                        ${drawShopfront(212, 26, 94, 112, 'KİTAPÇI 📚', 'book')}
-                        <rect x="26" y="24" width="7" height="130" fill="#334155"/>
-                        <circle cx="30" cy="24" r="16" fill="#fef08a" opacity="0.35"/>
-                        <circle cx="30" cy="24" r="7" fill="#fde047"/>
+                        ${drawShopfront(212, 34, 94, 108, 'KİTAPÇI 📚', 'book')}
+                        <rect x="26" y="28" width="7" height="126" fill="#334155"/>
+                        <circle cx="30" cy="28" r="20" fill="#fef08a" opacity="0.35"/>
+                        <circle cx="30" cy="28" r="7" fill="#fde047"/>
                         ${drawParkBench(38, 118)}
                         ${drawRobinBird(48, 110, 0.78)}
-                        <circle cx="110" cy="26" r="2.5" fill="#fff"/><circle cx="180" cy="20" r="3" fill="#fff"/><circle cx="152" cy="44" r="2" fill="#fff"/>
+                        <circle cx="110" cy="26" r="2.2" fill="#fff"/><circle cx="180" cy="20" r="2.6" fill="#fff"/><circle cx="152" cy="44" r="1.8" fill="#fff"/>
                         ${renderDeerChar(charId, 146, 94, 0.9, { pose: 'full', outfit: 'coat', expr: 'happy' })}
                         ${drawCuteDog(204, 154, 0.9)}
                     `;
@@ -1738,9 +1925,11 @@
 
                 case 'mountain_cabin':
                     content = `
-                        <rect width="320" height="190" fill="#0b223b"/>
-                        <polygon points="0,148 92,36 184,148" fill="#1e3a5f"/>
-                        <polygon points="130,148 228,28 320,148" fill="#172f4d"/>
+                        ${drawSkyBackdrop('night', uid)}
+                        <polygon points="0,148 92,40 184,148" fill="#1e3a5f"/>
+                        <polygon points="74,62 92,40 110,62" fill="#f8fafc" opacity="0.85"/>
+                        <polygon points="130,148 228,32 320,148" fill="#172f4d"/>
+                        <polygon points="208,56 228,32 248,56" fill="#f8fafc" opacity="0.85"/>
                         <ellipse cx="160" cy="184" rx="190" ry="42" fill="#f1f5f9"/>
                         <!-- Ahşap Dağ Evi -->
                         <rect x="20" y="96" width="84" height="56" rx="3" fill="#78350f" stroke="#451a03" stroke-width="2"/>
@@ -1758,8 +1947,7 @@
 
                 case 'summer_beach':
                     content = `
-                        <rect width="320" height="190" fill="#38bdf8"/>
-                        <circle cx="270" cy="36" r="22" fill="#fde047"/>
+                        ${drawSkyBackdrop('day', uid)}
                         <!-- Deniz & Altın Kumsal -->
                         <rect x="0" y="96" width="320" height="44" fill="#0284c7"/>
                         <path d="M0,136 Q160,122 320,136 L320,190 L0,190 Z" fill="#fcd34d"/>
@@ -1768,8 +1956,6 @@
                         <path d="M64,54 Q30,42 18,62 M64,54 Q88,36 106,54 M64,54 Q46,24 26,34" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round"/>
                         <line x1="258" y1="84" x2="258" y2="152" stroke="#475569" stroke-width="4"/>
                         <path d="M214,88 Q258,52 302,88 Z" fill="#ef4444"/>
-                        <!-- Martılar & Güneş Gözlüklü Geyik -->
-                        <path d="M132,36 Q138,30 144,36 Q150,30 156,36" fill="none" stroke="#fff" stroke-width="2"/>
                         ${renderDeerChar(charId, 166, 98, 0.9, { pose: 'sitting', outfit: 'summer', shades: true, expr: 'happy' })}
                     `;
                     break;
@@ -1826,12 +2012,10 @@
 
                 case 'roadtrip_car':
                     content = `
-                        <rect width="320" height="190" fill="#0f2c42"/>
-                        <polygon points="0,148 76,38 154,148" fill="#1e3a5f"/>
-                        <polygon points="120,148 218,28 320,148" fill="#172f4d"/>
+                        ${drawSkyBackdrop('day', uid)}
+                        <polygon points="0,148 76,48 154,148" fill="#1e3a5f"/>
+                        <polygon points="120,148 218,38 320,148" fill="#172f4d"/>
                         <rect x="0" y="144" width="320" height="46" fill="#cbd5e1"/>
-                        <!-- Kuşlar & Karda İzleyen Tavşan -->
-                        <path d="M242,32 Q248,26 254,32 M262,42 Q268,36 274,42" fill="none" stroke="#e2e8f0" stroke-width="2"/>
                         ${drawSnowRabbit(286, 158, 0.85)}
                         <!-- Kırmızı Araba & Üstünde Bavul -->
                         <rect x="92" y="56" width="54" height="22" rx="4" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
@@ -1981,10 +2165,10 @@
 
                 case 'sport_active':
                     content = `
-                        <rect width="320" height="190" fill="#0f3a4a"/>
-                        <circle cx="52" cy="36" r="18" fill="#fde047"/>
+                        ${drawSkyBackdrop('day', uid)}
                         <path d="M0,152 Q160,124 320,152 L320,190 L0,190 Z" fill="#10b981"/>
                         <path d="M0,168 Q160,146 320,168 L320,190 L0,190 Z" fill="#cbd5e1"/>
+                        ${drawParkBench(16, 126)}
                         ${drawSquirrel(264, 152, 0.95)}
                         ${renderDeerChar(charId, 158, 92, 0.92, { pose: 'full', outfit: 'sport', expr: 'excited' })}
                     `;
@@ -2006,7 +2190,7 @@
                 case 'midnight_fireworks':
                 default:
                     content = `
-                        <rect width="320" height="190" fill="#081328"/>
+                        ${drawSkyBackdrop('night', uid)}
                         <!-- Şehir Silueti -->
                         <rect x="14" y="96" width="38" height="60" fill="#0f172a"/><rect x="60" y="78" width="44" height="78" fill="#1e293b"/>
                         <rect x="218" y="84" width="42" height="72" fill="#1e293b"/><rect x="268" y="102" width="38" height="54" fill="#0f172a"/>
@@ -2435,6 +2619,7 @@
         const STORAGE_QUIZ_KEY = 'yilbasi_v5_latest_quiz';
         const STORAGE_BOARD_PREFIX = 'yilbasi_v5_board_';
         const STORAGE_SOLVED_PREFIX = 'solved_quiz_';
+        const STORAGE_CLOUD_URL_KEY = 'yilbasi_v5_rtdb_url';
 
         const state = {
             creatorName: '',
@@ -2446,6 +2631,8 @@
             activeQuiz: null,
             activeQuizEncoded: '',
             liveScores: [],
+            rtdbUrl: '',
+            pollTimer: null,
 
             friendName: '',
             playStep: 0,
@@ -2456,6 +2643,89 @@
         };
 
         const $ = id => document.getElementById(id);
+
+        function sanitizeRtdbUrl(raw) {
+            const s = String(raw || '').trim().replace(/\/+$/, '');
+            if (!s) return '';
+            if (!/^https:\/\/[a-zA-Z0-9.-]+/.test(s)) return '';
+            return s;
+        }
+
+        function getActiveRtdbUrl() {
+            if (state.rtdbUrl) return state.rtdbUrl;
+            try {
+                const saved = localStorage.getItem(STORAGE_CLOUD_URL_KEY);
+                if (saved) return sanitizeRtdbUrl(saved);
+            } catch (e) {}
+            return sanitizeRtdbUrl(CUSTOM_FIREBASE_DB_URL);
+        }
+
+        function getRtdbKey(name) {
+            return String(name || 'misafir').toLowerCase().replace(/[^a-z0-9_-]/g, '_').slice(0, 40) || 'misafir';
+        }
+
+        const RestCloudDB = {
+            async fetchScores(quizId) {
+                const base = getActiveRtdbUrl();
+                if (!base || !quizId) return null;
+                try {
+                    const res = await fetch(`${base}/yilbasi_scores/${encodeURIComponent(quizId)}.json`, { cache: 'no-store' });
+                    if (!res.ok) return null;
+                    const data = await res.json();
+                    if (!data || typeof data !== 'object') return [];
+                    return Object.keys(data).map(k => {
+                        const v = data[k];
+                        if (!v || !v.n) return null;
+                        return {
+                            rtdbKey: k,
+                            n: String(v.n),
+                            s: Math.max(0, Math.min(10, Number(v.s) || 0)),
+                            g: Array.isArray(v.g) ? v.g : [],
+                            t: Number(v.t) || 0,
+                            isDemo: Boolean(v.isDemo)
+                        };
+                    }).filter(Boolean);
+                } catch (e) {
+                    return null;
+                }
+            },
+
+            async saveScore(quizId, entry) {
+                const base = getActiveRtdbUrl();
+                if (!base || !quizId || !entry || !entry.n) return false;
+                try {
+                    const key = getRtdbKey(entry.n);
+                    const res = await fetch(`${base}/yilbasi_scores/${encodeURIComponent(quizId)}/${encodeURIComponent(key)}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            n: entry.n,
+                            s: Number(entry.s) || 0,
+                            g: Array.isArray(entry.g) ? entry.g : [],
+                            t: Number(entry.t) || Date.now(),
+                            isDemo: Boolean(entry.isDemo)
+                        })
+                    });
+                    return res.ok;
+                } catch (e) {
+                    return false;
+                }
+            },
+
+            async deleteScore(quizId, name, rtdbKey) {
+                const base = getActiveRtdbUrl();
+                if (!base || !quizId) return false;
+                try {
+                    const key = rtdbKey || getRtdbKey(name);
+                    const res = await fetch(`${base}/yilbasi_scores/${encodeURIComponent(quizId)}/${encodeURIComponent(key)}.json`, {
+                        method: 'DELETE'
+                    });
+                    return res.ok;
+                } catch (e) {
+                    return false;
+                }
+            }
+        };
 
         function getBoard(quizId) {
             try {
@@ -2479,7 +2749,10 @@
                         n: item.n,
                         s: Math.max(0, Math.min(10, Number(item.s) || 0)),
                         g: Array.isArray(item.g) ? item.g : (prev && prev.g ? prev.g : []),
-                        t: Number(item.t) || Date.now()
+                        t: Number(item.t) || Date.now(),
+                        isDemo: Boolean(item.isDemo || (prev && prev.isDemo)),
+                        docId: item.docId || (prev && prev.docId) || '',
+                        rtdbKey: item.rtdbKey || (prev && prev.rtdbKey) || ''
                     });
                 }
             });
@@ -2497,12 +2770,60 @@
                 n: entry.n,
                 s: Math.max(0, Math.min(10, Number(entry.s) || 0)),
                 g: Array.isArray(entry.g) ? entry.g : [],
-                t: Number(entry.t) || Date.now()
+                t: Number(entry.t) || Date.now(),
+                isDemo: Boolean(entry.isDemo)
             };
             if (idx >= 0) list[idx] = item;
             else list.push(item);
             list.sort((a, b) => b.s - a.s || b.t - a.t);
             saveBoard(quizId, list);
+        }
+
+        async function deleteParticipant(quizId, item) {
+            if (!quizId || !item || !item.n) return;
+            // 1. Yerelden sil
+            const local = getBoard(quizId).filter(x => x.n.toLowerCase() !== item.n.toLowerCase());
+            saveBoard(quizId, local);
+
+            // 2. Canlı bellekten sil
+            state.liveScores = state.liveScores.filter(x => x.n.toLowerCase() !== item.n.toLowerCase());
+
+            // 3. Buluttan sil (Firestore ve/veya Firebase RTDB)
+            if (window.YilbasiCloudDB && window.YilbasiCloudDB.ready && item.docId) {
+                await window.YilbasiCloudDB.deleteScore(item.docId);
+            }
+            if (getActiveRtdbUrl()) {
+                await RestCloudDB.deleteScore(quizId, item.n, item.rtdbKey);
+            }
+
+            AudioEngine.chime();
+            refreshVisibleBoards();
+            showToast(`🗑️ ${item.n} sıralamadan silindi.`);
+        }
+
+        async function clearAllDemoParticipants(quizId) {
+            if (!quizId) return;
+            const merged = getMergedBoard(quizId);
+            const demos = merged.filter(x => x.isDemo);
+            if (demos.length === 0) {
+                showToast('Silinecek örnek arkadaş bulunamadı.');
+                return;
+            }
+            const local = getBoard(quizId).filter(x => !x.isDemo);
+            saveBoard(quizId, local);
+            state.liveScores = state.liveScores.filter(x => !x.isDemo);
+
+            for (const d of demos) {
+                if (window.YilbasiCloudDB && window.YilbasiCloudDB.ready && d.docId) {
+                    await window.YilbasiCloudDB.deleteScore(d.docId);
+                }
+                if (getActiveRtdbUrl()) {
+                    await RestCloudDB.deleteScore(quizId, d.n, d.rtdbKey);
+                }
+            }
+            AudioEngine.chime();
+            refreshVisibleBoards();
+            showToast(`🧹 ${demos.length} örnek arkadaş temizlendi!`);
         }
 
         function getSolvedRecord(quizId) {
@@ -2524,19 +2845,40 @@
         }
 
         function startLiveBoardSync(quizId) {
+            if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
             state.liveScores = [];
             const updateStatus = (text) => {
                 if ($('share-lb-status')) $('share-lb-status').textContent = text;
                 if ($('res-lb-status')) $('res-lb-status').textContent = text;
             };
+
+            const rtdb = getActiveRtdbUrl();
+            if ($('cloud-summary-badge')) {
+                $('cloud-summary-badge').textContent = (window.YilbasiCloudDB && window.YilbasiCloudDB.ready) || rtdb ? '🟢 Bağlı' : 'Ayarla';
+            }
+            if ($('input-cloud-db-url') && rtdb) {
+                $('input-cloud-db-url').value = rtdb;
+            }
+
             if (window.YilbasiCloudDB && window.YilbasiCloudDB.ready) {
-                updateStatus('🟢 Canlı Bulut Senkron');
+                updateStatus('🟢 Canlı Bulut Aktif');
                 window.YilbasiCloudDB.subscribeScores(quizId, (cloudItems) => {
                     state.liveScores = cloudItems;
                     refreshVisibleBoards();
                 });
+            } else if (rtdb) {
+                updateStatus('🟢 Canlı Bulut Aktif');
+                const poll = async () => {
+                    const items = await RestCloudDB.fetchScores(quizId);
+                    if (items !== null) {
+                        state.liveScores = items;
+                        refreshVisibleBoards();
+                    }
+                };
+                poll();
+                state.pollTimer = setInterval(poll, 8000);
             } else {
-                updateStatus('🟡 Yerel & Link Senkron');
+                updateStatus('🟡 Yerel Mod — Çoklu Cihaz İçin Bağla');
             }
         }
 
@@ -2812,13 +3154,14 @@
                         <div class="lb-left">
                             <span class="lb-rank">${idx + 1}</span>
                             <div>
-                                <div class="lb-name">🎅 ${escapeHtml(item.n)} ${isMe ? '<span style="color:#fde047; font-size:11px;">(Sen)</span>' : ''}</div>
+                                <div class="lb-name">🎅 ${escapeHtml(item.n)} ${isMe ? '<span style="color:#fde047; font-size:11px;">(Sen)</span>' : ''}${item.isDemo ? '<span class="demo-tag">Örnek</span>' : ''}</div>
                                 <div class="lb-house">${lvl.emoji} ${lvl.score}. Ev: ${lvl.name}${timeStr ? ' • ' + timeStr : ''}</div>
                             </div>
                         </div>
                         <div class="lb-right">
                             <span class="lb-score-pill">${item.s} / 10</span>
                             ${isCreatorView && hasGuesses ? '<button type="button" class="btn btn-ghost btn-sm btn-toggle-ans" style="padding:5px 9px; font-size:11.5px;">📋 Cevaplar</button>' : ''}
+                            ${(isCreatorView || item.isDemo) ? '<button type="button" class="btn-danger-sm btn-del-entry">🗑️ Sil</button>' : ''}
                         </div>
                     </div>
                     ${detailsHtml}
@@ -2833,6 +3176,26 @@
                             detBox.classList.toggle('hidden');
                         });
                     }
+                }
+
+                const delBtn = row.querySelector('.btn-del-entry');
+                if (delBtn) {
+                    delBtn.addEventListener('click', () => {
+                        if (item.isDemo || delBtn.dataset.confirm === '1') {
+                            deleteParticipant(state.activeQuiz.id, item);
+                        } else {
+                            delBtn.dataset.confirm = '1';
+                            delBtn.classList.add('confirming');
+                            delBtn.textContent = 'Emin misin? ✅';
+                            setTimeout(() => {
+                                if (delBtn && delBtn.isConnected) {
+                                    delBtn.dataset.confirm = '0';
+                                    delBtn.classList.remove('confirming');
+                                    delBtn.textContent = '🗑️ Sil';
+                                }
+                            }, 4000);
+                        }
+                    });
                 }
                 wrap.appendChild(row);
             });
@@ -2873,7 +3236,7 @@
                 { n: 'Kerem', s: 4 }, { n: 'Selin', s: 9 }, { n: 'Can', s: 2 }, { n: 'Deniz', s: 0 }
             ];
             const existing = getMergedBoard(state.activeQuiz.id);
-            const pick = samples[existing.length % samples.length];
+            const pick = { ...samples[existing.length % samples.length], isDemo: true, t: Date.now() };
             addFriendToBoard(state.activeQuiz.id, pick);
             AudioEngine.fanfare();
             refreshVisibleBoards();
@@ -3162,7 +3525,8 @@
                 n: state.friendName,
                 s: score,
                 g: state.friendGuesses.slice(),
-                t: Date.now()
+                t: Date.now(),
+                isDemo: false
             };
 
             if (!state.isPreview) {
@@ -3171,6 +3535,9 @@
                 if (window.YilbasiCloudDB && window.YilbasiCloudDB.ready) {
                     window.YilbasiCloudDB.saveScore(state.activeQuiz.id, entry);
                 }
+                if (getActiveRtdbUrl()) {
+                    RestCloudDB.saveScore(state.activeQuiz.id, entry);
+                }
             }
 
             startLiveBoardSync(state.activeQuiz.id);
@@ -3178,46 +3545,73 @@
             AudioEngine.fanfare();
             triggerFireworks(score >= 7 ? 7 : 4);
         }
+        function buildShareUrl(paramName = 'test') {
+            let url = `${getBaseUrl()}?${paramName}=${state.activeQuizEncoded}`;
+            const rtdb = getActiveRtdbUrl();
+            if (rtdb) url += `&db=${encodeURIComponent(rtdb)}`;
+            return url;
+        }
 
-        function renderResultScreen(alreadySolved = false, isPreview = false) {
-            const score = state.playScore;
-            const rank = getFriendshipRank(score);
+        $('btn-copy-link').addEventListener('click', () => {
+            AudioEngine.chime();
+            copyText(buildShareUrl('test'), 'Test linki kopyalandı! Arkadaşlarına gönder 🎁');
+        });
+        $('btn-copy-creator-link').addEventListener('click', () => {
+            AudioEngine.chime();
+            copyText(buildShareUrl('kurucu'), '👑 Kurucu Takip Linki kopyalandı! İstediğin zaman buradan skorları açabilirsin.');
+        });
+        $('btn-share-wa').addEventListener('click', () => {
+            AudioEngine.chime();
+            const url = buildShareUrl('test');
+            const msg = `🎄 Yılbaşı Özel Dostluk Testi! Bakalım beni (${state.activeQuiz.n}) ne kadar tanıyorsun? 10 görselli soruda tahmin et, Noel Baba'nın 10 Evlik Dostluk Köyü'nde hangi eve ulaştığını gör! 🏡🎅👇\n${url}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        });
+        $('btn-preview-friend').addEventListener('click', () => {
+            AudioEngine.chime();
+            openFriendIntro(state.activeQuiz, state.activeQuizEncoded, true);
+        });
 
-            $('already-solved-banner').classList.toggle('hidden', !alreadySolved);
-            $('preview-mode-banner').classList.toggle('hidden', !isPreview);
+        $('btn-save-cloud-url').addEventListener('click', () => {
+            const clean = sanitizeRtdbUrl($('input-cloud-db-url').value);
+            if (!clean) {
+                AudioEngine.wrong();
+                showToast('Geçerli bir https:// Firebase Realtime Database adresi gir!', true);
+                return;
+            }
+            state.rtdbUrl = clean;
+            try { localStorage.setItem(STORAGE_CLOUD_URL_KEY, clean); } catch (e) {}
+            AudioEngine.sparkle();
+            if (state.activeQuiz) startLiveBoardSync(state.activeQuiz.id);
+            showToast('☁️ Çoklu cihaz bulut bağlantısı aktif! Linki yeniden kopyalayıp paylaşabilirsin.');
+        });
+        $('btn-clear-cloud-url').addEventListener('click', () => {
+            state.rtdbUrl = '';
+            $('input-cloud-db-url').value = '';
+            try { localStorage.removeItem(STORAGE_CLOUD_URL_KEY); } catch (e) {}
+            if (state.activeQuiz) startLiveBoardSync(state.activeQuiz.id);
+            showToast('Bulut bağlantısı temizlendi.');
+        });
 
-            $('res-emoji').textContent = rank.emoji;
-            $('res-title').textContent = rank.title;
-            $('res-score').textContent = score;
-            $('res-percent').textContent = `(%${score * 10})`;
-            $('res-comment').textContent = rank.comment;
-            $('comp-owner-name').textContent = state.activeQuiz.n;
+        $('btn-share-add-sample').addEventListener('click', () => addSampleFriendAndRefresh('share-postcard-wrap'));
+        $('btn-share-clear-samples').addEventListener('click', () => state.activeQuiz && clearAllDemoParticipants(state.activeQuiz.id));
+        $('btn-share-download-png').addEventListener('click', () => downloadPostcardPNG('share-postcard-wrap'));
+        $('btn-share-refresh-lb').addEventListener('click', () => {
+            if (!state.activeQuiz) return;
+            AudioEngine.chime();
+            startLiveBoardSync(state.activeQuiz.id);
+            showToast('🔄 Skor tablosu yenilendi!');
+        });
 
-            renderPostcardInto('result-postcard-wrap', state.friendName);
-            renderLeaderboardInto('result-leaderboard-list', false, state.friendName);
-
-            const compList = $('comparison-list');
-            compList.innerHTML = '';
-            state.activeQuiz.q.forEach((qIdx, step) => {
-                const qObj = QUESTIONS[qIdx] || QUESTIONS[0];
-                const gIdx = state.friendGuesses[step];
-                const rIdx = state.activeQuiz.r[step];
-                const isOk = gIdx === rIdx;
-
-                const div = document.createElement('div');
-                div.className = 'comp-item ' + (isOk ? 'ok' : 'no');
-                div.innerHTML = `
-                    <div class="comp-q">
-                        <span>${step + 1}. ${escapeHtml(qObj.q)}</span>
-                        <span>${isOk ? '✅' : '❌'}</span>
-                    </div>
-                    <div class="comp-meta">
-                        <span>Senin tahminin: <strong style="color:${isOk ? '#6ee7b7' : '#fca5a5'};">${escapeHtml(qObj.opts[gIdx] ? qObj.opts[gIdx].text : '-')}</strong></span>
-                        ${!isOk ? `<span>${escapeHtml(state.activeQuiz.n)}'ın seçimi: <strong style="color:#fde68a;">${escapeHtml(qObj.opts[rIdx] ? qObj.opts[rIdx].text : '-')}</strong></span>` : ''}
-                    </div>
-                `;
-                compList.appendChild(div);
-            });
+        $('btn-start-friend-quiz').addEventListener('click', startFriendQuiz);
+        $('btn-res-add-sample').addEventListener('click', () => addSampleFriendAndRefresh('result-postcard-wrap'));
+        $('btn-res-clear-samples').addEventListener('click', () => state.activeQuiz && clearAllDemoParticipants(state.activeQuiz.id));
+        $('btn-res-download-png').addEventListener('click', () => downloadPostcardPNG('result-postcard-wrap'));
+        $('btn-res-refresh-lb').addEventListener('click', () => {
+            if (!state.activeQuiz) return;
+            AudioEngine.chime();
+            startLiveBoardSync(state.activeQuiz.id);
+            showToast('🔄 Skor tablosu yenilendi!');
+        });
 
             showScreen('screen-friend-result');
         }
@@ -3427,6 +3821,10 @@
 
             try {
                 const params = new URLSearchParams(window.location.search);
+                const dbParam = sanitizeRtdbUrl(params.get('db'));
+                if (dbParam) {
+                    state.rtdbUrl = dbParam;
+                }
                 const testParam = params.get('test');
                 const kurucuParam = params.get('kurucu');
                 const sonucParam = params.get('sonuc');
