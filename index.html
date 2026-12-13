@@ -15,7 +15,7 @@
             --bg-top: #0f2940;
             --bg-mid: #081828;
             --bg-bot: #040b14;
-            --card-bg: rgba(12, 26, 44, 0.82);
+            --card-bg: rgba(12, 26, 44, 0.84);
             --card-border: rgba(251, 191, 36, 0.30);
             --gold: #fbbf24;
             --gold-soft: #fde68a;
@@ -268,7 +268,7 @@
         }
         .text-input::placeholder { color: #64748b; }
 
-        /* 2 Özel Tam Vücut Karakter Seçici (Geyik Kadın & Geyik Adam) */
+        /* 2 Özel Tam Vücut Karakter Seçici */
         .avatar-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -314,7 +314,7 @@
         }
 
         /* =========================================================
-           5. 2x2 GÖRSELLİ ŞIK KARTLARI (TAM VÜCUT KARAKTER SAHNEDE)
+           5. 2x2 GÖRSELLİ ŞIK KARTLARI
            ========================================================= */
         .progress-track {
             width: 100%;
@@ -345,8 +345,8 @@
         }
 
         .visual-option-card {
-            background: rgba(15, 29, 48, 0.78);
-            border: 2px solid rgba(255, 255, 255, 0.14);
+            background: rgba(15, 29, 48, 0.82);
+            border: 2px solid rgba(255, 255, 255, 0.16);
             border-radius: 20px;
             overflow: hidden;
             display: flex;
@@ -359,7 +359,7 @@
         .visual-option-card:hover:not(:disabled) {
             border-color: var(--gold);
             transform: translateY(-3px);
-            box-shadow: 0 12px 26px rgba(251, 191, 36, 0.22);
+            box-shadow: 0 12px 26px rgba(251, 191, 36, 0.24);
         }
         .visual-option-card:active:not(:disabled) { transform: scale(0.98); }
 
@@ -369,8 +369,7 @@
             background: #0b192c;
             overflow: hidden;
             position: relative;
-            border-bottom: 1.5px solid rgba(251, 191, 36, 0.22);
-            box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
+            border-bottom: 1.5px solid rgba(251, 191, 36, 0.25);
         }
         .scene-frame svg {
             width: 100%;
@@ -384,8 +383,8 @@
             width: 26px;
             height: 26px;
             border-radius: 8px;
-            background: rgba(2, 6, 23, 0.78);
-            border: 1px solid rgba(251, 191, 36, 0.55);
+            background: rgba(2, 6, 23, 0.82);
+            border: 1px solid rgba(251, 191, 36, 0.6);
             color: var(--gold);
             font-family: 'Fredoka', sans-serif;
             font-size: 13px;
@@ -432,6 +431,462 @@
         .feedback-no { background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(248, 113, 113, 0.45); color: #fecaca; }
 
         /* =========================================================
+           6. 10 EVLİK KÖY HARİTASI, KARŞILAŞTIRMA & TOAST
+           ========================================================= */
+        .postcard-box {
+            background: rgba(4, 12, 26, 0.72);
+            border: 1.5px solid rgba(251, 191, 36, 0.38);
+            border-radius: 20px;
+            padding: 10px;
+            margin-top: 14px;
+            overflow: hidden;
+        }
+        .postcard-box svg {
+            width: 100%;
+            height: auto;
+            border-radius: 14px;
+            display: block;
+        }
+
+        .comp-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 11px 14px;
+            margin-bottom: 8px;
+        }
+        .comp-item.ok { border-color: rgba(52, 211, 153, 0.35); background: rgba(16, 185, 129, 0.08); }
+        .comp-item.no { border-color: rgba(248, 113, 113, 0.35); background: rgba(239, 68, 68, 0.08); }
+        .comp-q {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #f8fafc;
+            margin-bottom: 5px;
+        }
+        .comp-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            font-size: 12.5px;
+            color: #cbd5e1;
+        }
+
+        .badge-pill {
+            display: inline-block;
+            background: rgba(251, 191, 36, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: #fde68a;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 4px 11px;
+            border-radius: 999px;
+        }
+
+        .warn-box {
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            color: #fef08a;
+            border-radius: 14px;
+            padding: 11px 14px;
+            font-size: 12.5px;
+            margin-bottom: 14px;
+        }
+
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 90;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+            width: 92%;
+            max-width: 420px;
+        }
+        .toast {
+            background: rgba(15, 23, 42, 0.95);
+            border: 1.5px solid var(--gold);
+            color: #fef9c3;
+            padding: 11px 16px;
+            border-radius: 14px;
+            font-size: 13.5px;
+            font-weight: 800;
+            text-align: center;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+            transition: all 0.3s ease;
+        }
+        .toast.error { border-color: #f87171; color: #fecaca; }
+
+        .row-gap { display: flex; gap: 10px; flex-wrap: wrap; }
+        .row-gap > * { flex: 1; min-width: 140px; }
+    </style>
+</head>
+<body>
+    <!-- Üst Yılbaşı Işıkları & Kanvas Efektleri -->
+    <ul id="fairy-lights" class="lightrope" aria-hidden="true"></ul>
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+    <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+    <!-- Sağ Üst Sabit Müzik & Ses Efekti Butonları -->
+    <div class="audio-controls">
+        <button id="btn-music-toggle" class="audio-pill" type="button" title="Yılbaşı Müziği Aç/Kapat">
+            <span>🎵</span><span id="music-label">Müzik: Açık</span>
+        </button>
+        <button id="btn-sfx-toggle" class="audio-pill" type="button" title="Ses Efektleri Aç/Kapat">
+            <span id="sfx-icon">🔊</span><span id="sfx-label">Efekt: Açık</span>
+        </button>
+    </div>
+
+    <div class="app-shell">
+        <!-- Üst Marka Çubuğu -->
+        <header class="top-bar">
+            <button id="btn-home-logo" class="brand-btn" type="button">
+                <span style="font-size:28px;">🎄</span>
+                <span class="brand-title">Yılbaşı Dostluk Testi</span>
+            </button>
+            <span class="badge-pill">✨ 2027 Özel</span>
+        </header>
+
+        <!-- 1. EKRAN: ANA SAYFA -->
+        <section id="screen-home" class="glass-card">
+            <div style="text-align:center;">
+                <div style="font-size:54px; margin-bottom:6px;">🦌🎅🎄</div>
+                <h1 style="font-size:28px; color:#fef08a; margin-bottom:10px; line-height:1.25;">
+                    Arkadaşın Seni Ne Kadar Tanıyor?
+                </h1>
+                <p style="color:var(--text-muted); font-size:15px; max-width:520px; margin:0 auto 22px;">
+                    Geyik karakterini seç, 60 günlük hayat sorusundan şansa çıkan 10 görselli soruyu cevapla ve arkadaşlarına gönder!
+                    Arkadaşların testi çözdüğü an sonuçlarını ve <strong>Noel Baba'nın 10 Evlik Dostluk Köyü</strong>'ndeki evlerini görsün!
+                </p>
+
+                <button id="btn-start-create" class="btn btn-red btn-full" type="button" style="font-size:17px; padding:15px;">
+                    🎁 Kendi Yılbaşı Testimi Oluştur
+                </button>
+
+                <div id="saved-quiz-shortcut" class="hidden" style="margin-top:12px;">
+                    <button id="btn-open-my-saved-quiz" class="btn btn-gold btn-full" type="button">
+                        🏡 Mevcut Testimi & 10 Evlik Köyümü Aç
+                    </button>
+                </div>
+
+                <!-- Çevrimdışı / Kod Yapıştırarak Katılma Alanı -->
+                <div style="margin-top:20px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.12); text-align:left;">
+                    <label for="input-paste-code" style="display:block; font-size:12.5px; font-weight:800; color:#fde68a; margin-bottom:6px;">
+                        🔑 Arkadaşından gelen test linkini veya kodunu yapıştır:
+                    </label>
+                    <div style="display:flex; gap:8px;">
+                        <input id="input-paste-code" class="text-input" type="text" placeholder="Linki veya ?test=... kodunu yapıştır">
+                        <button id="btn-join-code" class="btn btn-ghost btn-sm" type="button" style="white-space:nowrap;">Katıl 🎅</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. EKRAN: PROFİL OLUŞTURMA -->
+        <section id="screen-create-profile" class="glass-card hidden">
+            <h2 style="font-size:23px; color:#fef08a; text-align:center; margin-bottom:6px;">🦌 Karakterini & Adını Seç</h2>
+            <p style="text-align:center; color:var(--text-muted); font-size:13.5px; margin-bottom:18px;">
+                Seçtiğin geyik karakteri tüm 10 sorunun ev, sokak ve doğa sahnelerinde yer alacak!
+            </p>
+
+            <div style="margin-bottom:18px;">
+                <label for="input-creator-name" style="display:block; font-size:13px; font-weight:800; color:#fde68a; margin-bottom:6px;">
+                    Adın veya Lakabın:
+                </label>
+                <input id="input-creator-name" class="text-input" type="text" maxlength="24" placeholder="Örn: Ertuğrul, Zeynep...">
+            </div>
+
+            <div style="margin-bottom:22px;">
+                <div style="font-size:13px; font-weight:800; color:#fde68a; margin-bottom:10px; text-align:center;">
+                    Karakterini Seç:
+                </div>
+                <div id="creator-avatar-grid" class="avatar-grid"></div>
+            </div>
+
+            <div class="row-gap">
+                <button id="btn-back-home" class="btn btn-ghost" type="button">← Geri</button>
+                <button id="btn-begin-create-quiz" class="btn btn-green" type="button">Sorulara Başla ✨</button>
+            </div>
+        </section>
+
+        <!-- 3. EKRAN: TEST OLUŞTURMA (10 GÖRSELLİ SORU) -->
+        <section id="screen-create-quiz" class="glass-card hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+                <span id="create-progress-text" style="font-weight:800; font-size:14px; color:#fde68a;">Soru 1 / 10</span>
+                <span id="create-cat-badge" class="badge-pill">Yılbaşı</span>
+            </div>
+            <div class="progress-track">
+                <div id="create-progress-bar" class="progress-fill" style="width:10%;"></div>
+            </div>
+
+            <h2 id="create-question-text" style="font-size:20px; color:#fff; margin-bottom:14px; line-height:1.35;"></h2>
+
+            <div id="create-options-list" class="visual-options-grid"></div>
+
+            <div style="margin-top:16px; display:flex; justify-content:center;">
+                <button id="btn-swap-question" class="btn btn-ghost btn-sm" type="button">
+                    🔄 Bu Soruyu Beğenmedim, Değiştir
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. EKRAN: PAYLAŞIM & 10 EVLİK KÖY -->
+        <section id="screen-share" class="glass-card hidden">
+            <div style="text-align:center; margin-bottom:14px;">
+                <div style="font-size:44px;">🎉🎄🎁</div>
+                <h2 style="font-size:24px; color:#fef08a; margin-top:4px;">
+                    <span id="share-creator-name"></span>'ın Yılbaşı Testi Hazır!
+                </h2>
+                <p style="color:var(--text-muted); font-size:13.5px; margin-top:4px;">
+                    Aşağıdaki linki arkadaşlarına gönder. Testi bitirdikleri an sonuçlarını ve ulaştıkları evi anında görecekler!
+                </p>
+            </div>
+
+            <div id="local-file-warning" class="warn-box hidden">
+                ⚠️ Dosyayı bilgisayarından (<code>file://</code>) açtığın için bu link sadece senin bilgisayarında çalışır. Arkadaşlarının telefondan tek tıkla girmesi için dosyayı <code>index.html</code> adıyla GitHub Pages'e yükleyebilirsin.
+            </div>
+
+            <div class="row-gap" style="margin-bottom:10px;">
+                <button id="btn-copy-link" class="btn btn-gold" type="button">📋 Linki Kopyala</button>
+                <button id="btn-share-wa" class="btn btn-green" type="button">💬 WhatsApp'ta Paylaş</button>
+            </div>
+            <button id="btn-preview-friend" class="btn btn-ghost btn-full" type="button" style="margin-bottom:18px;">
+                👀 Testimi Önizle / Kendim Çöz
+            </button>
+
+            <!-- Noel Baba'nın 10 Evlik Dostluk Köyü -->
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="font-size:17px; color:#fde68a;">🏡 Noel Baba'nın 10 Evlik Dostluk Köyü</h3>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button id="btn-share-add-sample" class="btn btn-ghost btn-sm" type="button">✨ Örnek Arkadaş Ekle</button>
+                    <button id="btn-share-download-png" class="btn btn-gold btn-sm" type="button">📸 Sahneyi İndir (PNG)</button>
+                </div>
+            </div>
+            <div id="share-postcard-wrap" class="postcard-box"></div>
+        </section>
+
+        <!-- 5. EKRAN: ARKADAŞ GİRİŞİ -->
+        <section id="screen-friend-intro" class="glass-card hidden">
+            <div style="text-align:center;">
+                <div id="friend-creator-avatar-wrap" style="display:flex; justify-content:center; margin-bottom:8px;"></div>
+                <h2 style="font-size:24px; color:#fef08a; margin-bottom:6px;">
+                    <span id="friend-creator-name"></span> Seni Test Ediyor! 🎄
+                </h2>
+                <p style="color:var(--text-muted); font-size:14px; margin-bottom:20px;">
+                    10 görselli soruda onun seçimlerini tahmin et! Her doğru cevap seni <strong>Noel Baba'nın 10 Evlik Dostluk Köyü</strong>'nde bir ev daha ileri taşıyacak!
+                </p>
+
+                <div style="text-align:left; max-width:380px; margin:0 auto 18px;">
+                    <label for="input-friend-name" style="display:block; font-size:13px; font-weight:800; color:#fde68a; margin-bottom:6px;">
+                        Senin Adın:
+                    </label>
+                    <input id="input-friend-name" class="text-input" type="text" maxlength="24" placeholder="Adını yaz...">
+                </div>
+
+                <button id="btn-start-friend-quiz" class="btn btn-red btn-full" type="button" style="max-width:380px; font-size:16px;">
+                    🎅 Tahmin Etmeye Başla!
+                </button>
+            </div>
+        </section>
+
+        <!-- 6. EKRAN: ARKADAŞ TEST ÇÖZME -->
+        <section id="screen-friend-quiz" class="glass-card hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span id="play-progress-text" style="font-weight:800; font-size:14px; color:#fde68a;">Soru 1 / 10</span>
+                <span id="play-score-badge" class="badge-pill">Skor: 0</span>
+            </div>
+            <div class="progress-track">
+                <div id="play-progress-bar" class="progress-fill" style="width:10%;"></div>
+            </div>
+
+            <div id="play-owner-hint" style="font-size:13px; color:#94a3b8; font-weight:700; margin-bottom:4px;"></div>
+            <h2 id="play-question-text" style="font-size:20px; color:#fff; margin-bottom:14px; line-height:1.35;"></h2>
+
+            <div id="play-options-list" class="visual-options-grid"></div>
+            <div id="play-feedback-box" class="feedback-box hidden"></div>
+        </section>
+
+        <!-- 7. EKRAN: ANINDA SONUÇ, 10 EVLİK KÖY & 10 SORULUK KARŞILAŞTIRMA -->
+        <section id="screen-friend-result" class="glass-card hidden">
+            <div style="text-align:center; margin-bottom:16px;">
+                <div id="res-emoji" style="font-size:52px; margin-bottom:4px;">🏡</div>
+                <h2 id="res-title" style="font-size:24px; color:#fef08a; margin-bottom:6px;"></h2>
+                <div style="font-family:'Fredoka',sans-serif; font-size:34px; font-weight:700; color:#34d399;">
+                    <span id="res-score">0</span> / 10 <span id="res-percent" style="font-size:19px; color:#fde68a;">(%0)</span>
+                </div>
+                <p id="res-comment" style="color:var(--text-muted); font-size:14px; max-width:500px; margin:8px auto 0;"></p>
+            </div>
+
+            <!-- 10 Evlik Dostluk Köyü Haritası -->
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:14px;">
+                <h3 style="font-size:16px; color:#fde68a;">🏡 Noel Baba'nın 10 Evlik Köyündeki Evin</h3>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button id="btn-res-add-sample" class="btn btn-ghost btn-sm" type="button">✨ Örnek Arkadaş Ekle</button>
+                    <button id="btn-res-download-png" class="btn btn-gold btn-sm" type="button">📸 Sahneyi İndir (PNG)</button>
+                </div>
+            </div>
+            <div id="result-postcard-wrap" class="postcard-box" style="margin-bottom:16px;"></div>
+
+            <!-- Opsiyonel Paylaşım & Kendi Testini Oluştur -->
+            <div class="row-gap" style="margin-bottom:10px;">
+                <button id="btn-share-res-wa" class="btn btn-green" type="button">💬 Sonucumu WhatsApp'ta Paylaş</button>
+                <button id="btn-copy-res-text" class="btn btn-gold" type="button">📋 Sonuç Linkini Kopyala</button>
+            </div>
+            <button id="btn-create-own-after" class="btn btn-red btn-full" type="button" style="margin-bottom:22px;">
+                🎁 Şimdi Kendi Yılbaşı Testimi Oluştur!
+            </button>
+
+            <!-- 10 Soruluk Cevap Karşılaştırması -->
+            <h3 style="font-size:16px; color:#fde68a; margin-bottom:10px;">
+                📋 <span id="comp-owner-name"></span> ile 10 Soruluk Cevap Karşılaştırman
+            </h3>
+            <div id="comparison-list"></div>
+        </section>
+    </div>
+
+    <div id="toast-container" aria-live="polite"></div>
+
+    <script>
+    (function () {
+        'use strict';
+
+        /* =========================================================
+           1. WEB AUDIO API: SÖZSÜZ YILBAŞI MÜZİĞİ & SES EFEKTLERİ
+           ========================================================= */
+        const AudioEngine = {
+            ctx: null,
+            musicEnabled: true,
+            sfxEnabled: true,
+            musicTimer: null,
+            noteIdx: 0,
+            startedOnce: false,
+
+            melody: [
+                // Jingle Bells (yumuşak müzik kutusu tonunda)
+                [659.25, 0.28], [659.25, 0.28], [659.25, 0.56],
+                [659.25, 0.28], [659.25, 0.28], [659.25, 0.56],
+                [659.25, 0.28], [783.99, 0.28], [523.25, 0.38], [587.33, 0.18], [659.25, 0.85],
+                [698.46, 0.28], [698.46, 0.28], [698.46, 0.38], [698.46, 0.18],
+                [698.46, 0.28], [659.25, 0.28], [659.25, 0.28], [659.25, 0.28],
+                [659.25, 0.28], [587.33, 0.28], [587.33, 0.28], [659.25, 0.28], [587.33, 0.52], [783.99, 0.65],
+                // We Wish You a Merry Christmas
+                [392.00, 0.30], [523.25, 0.30], [523.25, 0.18], [587.33, 0.18], [523.25, 0.18], [493.88, 0.18],
+                [440.00, 0.30], [440.00, 0.30], [440.00, 0.30],
+                [587.33, 0.30], [587.33, 0.18], [659.25, 0.18], [587.33, 0.18], [523.25, 0.18],
+                [493.88, 0.30], [392.00, 0.30], [392.00, 0.30],
+                [659.25, 0.30], [659.25, 0.18], [698.46, 0.18], [659.25, 0.18], [587.33, 0.18],
+                [523.25, 0.30], [440.00, 0.30], [392.00, 0.25], [392.00, 0.25],
+                [440.00, 0.30], [587.33, 0.30], [493.88, 0.30], [523.25, 0.85]
+            ],
+
+            init() {
+                if (!this.ctx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) this.ctx = new AC();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+            },
+
+            playTone(freq, duration, type = 'sine', vol = 0.08, delay = 0) {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime + delay;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + duration + 0.03);
+            },
+
+            startMusic() {
+                this.init();
+                if (!this.musicEnabled || this.musicTimer) return;
+                const step = () => {
+                    if (!this.musicEnabled) { this.musicTimer = null; return; }
+                    const [freq, dur] = this.melody[this.noteIdx % this.melody.length];
+                    this.playTone(freq, dur * 1.15, 'triangle', 0.028);
+                    this.playTone(freq * 2, dur * 0.55, 'sine', 0.009);
+                    this.noteIdx++;
+                    this.musicTimer = setTimeout(step, dur * 1000);
+                };
+                step();
+            },
+
+            stopMusic() {
+                if (this.musicTimer) {
+                    clearTimeout(this.musicTimer);
+                    this.musicTimer = null;
+                }
+            },
+
+            chime() {
+                if (!this.sfxEnabled) return;
+                this.init();
+                this.playTone(880, 0.14, 'sine', 0.07);
+                this.playTone(1318.5, 0.22, 'triangle', 0.05, 0.05);
+            },
+
+            sparkle() {
+                if (!this.sfxEnabled) return;
+                this.init();
+                [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+                    this.playTone(f, 0.16, 'sine', 0.06, i * 0.045);
+                });
+            },
+
+            correct() {
+                if (!this.sfxEnabled) return;
+                this.init();
+                [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+                    this.playTone(f, 0.24, 'triangle', 0.08, i * 0.065);
+                });
+            },
+
+            wrong() {
+                if (!this.sfxEnabled) return;
+                this.init();
+                this.playTone(330, 0.22, 'sine', 0.07, 0);
+                this.playTone(261.63, 0.30, 'sine', 0.07, 0.12);
+            },
+
+            fanfare() {
+                if (!this.sfxEnabled) return;
+                this.init();
+                [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+                    this.playTone(f, 0.38, 'triangle', 0.085, i * 0.09);
+                });
+            },
+
+            pop() {
+                if (!this.sfxEnabled) return;
+                this.init();
+                this.playTone(150 + Math.random() * 140, 0.12, 'triangle', 0.055);
+            }
+        };
+
+        // İlk kullanıcı etkileşiminde yılbaşı müziğini başlat
+        ['click', 'touchstart'].forEach(ev => {
+            document.addEventListener(ev, function firstTouch() {
+                if (!AudioEngine.startedOnce) {
+                    AudioEngine.startedOnce = true;
+                    if (AudioEngine.musicEnabled) AudioEngine.startMusic();
+                }
+            }, { once: true });
+        });
+
+        /* =========================================================
            2. GERÇEKÇİ GEYİK KADIN, GEYİK ADAM & AİLESİ KARAKTER MOTORU
            ========================================================= */
         let sceneUidCounter = 0;
@@ -441,14 +896,6 @@
             { id: 'deer_man',   name: 'Geyik Adam',  desc: 'Yeşil kazaklı, dallı boynuzlu' }
         ];
 
-        /**
-         * Gerçekçi oranlı, sıcak tüy gradyanlı, ifadeli ve kıyafetli Geyik karakter çizici.
-         * @param {string} type - 'deer_woman' | 'deer_man' | 'deer_kid'
-         * @param {number} x - X konumu
-         * @param {number} y - Y konumu
-         * @param {number} scale - Ölçek
-         * @param {object} opts - { expr: 'happy'|'sleepy'|'thinking'|'excited'|'cozy', outfit: 'sweater'|'pajama'|'apron'|'coat'|'sport', pose: 'standing'|'sitting'|'sleeping'|'celebrating'|'full', glasses: false, headphones: false }
-         */
         function renderDeerChar(type, x, y, scale = 1, opts = {}) {
             const uid = 'dc_' + (++sceneUidCounter);
             const isMan = type === 'deer_man';
@@ -459,25 +906,23 @@
             const outfit = opts.outfit || 'sweater';
             const pose = opts.pose || 'standing';
 
-            // Sıcak tüy & gölge tonları
             const furLight = isMan ? '#c68b59' : (isKid ? '#e0a96d' : '#d89b65');
             const furDark  = isMan ? '#8c5830' : (isKid ? '#a66f3d' : '#9c6234');
             const muzzle   = '#f7e6d2';
             const noseCol  = isMan ? '#3e2723' : '#4a2c2a';
 
-            // Kıyafet renkleri
             let topMain = isWoman ? '#f5ebe0' : (isKid ? '#dc2626' : '#1b4332');
             let topDark = isWoman ? '#d6c3b3' : (isKid ? '#991b1b' : '#0f291e');
             let scarfCol = isWoman ? '#be123c' : (isKid ? '#fbbf24' : '#b91c1c');
             if (outfit === 'pajama') { topMain = isWoman ? '#f472b6' : '#38bdf8'; topDark = isWoman ? '#db2777' : '#0284c7'; }
             if (outfit === 'coat')   { topMain = isWoman ? '#991b1b' : '#1e3a5f'; topDark = isWoman ? '#7f1d1d' : '#0f172a'; }
             if (outfit === 'sport')  { topMain = isWoman ? '#10b981' : '#2563eb'; topDark = isWoman ? '#047857' : '#1d4ed8'; }
+            if (outfit === 'summer') { topMain = isWoman ? '#fb7185' : '#0ea5e9'; topDark = isWoman ? '#e11d48' : '#0284c7'; }
 
             const isSleep = pose === 'sleeping' || expr === 'sleepy';
             const isFull  = pose === 'full';
             const isSit   = pose === 'sitting';
 
-            // Boynuzlar (Geyik Adam'da belirgin dallı, Kadın'da zarif + fiyonk, Çocuk'ta minik)
             const antlers = isKid
                 ? `<path d="M-7,-20 Q-11,-28 -8,-32 M7,-20 Q11,-28 8,-32" stroke="#6b3e1b" stroke-width="2.6" stroke-linecap="round" fill="none"/>`
                 : (isMan
@@ -489,13 +934,11 @@
                            <path d="M-8,-21 C-13,-30 -15,-38 -11,-44 M-13,-34 L-19,-36" stroke-width="2.6"/>
                            <path d="M8,-21 C13,-30 15,-38 11,-44 M13,-34 L19,-36" stroke-width="2.6"/>
                        </g>
-                       <!-- Kırmızı Yılbaşı Fiyonku -->
                        <g transform="translate(11,-23) rotate(14)">
                            <path d="M0,0 L-7,-4 L-6,4 Z M0,0 L7,-4 L6,4 Z" fill="#dc2626" stroke="#991b1b" stroke-width="0.8"/>
                            <circle cx="0" cy="0" r="2.2" fill="#fbbf24"/>
                        </g>`);
 
-            // Kulaklar
             const ears = `
                 <path d="M-15,-14 Q-29,-22 -27,-10 Q-23,-4 -15,-8 Z" fill="${furDark}"/>
                 <path d="M-16,-13 Q-24,-17 -23,-10 Q-20,-7 -16,-9 Z" fill="#f5d0b5"/>
@@ -503,7 +946,6 @@
                 <path d="M16,-13 Q24,-17 23,-10 Q20,-7 16,-9 Z" fill="#f5d0b5"/>
             `;
 
-            // Gözler & Kaşlar
             let eyes = '';
             if (isSleep) {
                 eyes = `
@@ -527,17 +969,22 @@
                 ? `<path d="M-10.5,-13.5 Q-6.5,-15.5 -2.5,-13.5 M2.5,-13.5 Q6.5,-15.5 10.5,-13.5" fill="none" stroke="#4a2c18" stroke-width="2.2" stroke-linecap="round"/>`
                 : `<path d="M-10,-13.5 Q-6.5,-15.2 -3,-13.5 M3,-13.5 Q6.5,-15.2 10,-13.5" fill="none" stroke="#5c3317" stroke-width="1.5" stroke-linecap="round"/>`;
 
-            // Ağız ifadesi
             let mouth = `<path d="M-4.2,2.5 Q0,6.2 4.2,2.5" fill="none" stroke="#5c3317" stroke-width="1.7" stroke-linecap="round"/>`;
             if (expr === 'excited')  mouth = `<path d="M-4.5,2 Q0,8 4.5,2 Z" fill="#be123c" stroke="#5c3317" stroke-width="1.2"/>`;
             if (expr === 'thinking') mouth = `<path d="M-3,3.5 Q0,2.5 3.5,3.5" fill="none" stroke="#5c3317" stroke-width="1.6" stroke-linecap="round"/>`;
             if (isSleep)             mouth = `<circle cx="0" cy="3.5" r="1.6" fill="#be123c" opacity="0.55"/>`;
 
-            // Gözlük & Kulaklık aksesuarları
             const glassesMarkup = opts.glasses
                 ? `<g stroke="#1e293b" stroke-width="1.4" fill="rgba(255,255,255,0.18)">
                        <circle cx="-6.5" cy="-8" r="5"/><circle cx="6.5" cy="-8" r="5"/>
                        <line x1="-1.5" y1="-8" x2="1.5" y2="-8"/>
+                   </g>` : '';
+
+            const shadesMarkup = opts.shades
+                ? `<g fill="#0f172a" stroke="#fbbf24" stroke-width="1.2">
+                       <rect x="-12" y="-12" width="10.5" height="7" rx="3"/>
+                       <rect x="1.5" y="-12" width="10.5" height="7" rx="3"/>
+                       <line x1="-1.5" y1="-9" x2="1.5" y2="-9"/>
                    </g>` : '';
 
             const headphonesMarkup = opts.headphones
@@ -545,7 +992,9 @@
                    <rect x="-20" y="-14" width="6" height="12" rx="3" fill="#dc2626"/>
                    <rect x="14" y="-14" width="6" height="12" rx="3" fill="#dc2626"/>` : '';
 
-            // Gövde & Kollar
+            const headbandMarkup = outfit === 'sport'
+                ? `<rect x="-15" y="-18" width="30" height="4.5" rx="2" fill="#ef4444"/>` : '';
+
             const apronMarkup = outfit === 'apron'
                 ? `<path d="M-13,14 L13,14 L16,45 L-16,45 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
                    <path d="M-10,14 L-8,6 M10,14 L8,6" stroke="#dc2626" stroke-width="2"/>
@@ -578,29 +1027,27 @@
                         </radialGradient>
                     </defs>
                     ${legs}
-                    <!-- Gövde -->
                     <rect x="-5" y="5" width="10" height="9" rx="3" fill="${furDark}"/>
                     <path d="M-20,13 C-21,10 -12,8 0,8 C12,8 21,10 20,13 L22,43 C22,46 16,47 0,47 C-16,47 -22,46 -22,43 Z" fill="${topMain}" stroke="${topDark}" stroke-width="1.3"/>
                     ${outfit === 'sweater' ? `<path d="M-11,16 L-11,44 M0,16 L0,44 M11,16 L11,44" stroke="${topDark}" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.55"/>` : ''}
-                    ${outfit === 'pajama'  ? `<circle cx="-8" cy="24" r="2.2" fill="#fff" opacity="0.6"/><circle cx="9" cy="30" r="2.2" fill="#fff" opacity="0.6"/><circle cx="-4" cy="38" r="2.2" fill="#fff" opacity="0.6"/>` : ''}
+                    ${outfit === 'pajama'  ? `<circle cx="-8" cy="24" r="2.2" fill="#fff" opacity="0.65"/><circle cx="9" cy="30" r="2.2" fill="#fff" opacity="0.65"/><circle cx="-4" cy="38" r="2.2" fill="#fff" opacity="0.65"/>` : ''}
                     ${apronMarkup}
-                    ${outfit !== 'pajama' && outfit !== 'apron' ? `<rect x="-15" y="8" width="30" height="7.5" rx="3.8" fill="${scarfCol}"/><path d="M6,13 L14,13 L15,31 L7,31 Z" fill="${scarfCol}" stroke="rgba(0,0,0,0.2)" stroke-width="0.8"/>` : ''}
+                    ${outfit !== 'pajama' && outfit !== 'apron' && outfit !== 'summer' ? `<rect x="-15" y="8" width="30" height="7.5" rx="3.8" fill="${scarfCol}"/><path d="M6,13 L14,13 L15,31 L7,31 Z" fill="${scarfCol}" stroke="rgba(0,0,0,0.2)" stroke-width="0.8"/>` : ''}
                     ${arms}
-                    <!-- Kafa & Boynuzlar -->
                     ${antlers}
                     ${ears}
                     <ellipse cx="0" cy="-7" rx="17" ry="18" fill="url(#fur_${uid})" stroke="rgba(74,44,24,0.28)" stroke-width="1"/>
-                    <!-- Krem Ağız/Burun Bölgesi -->
+                    ${headbandMarkup}
                     <ellipse cx="0" cy="1.5" rx="10.5" ry="7.8" fill="${muzzle}"/>
                     <ellipse cx="-10.5" cy="-2" rx="3.3" ry="1.9" fill="#f43f5e" opacity="0.32"/>
                     <ellipse cx="10.5" cy="-2" rx="3.3" ry="1.9" fill="#f43f5e" opacity="0.32"/>
-                    <!-- Parlak Geyik Burnu -->
                     <ellipse cx="0" cy="-2.2" rx="3.6" ry="2.5" fill="${noseCol}"/>
                     <ellipse cx="-1.1" cy="-3.0" rx="1.1" ry="0.6" fill="#ffffff" opacity="0.65"/>
                     ${brows}
                     ${eyes}
                     ${mouth}
                     ${glassesMarkup}
+                    ${shadesMarkup}
                     ${headphonesMarkup}
                 </g>
             `;
@@ -611,7 +1058,150 @@
         }
 
         /* =========================================================
-           3. 24 GERÇEKÇİ, HAYATTAN GEYİK AİLESİ & GÜNLÜK HAYAT SAHNESİ
+           3. SAHNE YARDIMCILARI (CANLILAR, EŞYALAR & ARKA PLANLAR)
+           ========================================================= */
+        function drawSleepingCat(x, y, scale = 1, col = '#f59e0b') {
+            return `
+                <g transform="translate(${x},${y}) scale(${scale})">
+                    <ellipse cx="0" cy="4" rx="16" ry="9" fill="${col}"/>
+                    <path d="M12,6 Q22,10 20,1 Q18,-3 12,1" fill="none" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>
+                    <circle cx="-10" cy="0" r="7.5" fill="${col}"/>
+                    <polygon points="-16,-5 -14,-12 -9,-6" fill="${col}"/>
+                    <polygon points="-8,-6 -5,-12 -2,-5" fill="${col}"/>
+                    <path d="M-14,0 Q-12,2 -10,0 M-9,0 Q-7,2 -5,0" fill="none" stroke="#451a03" stroke-width="1.2" stroke-linecap="round"/>
+                    <circle cx="-10" cy="2.5" r="1.1" fill="#fb7185"/>
+                </g>
+            `;
+        }
+
+        function drawCuteDog(x, y, scale = 1) {
+            return `
+                <g transform="translate(${x},${y}) scale(${scale})">
+                    <ellipse cx="0" cy="6" rx="14" ry="8" fill="#d97706"/>
+                    <rect x="-10" y="10" width="4" height="10" rx="2" fill="#b45309"/>
+                    <rect x="6" y="10" width="4" height="10" rx="2" fill="#b45309"/>
+                    <path d="M12,3 Q20,-4 18,-9" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="-12" cy="-2" r="8" fill="#f59e0b"/>
+                    <ellipse cx="-17" cy="1" rx="3" ry="6" fill="#92400e"/>
+                    <ellipse cx="-7" cy="1" rx="3" ry="6" fill="#92400e"/>
+                    <circle cx="-14" cy="-3" r="1.3" fill="#0f172a"/><circle cx="-10" cy="-3" r="1.3" fill="#0f172a"/>
+                    <ellipse cx="-12" cy="0" rx="2" ry="1.4" fill="#1e293b"/>
+                    <rect x="-15" y="4" width="12" height="3" rx="1.5" fill="#dc2626"/>
+                </g>
+            `;
+        }
+
+        function drawRobinBird(x, y, scale = 1) {
+            return `
+                <g transform="translate(${x},${y}) scale(${scale})">
+                    <ellipse cx="0" cy="0" rx="8" ry="6" fill="#78350f"/>
+                    <ellipse cx="-2" cy="1" rx="5" ry="4" fill="#ef4444"/>
+                    <circle cx="-5" cy="-4" r="4.5" fill="#78350f"/>
+                    <polygon points="-9,-4 -14,-2.5 -9,-1" fill="#fbbf24"/>
+                    <circle cx="-6.5" cy="-4.5" r="1" fill="#0f172a"/>
+                    <line x1="-1" y1="6" x2="-2" y2="11" stroke="#451a03" stroke-width="1.2"/>
+                    <line x1="2" y1="6" x2="3" y2="11" stroke="#451a03" stroke-width="1.2"/>
+                </g>
+            `;
+        }
+
+        function drawSnowRabbit(x, y, scale = 1) {
+            return `
+                <g transform="translate(${x},${y}) scale(${scale})">
+                    <ellipse cx="0" cy="5" rx="10" ry="7.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+                    <circle cx="9" cy="6" r="3.2" fill="#ffffff"/>
+                    <circle cx="-7" cy="-2" r="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                    <ellipse cx="-9" cy="-12" rx="2.2" ry="6.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+                    <ellipse cx="-5" cy="-12" rx="2.2" ry="6.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+                    <circle cx="-9" cy="-3" r="1.2" fill="#0f172a"/>
+                    <circle cx="-12.5" cy="-1" r="1.2" fill="#fb7185"/>
+                </g>
+            `;
+        }
+
+        function drawSquirrel(x, y, scale = 1) {
+            return `
+                <g transform="translate(${x},${y}) scale(${scale})">
+                    <path d="M5,8 C18,6 22,-10 10,-14 C4,-16 4,-6 8,-2" fill="#b45309"/>
+                    <ellipse cx="0" cy="4" rx="7.5" ry="6.5" fill="#d97706"/>
+                    <circle cx="-6" cy="-3" r="5" fill="#d97706"/>
+                    <polygon points="-9,-7 -8,-12 -5,-7" fill="#b45309"/>
+                    <circle cx="-7.5" cy="-4" r="1.1" fill="#0f172a"/>
+                </g>
+            `;
+        }
+
+        function drawFireplace(x, y) {
+            return `
+                <g transform="translate(${x},${y})">
+                    <rect x="-34" y="0" width="68" height="58" rx="3" fill="#7c2d12" stroke="#451a03" stroke-width="2"/>
+                    <rect x="-40" y="-6" width="80" height="8" rx="3" fill="#5c3a21"/>
+                    <path d="M-20,58 L-20,24 Q0,10 20,24 L20,58 Z" fill="#1e1b4b"/>
+                    <path d="M-12,56 Q-6,32 0,44 Q6,26 12,56 Z" fill="#f97316"/>
+                    <path d="M-6,56 Q0,38 6,56 Z" fill="#fde047"/>
+                    <!-- Çoraplar -->
+                    <path d="M-24,2 L-16,2 L-16,14 Q-16,18 -22,18 L-26,18 Q-28,15 -24,13 Z" fill="#dc2626"/>
+                    <path d="M16,2 L24,2 L24,14 Q24,18 18,18 L14,18 Q12,15 16,13 Z" fill="#10b981"/>
+                </g>
+            `;
+        }
+
+        function drawChristmasTree(x, y, scale = 1) {
+            return `
+                <g transform="translate(${x},${y}) scale(${scale})">
+                    <rect x="-5" y="42" width="10" height="14" fill="#5c3a21"/>
+                    <polygon points="0,-42 -24,6 24,6" fill="#065f46"/>
+                    <polygon points="0,-24 -30,24 30,24" fill="#047857"/>
+                    <polygon points="0,-4 -36,44 36,44" fill="#065f46"/>
+                    <circle cx="0" cy="-44" r="5" fill="#fbbf24"/>
+                    <circle cx="-10" cy="-12" r="3" fill="#ef4444"/><circle cx="11" cy="-2" r="3" fill="#fbbf24"/>
+                    <circle cx="-15" cy="18" r="3" fill="#38bdf8"/><circle cx="14" cy="24" r="3" fill="#ef4444"/>
+                    <circle cx="0" cy="34" r="3" fill="#fbbf24"/>
+                </g>
+            `;
+        }
+
+        function drawSnowyWindow(x, y, w, h, mode = 'night') {
+            const bg = mode === 'morning' ? '#bae6fd' : (mode === 'rain' ? '#1e3a5f' : '#0c2742');
+            const skyExtra = mode === 'morning'
+                ? `<circle cx="${x + w - 20}" cy="${y + 18}" r="11" fill="#fde047"/>`
+                : `<circle cx="${x + w - 18}" cy="${y + 18}" r="9" fill="#fef08a"/><circle cx="${x + w - 14}" cy="${y + 16}" r="7.5" fill="${bg}"/>`;
+            const weather = mode === 'rain'
+                ? `<g stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round">
+                       <line x1="${x+16}" y1="${y+16}" x2="${x+12}" y2="${y+30}"/><line x1="${x+42}" y1="${y+24}" x2="${x+38}" y2="${y+38}"/>
+                       <line x1="${x+w-24}" y1="${y+32}" x2="${x+w-28}" y2="${y+46}"/>
+                   </g>`
+                : `<g fill="#fff" opacity="0.85">
+                       <circle cx="${x+18}" cy="${y+20}" r="2"/><circle cx="${x+w/2}" cy="${y+32}" r="2.2"/><circle cx="${x+w-24}" cy="${y+44}" r="1.8"/>
+                   </g>`;
+            return `
+                <g>
+                    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${bg}" stroke="#78350f" stroke-width="4.5"/>
+                    ${skyExtra}
+                    <polygon points="${x+18},${y+h-2} ${x+30},${y+h-28} ${x+42},${y+h-2}" fill="#065f46"/>
+                    ${weather}
+                    <line x1="${x + w/2}" y1="${y}" x2="${x + w/2}" y2="${y + h}" stroke="#78350f" stroke-width="3.5"/>
+                    <line x1="${x}" y1="${y + h/2}" x2="${x + w}" y2="${y + h/2}" stroke="#78350f" stroke-width="3.5"/>
+                </g>
+            `;
+        }
+
+        function drawBookshelf(x, y) {
+            return `
+                <g transform="translate(${x},${y})">
+                    <rect x="0" y="0" width="54" height="96" rx="3" fill="#5c3a21" stroke="#3b2313" stroke-width="2"/>
+                    <rect x="4" y="6" width="46" height="24" fill="#3b2313"/>
+                    <rect x="7" y="10" width="8" height="20" fill="#ef4444"/><rect x="16" y="13" width="7" height="17" fill="#38bdf8"/><rect x="24" y="9" width="9" height="21" fill="#10b981"/><rect x="34" y="12" width="8" height="18" fill="#fbbf24"/>
+                    <rect x="4" y="36" width="46" height="24" fill="#3b2313"/>
+                    <rect x="8" y="40" width="9" height="20" fill="#a78bfa"/><rect x="18" y="42" width="8" height="18" fill="#f472b6"/><rect x="27" y="39" width="10" height="21" fill="#f97316"/>
+                    <rect x="4" y="66" width="46" height="24" fill="#3b2313"/>
+                    <rect x="7" y="70" width="11" height="20" fill="#10b981"/><rect x="20" y="72" width="8" height="18" fill="#ef4444"/><rect x="30" y="69" width="10" height="21" fill="#38bdf8"/>
+                </g>
+            `;
+        }
+
+        /* =========================================================
+           4. 29 KATMANLI, GERÇEKÇİ HİKAYE SAHNESİ (320x190)
            ========================================================= */
         function renderOptionScene(sceneType, charId) {
             const uid = 'sc_' + (++sceneUidCounter);
@@ -621,225 +1211,297 @@
             switch (sceneType) {
                 case 'tv_sofa':
                     content = `
-                        <rect width="320" height="190" fill="#1a1f36"/>
-                        <rect x="0" y="138" width="320" height="52" fill="#2c2538"/>
-                        <!-- Köşede Işıklı Yılbaşı Ağacı -->
-                        <polygon points="282,36 254,128 310,128" fill="#065f46"/>
-                        <polygon points="282,58 258,128 306,128" fill="#047857"/>
-                        <circle cx="282" cy="34" r="5" fill="#fbbf24"/>
-                        <circle cx="274" cy="74" r="3" fill="#ef4444"/><circle cx="290" cy="92" r="3" fill="#fbbf24"/><circle cx="272" cy="110" r="3" fill="#38bdf8"/>
+                        <rect width="320" height="190" fill="#2c2137"/>
+                        <rect x="0" y="136" width="320" height="54" fill="#47332b"/>
+                        <ellipse cx="160" cy="172" rx="125" ry="18" fill="#7f1d1d" stroke="#fbbf24" stroke-width="1.5"/>
+                        ${drawSnowyWindow(14, 14, 72, 56, 'night')}
+                        ${drawChristmasTree(282, 86, 0.92)}
                         <!-- Parlak TV & Sehpa -->
-                        <rect x="18" y="24" width="114" height="72" rx="6" fill="#0f172a" stroke="#475569" stroke-width="3"/>
-                        <rect x="24" y="30" width="102" height="60" rx="3" fill="#0284c7" opacity="0.5"/>
-                        <polygon points="68,48 88,60 68,72" fill="#fde047"/>
-                        <rect x="14" y="102" width="122" height="36" rx="4" fill="#5c3a21"/>
-                        <!-- Salon Koltuğu & Karakter -->
-                        <rect x="142" y="88" width="116" height="66" rx="14" fill="#7f1d1d"/>
-                        ${renderDeerChar(charId, 200, 96, 0.92, { pose: 'sitting', outfit: 'pajama', expr: 'happy' })}
-                        <rect x="136" y="128" width="128" height="32" rx="10" fill="#991b1b"/>
-                        <!-- Patlamış Mısır Kasesi -->
-                        <path d="M158,116 L186,116 L182,140 L162,140 Z" fill="#fef08a" stroke="#d97706" stroke-width="1.5"/>
-                        <circle cx="165" cy="113" r="5" fill="#fff"/><circle cx="173" cy="111" r="5.5" fill="#fef9c3"/><circle cx="180" cy="114" r="4.5" fill="#fff"/>
+                        <rect x="16" y="78" width="98" height="60" rx="5" fill="#0f172a" stroke="#64748b" stroke-width="3"/>
+                        <rect x="22" y="84" width="86" height="48" rx="3" fill="#0284c7" opacity="0.55"/>
+                        <polygon points="58,98 76,108 58,118" fill="#fde047"/>
+                        <rect x="14" y="140" width="102" height="24" rx="3" fill="#5c3a21"/>
+                        <!-- Koltuk & Geyik + Mısır + Uyuyan Kedi -->
+                        <rect x="134" y="84" width="118" height="66" rx="14" fill="#991b1b"/>
+                        ${renderDeerChar(charId, 194, 92, 0.9, { pose: 'sitting', outfit: 'pajama', expr: 'happy' })}
+                        <rect x="128" y="126" width="130" height="30" rx="10" fill="#b91c1c"/>
+                        <path d="M148,114 L174,114 L170,136 L152,136 Z" fill="#fef08a" stroke="#d97706" stroke-width="1.5"/>
+                        <circle cx="155" cy="111" r="4.5" fill="#fff"/><circle cx="163" cy="109" r="5" fill="#fef9c3"/><circle cx="169" cy="112" r="4" fill="#fff"/>
+                        ${drawSleepingCat(242, 168, 0.95, '#f59e0b')}
                     `;
                     break;
 
                 case 'family_dinner':
                     content = `
-                        <rect width="320" height="190" fill="#2b191a"/>
-                        <path d="M0,18 Q80,38 160,18 Q240,38 320,18" fill="none" stroke="#fbbf24" stroke-width="2"/>
-                        <circle cx="60" cy="27" r="4" fill="#ef4444"/><circle cx="160" cy="18" r="4" fill="#10b981"/><circle cx="260" cy="27" r="4" fill="#fbbf24"/>
-                        <!-- Geyik Ailesi Masada -->
-                        ${renderDeerChar(charId, 86, 86, 0.85, { pose: 'sitting', expr: 'happy' })}
-                        ${renderDeerChar('deer_kid', 162, 98, 0.68, { pose: 'sitting', expr: 'excited' })}
-                        ${renderDeerChar(partnerId, 236, 86, 0.85, { pose: 'sitting', expr: 'happy' })}
-                        <!-- Büyük Ahşap Yemek Masası -->
-                        <rect x="16" y="124" width="288" height="66" rx="10" fill="#78350f" stroke="#451a03" stroke-width="2"/>
-                        <rect x="24" y="128" width="272" height="12" rx="4" fill="#991b1b"/>
-                        <!-- Hindi / Yemek Tabağı & Mumlar -->
-                        <ellipse cx="160" cy="126" rx="42" ry="12" fill="#f8fafc"/>
-                        <ellipse cx="160" cy="120" rx="28" ry="13" fill="#d97706"/>
-                        <rect x="66" y="96" width="8" height="28" fill="#fef08a"/><circle cx="70" cy="91" r="4.5" fill="#fb923c"/>
-                        <rect x="246" y="96" width="8" height="28" fill="#fef08a"/><circle cx="250" cy="91" r="4.5" fill="#fb923c"/>
+                        <rect width="320" height="190" fill="#361f22"/>
+                        <rect x="0" y="140" width="320" height="50" fill="#4a2c20"/>
+                        ${drawSnowyWindow(14, 16, 68, 56, 'night')}
+                        ${drawChristmasTree(286, 84, 0.85)}
+                        <!-- Sıcak Avize -->
+                        <line x1="160" y1="0" x2="160" y2="20" stroke="#fbbf24" stroke-width="2.5"/>
+                        <path d="M132,26 Q160,14 188,26 Z" fill="#fbbf24"/>
+                        <circle cx="160" cy="28" r="16" fill="#fde047" opacity="0.22"/>
+                        <!-- Geyik Ailesi -->
+                        ${renderDeerChar(charId, 86, 86, 0.84, { pose: 'sitting', expr: 'happy' })}
+                        ${renderDeerChar('deer_kid', 160, 98, 0.68, { pose: 'sitting', expr: 'excited' })}
+                        ${renderDeerChar(partnerId, 234, 86, 0.84, { pose: 'sitting', expr: 'happy' })}
+                        <!-- Yılbaşı Ziyafet Masası -->
+                        <rect x="18" y="122" width="284" height="68" rx="10" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+                        <rect x="26" y="126" width="268" height="12" rx="4" fill="#991b1b"/>
+                        <ellipse cx="160" cy="124" rx="42" ry="11" fill="#f8fafc"/>
+                        <ellipse cx="160" cy="118" rx="28" ry="12" fill="#d97706"/>
+                        <rect x="64" y="96" width="7" height="26" fill="#fef08a"/><circle cx="67.5" cy="91" r="4" fill="#fb923c"/>
+                        <rect x="248" y="96" width="7" height="26" fill="#fef08a"/><circle cx="251.5" cy="91" r="4" fill="#fb923c"/>
                     `;
                     break;
 
                 case 'tea_coffee':
                     content = `
-                        <rect width="320" height="190" fill="#261c18"/>
-                        <!-- Karlı Pencere -->
-                        <rect x="18" y="18" width="118" height="92" rx="6" fill="#0c4a6e" stroke="#78350f" stroke-width="5"/>
-                        <line x1="77" y1="18" x2="77" y2="110" stroke="#78350f" stroke-width="4"/>
-                        <line x1="18" y1="64" x2="136" y2="64" stroke="#78350f" stroke-width="4"/>
-                        <circle cx="42" cy="36" r="2.5" fill="#fff"/><circle cx="102" cy="48" r="3" fill="#fff"/><circle cx="58" cy="86" r="2" fill="#fff"/>
-                        <!-- Geyik Karakter & Masa -->
-                        ${renderDeerChar(charId, 226, 92, 0.96, { pose: 'sitting', expr: 'cozy', outfit: 'sweater' })}
-                        <rect x="0" y="138" width="320" height="52" fill="#5c3a21"/>
-                        <!-- İnce Belli Çay & Sıcak Kahve Kupası + Simit -->
-                        <path d="M56,112 Q66,124 58,142 L78,142 Q70,124 80,112 Z" fill="#b91c1c" stroke="#e2e8f0" stroke-width="2"/>
-                        <rect x="136" y="114" width="34" height="30" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-                        <path d="M170,121 Q180,121 180,129 Q180,137 170,137" fill="none" stroke="#f8fafc" stroke-width="3.5"/>
-                        <path d="M148,106 Q144,96 150,88 M158,106 Q154,96 160,88" fill="none" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
-                        <circle cx="106" cy="134" r="14" fill="none" stroke="#d97706" stroke-width="7"/>
+                        <rect width="320" height="190" fill="#30221c"/>
+                        <!-- Tuğla Kafe Duvarı & Sarkıt Lamba -->
+                        <line x1="196" y1="0" x2="196" y2="24" stroke="#fbbf24" stroke-width="2"/>
+                        <polygon points="184,24 208,24 214,36 178,36" fill="#d97706"/>
+                        <circle cx="196" cy="40" r="18" fill="#fde047" opacity="0.18"/>
+                        ${drawSnowyWindow(16, 16, 118, 92, 'night')}
+                        ${drawRobinBird(46, 98, 0.85)}
+                        ${renderDeerChar(charId, 224, 92, 0.94, { pose: 'sitting', expr: 'happy', outfit: 'sweater' })}
+                        <!-- Kafe Masası: İnce Belli Çay, Latte & Simit -->
+                        <rect x="0" y="136" width="320" height="54" fill="#5c3a21"/>
+                        <path d="M52,110 Q62,122 54,140 L74,140 Q66,122 76,110 Z" fill="#b91c1c" stroke="#e2e8f0" stroke-width="2"/>
+                        <rect x="132" y="112" width="34" height="30" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                        <path d="M166,119 Q176,119 176,127 Q176,135 166,135" fill="none" stroke="#f8fafc" stroke-width="3.5"/>
+                        <path d="M144,104 Q140,94 146,86 M154,104 Q150,94 156,86" fill="none" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+                        <circle cx="102" cy="132" r="13" fill="none" stroke="#d97706" stroke-width="6.5"/>
                     `;
                     break;
 
                 case 'morning_alarm':
                     content = `
-                        <rect width="320" height="190" fill="#1e293b"/>
-                        <!-- Sabah Işıklı Pencere -->
-                        <rect x="208" y="16" width="92" height="76" rx="6" fill="#fde68a" stroke="#78350f" stroke-width="4"/>
-                        <line x1="254" y1="16" x2="254" y2="92" stroke="#78350f" stroke-width="3"/>
-                        <!-- Yatak & Yorgan -->
-                        <rect x="92" y="118" width="216" height="62" rx="10" fill="#1e3a8a"/>
-                        <rect x="96" y="108" width="66" height="24" rx="10" fill="#f8fafc"/>
-                        ${renderDeerChar(charId, 146, 98, 0.92, { pose: 'sleeping', expr: 'sleepy', outfit: 'pajama' })}
-                        <path d="M150,114 Q230,96 306,118 L306,180 L150,180 Z" fill="#dc2626"/>
-                        <!-- Komodin & Çalan Kırmızı Çalar Saat -->
-                        <rect x="14" y="116" width="68" height="64" rx="6" fill="#78350f"/>
-                        <circle cx="48" cy="96" r="20" fill="#ef4444" stroke="#fef08a" stroke-width="2"/>
-                        <circle cx="48" cy="96" r="15" fill="#ffffff"/>
-                        <text x="48" y="100" text-anchor="middle" fill="#1e293b" font-family="monospace" font-size="9.5" font-weight="800">07:00</text>
-                        <path d="M22,82 Q16,74 24,68 M74,82 Q80,74 72,68" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect width="320" height="190" fill="#233247"/>
+                        ${drawSnowyWindow(206, 14, 96, 78, 'morning')}
+                        ${drawRobinBird(228, 82, 0.85)}
+                        <!-- Yatak Başlığı, Yorgan & Karakter -->
+                        <rect x="88" y="84" width="14" height="96" rx="4" fill="#5c3a21"/>
+                        <rect x="96" y="116" width="214" height="64" rx="10" fill="#1e3a8a"/>
+                        <rect x="102" y="106" width="64" height="24" rx="10" fill="#f8fafc"/>
+                        ${renderDeerChar(charId, 148, 96, 0.9, { pose: 'sleeping', expr: 'sleepy', outfit: 'pajama' })}
+                        <path d="M152,114 Q230,96 308,118 L308,180 L152,180 Z" fill="#dc2626"/>
+                        <!-- Komodin & 07:00 Çalar Saat -->
+                        <rect x="12" y="116" width="70" height="64" rx="6" fill="#78350f"/>
+                        <circle cx="47" cy="96" r="20" fill="#ef4444" stroke="#fef08a" stroke-width="2"/>
+                        <circle cx="47" cy="96" r="15" fill="#ffffff"/>
+                        <text x="47" y="100" text-anchor="middle" fill="#1e293b" font-family="monospace" font-size="9.5" font-weight="800">07:00</text>
+                        <path d="M20,82 Q14,74 22,68 M74,82 Q80,74 72,68" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
                     `;
                     break;
 
                 case 'night_phone':
                     content = `
                         <rect width="320" height="190" fill="#070e1c"/>
-                        <!-- Duvar Saati 02:15 -->
-                        <rect x="20" y="18" width="76" height="34" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-                        <text x="58" y="40" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="800">02:15</text>
-                        <!-- Yatak & Telefon Işığı -->
-                        <rect x="44" y="132" width="260" height="58" rx="12" fill="#1e293b"/>
-                        ${renderDeerChar(charId, 214, 96, 0.95, { pose: 'sitting', outfit: 'pajama', expr: 'happy' })}
-                        <polygon points="124,104 198,66 198,144 124,132" fill="#38bdf8" opacity="0.22"/>
-                        <rect x="108" y="96" width="22" height="38" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
-                        <!-- Sohbet / Video Baloncukları -->
-                        <rect x="26" y="72" width="70" height="22" rx="10" fill="#10b981"/>
-                        <text x="61" y="87" text-anchor="middle" fill="#fff" font-family="Nunito" font-size="10" font-weight="800">Uyudun mu?</text>
+                        ${drawSnowyWindow(212, 14, 90, 74, 'night')}
+                        <rect x="18" y="18" width="76" height="34" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                        <text x="56" y="40" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="800">02:15</text>
+                        <!-- Yatak, Telefon Işığı & Ayak Ucunda Kedi -->
+                        <rect x="28" y="132" width="276" height="58" rx="12" fill="#1e293b"/>
+                        ${renderDeerChar(charId, 206, 94, 0.92, { pose: 'sitting', outfit: 'pajama', expr: 'happy' })}
+                        <polygon points="118,104 192,66 192,144 118,132" fill="#38bdf8" opacity="0.24"/>
+                        <rect x="102" y="96" width="22" height="38" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+                        <rect x="22" y="72" width="72" height="22" rx="10" fill="#10b981"/>
+                        <text x="58" y="87" text-anchor="middle" fill="#fff" font-family="Nunito" font-size="10" font-weight="800">Uyudun mu?</text>
+                        ${drawSleepingCat(68, 162, 0.9, '#fb923c')}
                     `;
                     break;
 
                 case 'kitchen_cook':
                     content = `
-                        <rect width="320" height="190" fill="#2d1e18"/>
-                        <!-- Mutfak Dolabı & Fayans -->
-                        <rect x="0" y="0" width="320" height="72" fill="#3f2a21"/>
-                        <rect x="22" y="14" width="84" height="44" rx="4" fill="#5c3a21" stroke="#78350f" stroke-width="2"/>
-                        <!-- Önlüklü Geyik Karakter -->
-                        ${renderDeerChar(charId, 218, 92, 0.96, { pose: 'standing', outfit: 'apron', expr: 'happy' })}
-                        <!-- Mutfak Tezgahı & Tencere -->
+                        <rect width="320" height="190" fill="#33221c"/>
+                        <rect x="0" y="0" width="320" height="72" fill="#422c23"/>
+                        <!-- Mutfak Dolabı, Buzdolabı & Karlı Pencere -->
+                        <rect x="16" y="12" width="76" height="46" rx="4" fill="#5c3a21" stroke="#78350f" stroke-width="2"/>
+                        ${drawSnowyWindow(108, 12, 72, 54, 'night')}
+                        <rect x="256" y="14" width="54" height="116" rx="5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                        <circle cx="272" cy="36" r="4" fill="#ef4444"/><circle cx="288" cy="48" r="4" fill="#10b981"/>
+                        ${renderDeerChar(charId, 208, 92, 0.94, { pose: 'standing', outfit: 'apron', expr: 'happy' })}
+                        <!-- Tezgah, Ocak & Tüten Tencere -->
                         <rect x="0" y="130" width="320" height="60" fill="#94a3b8"/>
                         <rect x="0" y="138" width="320" height="52" fill="#5c3a21"/>
-                        <rect x="46" y="96" width="76" height="36" rx="6" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
-                        <rect x="38" y="102" width="92" height="6" rx="3" fill="#475569"/>
-                        <path d="M68,88 Q64,76 72,68 M86,88 Q82,76 90,68 M102,88 Q98,76 106,68" fill="none" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
-                        <!-- Tahta Kaşık -->
-                        <line x1="126" y1="84" x2="178" y2="122" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+                        <rect x="40" y="96" width="74" height="36" rx="6" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+                        <rect x="32" y="102" width="90" height="6" rx="3" fill="#475569"/>
+                        <path d="M62,88 Q58,76 66,68 M78,88 Q74,76 82,68 M94,88 Q90,76 98,68" fill="none" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>
+                        <line x1="120" y1="84" x2="170" y2="122" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
                     `;
                     break;
 
                 case 'market_shop':
                     content = `
                         <rect width="320" height="190" fill="#1e293b"/>
-                        <!-- Market Rafları -->
-                        <rect x="14" y="16" width="292" height="22" rx="3" fill="#334155"/>
-                        <rect x="26" y="20" width="18" height="14" rx="2" fill="#ef4444"/><rect x="52" y="20" width="22" height="14" rx="2" fill="#10b981"/>
-                        <rect x="82" y="20" width="18" height="14" rx="2" fill="#fbbf24"/><rect x="230" y="20" width="24" height="14" rx="2" fill="#38bdf8"/>
-                        <rect x="14" y="52" width="292" height="22" rx="3" fill="#334155"/>
-                        <rect x="30" y="56" width="24" height="14" rx="2" fill="#f472b6"/><rect x="64" y="56" width="20" height="14" rx="2" fill="#fb923c"/>
-                        <!-- Geyik Karakter -->
+                        <rect x="0" y="144" width="320" height="46" fill="#334155"/>
+                        <!-- Market Rafları & Ürünler -->
+                        <rect x="14" y="14" width="292" height="24" rx="3" fill="#475569"/>
+                        <rect x="24" y="18" width="18" height="16" rx="2" fill="#ef4444"/><rect x="48" y="18" width="22" height="16" rx="2" fill="#10b981"/>
+                        <rect x="78" y="18" width="18" height="16" rx="2" fill="#fbbf24"/><rect x="104" y="18" width="24" height="16" rx="2" fill="#38bdf8"/>
+                        <rect x="234" y="18" width="24" height="16" rx="2" fill="#f472b6"/><rect x="266" y="18" width="24" height="16" rx="2" fill="#fb923c"/>
+                        <rect x="14" y="50" width="292" height="24" rx="3" fill="#475569"/>
+                        <rect x="28" y="54" width="24" height="16" rx="2" fill="#f59e0b"/><rect x="60" y="54" width="20" height="16" rx="2" fill="#ef4444"/>
+                        <rect x="88" y="54" width="26" height="16" rx="2" fill="#10b981"/>
                         ${renderDeerChar(charId, 224, 96, 0.92, { pose: 'full', outfit: 'coat', expr: 'happy' })}
-                        <!-- Metal Alışveriş Arabası -->
+                        <!-- Metal Market Arabası -->
                         <path d="M44,104 L152,104 L140,148 L56,148 Z" fill="rgba(226,232,240,0.22)" stroke="#cbd5e1" stroke-width="3"/>
                         <line x1="48" y1="126" x2="146" y2="126" stroke="#cbd5e1" stroke-width="2"/>
                         <circle cx="72" cy="162" r="9" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
                         <circle cx="130" cy="162" r="9" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-                        <!-- Sepetteki Ürünler -->
                         <circle cx="78" cy="100" r="12" fill="#10b981"/><rect x="96" y="84" width="22" height="24" rx="3" fill="#f59e0b"/><circle cx="130" cy="98" r="10" fill="#ef4444"/>
+                    `;
+                    break;
+
+                case 'shopping_street':
+                    content = `
+                        <rect width="320" height="190" fill="#10253f"/>
+                        <rect x="0" y="144" width="320" height="46" fill="#cbd5e1"/>
+                        <!-- Işıklı Mağaza Vitrinleri -->
+                        <rect x="14" y="34" width="106" height="110" rx="4" fill="#7c2d12" stroke="#fbbf24" stroke-width="2"/>
+                        <rect x="24" y="52" width="86" height="62" rx="3" fill="#fef08a" opacity="0.85"/>
+                        <text x="67" y="46" text-anchor="middle" fill="#fde047" font-family="Fredoka" font-size="10" font-weight="700">BUTİK ✨</text>
+                        <rect x="218" y="40" width="90" height="104" rx="4" fill="#1e3a5f" stroke="#38bdf8" stroke-width="2"/>
+                        <rect x="228" y="58" width="70" height="56" rx="3" fill="#bae6fd" opacity="0.75"/>
+                        <!-- Geyik & Renkli Alışveriş Poşetleri + Köpek -->
+                        ${renderDeerChar(charId, 162, 94, 0.9, { pose: 'full', outfit: 'coat', expr: 'excited' })}
+                        <rect x="118" y="122" width="22" height="26" rx="3" fill="#ef4444"/><rect x="184" y="124" width="22" height="24" rx="3" fill="#10b981"/>
+                        ${drawCuteDog(64, 152, 0.85)}
                     `;
                     break;
 
                 case 'party_friends':
                     content = `
                         <rect width="320" height="190" fill="#241338"/>
-                        <path d="M0,20 Q80,44 160,20 Q240,44 320,20" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
-                        <circle cx="48" cy="30" r="5" fill="#ef4444"/><circle cx="112" cy="32" r="5" fill="#10b981"/><circle cx="208" cy="32" r="5" fill="#38bdf8"/><circle cx="272" cy="30" r="5" fill="#f472b6"/>
+                        <rect x="0" y="142" width="320" height="48" fill="#3b1d54"/>
+                        <!-- Flama Bayraklar & Balonlar -->
+                        <path d="M0,18 Q80,44 160,18 Q240,44 320,18" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+                        <polygon points="40,26 52,29 44,40" fill="#ef4444"/><polygon points="104,30 116,28 112,42" fill="#10b981"/>
+                        <polygon points="204,28 216,30 208,42" fill="#38bdf8"/><polygon points="268,29 280,26 276,40" fill="#f472b6"/>
+                        <circle cx="34" cy="64" r="14" fill="#ef4444" opacity="0.85"/><circle cx="286" cy="60" r="14" fill="#fbbf24" opacity="0.85"/>
                         <!-- Dans Eden Geyik Adam & Geyik Kadın -->
-                        ${renderDeerChar(charId, 108, 104, 0.92, { pose: 'celebrating', expr: 'excited' })}
-                        ${renderDeerChar(partnerId, 214, 104, 0.92, { pose: 'celebrating', expr: 'excited' })}
-                        <text x="24" y="84" font-size="24">🎉</text><text x="270" y="84" font-size="24">🎵</text>
+                        ${renderDeerChar(charId, 110, 102, 0.9, { pose: 'celebrating', expr: 'excited' })}
+                        ${renderDeerChar(partnerId, 212, 102, 0.9, { pose: 'celebrating', expr: 'excited' })}
+                        <text x="148" y="62" font-size="22">🎉</text><text x="252" y="114" font-size="20">🎵</text>
                     `;
                     break;
 
                 case 'snow_walk':
                     content = `
                         <rect width="320" height="190" fill="#0c2742"/>
-                        <ellipse cx="160" cy="182" rx="185" ry="38" fill="#e2e8f0"/>
-                        <!-- Sokak Lambası & Çam Ağaçları -->
-                        <rect x="44" y="34" width="7" height="124" fill="#334155"/>
-                        <circle cx="48" cy="34" r="14" fill="#fef08a" opacity="0.35"/>
-                        <circle cx="48" cy="34" r="7" fill="#fde047"/>
-                        <polygon points="266,54 234,152 298,152" fill="#065f46"/>
-                        <circle cx="110" cy="32" r="2.5" fill="#fff"/><circle cx="196" cy="24" r="3" fill="#fff"/><circle cx="232" cy="48" r="2" fill="#fff"/>
-                        <!-- Kabanlı Geyik Karakter -->
-                        ${renderDeerChar(charId, 160, 96, 0.92, { pose: 'full', outfit: 'coat', expr: 'happy' })}
+                        <ellipse cx="160" cy="182" rx="190" ry="42" fill="#e2e8f0"/>
+                        <!-- Sokak Lambası, Park Bankı & Çamlar -->
+                        <rect x="42" y="28" width="7" height="126" fill="#334155"/>
+                        <circle cx="46" cy="28" r="16" fill="#fef08a" opacity="0.35"/>
+                        <circle cx="46" cy="28" r="7" fill="#fde047"/>
+                        <rect x="12" y="128" width="64" height="12" rx="3" fill="#78350f"/>
+                        ${drawChristmasTree(274, 104, 0.95)}
+                        ${drawRobinBird(256, 76, 0.8)}
+                        <circle cx="110" cy="30" r="2.5" fill="#fff"/><circle cx="196" cy="22" r="3" fill="#fff"/><circle cx="232" cy="46" r="2" fill="#fff"/>
+                        ${renderDeerChar(charId, 152, 94, 0.9, { pose: 'full', outfit: 'coat', expr: 'happy' })}
+                        ${drawCuteDog(214, 154, 0.92)}
+                    `;
+                    break;
+
+                case 'mountain_cabin':
+                    content = `
+                        <rect width="320" height="190" fill="#0b223b"/>
+                        <polygon points="0,148 92,36 184,148" fill="#1e3a5f"/>
+                        <polygon points="130,148 228,28 320,148" fill="#172f4d"/>
+                        <ellipse cx="160" cy="184" rx="190" ry="42" fill="#f1f5f9"/>
+                        <!-- Ahşap Dağ Evi -->
+                        <rect x="20" y="96" width="84" height="56" rx="3" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+                        <polygon points="12,98 62,62 112,98" fill="#991b1b"/>
+                        <path d="M12,98 L62,62 L112,98" fill="none" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
+                        <rect x="34" y="110" width="18" height="18" rx="2" fill="#fde047"/>
+                        <rect x="64" y="116" width="18" height="36" rx="2" fill="#451a03"/>
+                        <!-- Kardan Adam, Tavşan & Geyik -->
+                        <circle cx="268" cy="144" r="14" fill="#fff"/><circle cx="268" cy="124" r="10" fill="#fff"/>
+                        <polygon points="268,124 278,126 268,128" fill="#f97316"/>
+                        ${drawSnowRabbit(126, 158, 0.95)}
+                        ${renderDeerChar(charId, 190, 96, 0.88, { pose: 'full', outfit: 'coat', expr: 'excited' })}
+                    `;
+                    break;
+
+                case 'summer_beach':
+                    content = `
+                        <rect width="320" height="190" fill="#38bdf8"/>
+                        <circle cx="270" cy="36" r="22" fill="#fde047"/>
+                        <!-- Deniz & Altın Kumsal -->
+                        <rect x="0" y="96" width="320" height="44" fill="#0284c7"/>
+                        <path d="M0,136 Q160,122 320,136 L320,190 L0,190 Z" fill="#fcd34d"/>
+                        <!-- Palmiye & Plaj Şemsiyesi -->
+                        <path d="M36,144 Q48,90 64,54" fill="none" stroke="#78350f" stroke-width="9" stroke-linecap="round"/>
+                        <path d="M64,54 Q30,42 18,62 M64,54 Q88,36 106,54 M64,54 Q46,24 26,34" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round"/>
+                        <line x1="258" y1="84" x2="258" y2="152" stroke="#475569" stroke-width="4"/>
+                        <path d="M214,88 Q258,52 302,88 Z" fill="#ef4444"/>
+                        <!-- Martılar & Güneş Gözlüklü Geyik -->
+                        <path d="M132,36 Q138,30 144,36 Q150,30 156,36" fill="none" stroke="#fff" stroke-width="2"/>
+                        ${renderDeerChar(charId, 166, 98, 0.9, { pose: 'sitting', outfit: 'summer', shades: true, expr: 'happy' })}
                     `;
                     break;
 
                 case 'desk_work':
                     content = `
-                        <rect width="320" height="190" fill="#132036"/>
+                        <rect width="320" height="190" fill="#18263d"/>
+                        ${drawBookshelf(14, 34)}
+                        ${drawSnowyWindow(228, 16, 76, 60, 'night')}
                         <!-- Masa Lambası -->
-                        <path d="M266,132 L266,54 L236,64" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
-                        <polygon points="222,62 250,62 260,82 212,82" fill="#fbbf24"/>
-                        <polygon points="212,82 260,82 280,134 190,134" fill="#fde047" opacity="0.14"/>
-                        <!-- Gözlüklü Odaklanmış Geyik Karakter -->
-                        ${renderDeerChar(charId, 174, 92, 0.94, { pose: 'sitting', glasses: true, expr: 'thinking' })}
-                        <!-- Çalışma Masası & Laptop -->
-                        <rect x="0" y="132" width="320" height="58" fill="#475569"/>
-                        <rect x="34" y="88" width="78" height="44" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
-                        <rect x="24" y="130" width="98" height="6" rx="3" fill="#cbd5e1"/>
-                        <rect x="252" y="110" width="24" height="22" rx="4" fill="#ef4444"/>
+                        <path d="M276,132 L276,84 L250,92" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round"/>
+                        <polygon points="236,90 262,90 270,106 228,106" fill="#fbbf24"/>
+                        ${renderDeerChar(charId, 174, 92, 0.92, { pose: 'sitting', glasses: true, expr: 'thinking' })}
+                        <!-- Çalışma Masası, Laptop & Kahve -->
+                        <rect x="0" y="132" width="320" height="58" fill="#5c3a21"/>
+                        <rect x="78" y="88" width="76" height="44" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+                        <rect x="68" y="130" width="96" height="6" rx="3" fill="#cbd5e1"/>
+                        <rect x="246" y="110" width="22" height="22" rx="4" fill="#ef4444"/>
                     `;
                     break;
 
                 case 'gift_family':
                     content = `
-                        <rect width="320" height="190" fill="#241428"/>
-                        <polygon points="160,18 118,130 202,130" fill="#065f46"/>
-                        <circle cx="160" cy="16" r="6" fill="#fbbf24"/>
-                        <!-- Hediyeleşen Geyik Ailesi -->
-                        ${renderDeerChar(charId, 86, 102, 0.88, { pose: 'standing', expr: 'happy' })}
-                        ${renderDeerChar(partnerId, 234, 102, 0.88, { pose: 'standing', expr: 'excited' })}
-                        <!-- Hediye Kutuları -->
-                        <rect x="132" y="116" width="56" height="48" rx="6" fill="#ef4444"/>
-                        <rect x="155" y="116" width="10" height="48" fill="#fbbf24"/>
-                        <rect x="132" y="135" width="56" height="10" fill="#fbbf24"/>
-                        <rect x="194" y="132" width="36" height="32" rx="5" fill="#10b981"/>
-                        <rect x="209" y="132" width="6" height="32" fill="#fde047"/>
+                        <rect width="320" height="190" fill="#29172d"/>
+                        <rect x="0" y="142" width="320" height="48" fill="#472830"/>
+                        ${drawFireplace(50, 84)}
+                        ${drawChristmasTree(160, 82, 1.0)}
+                        ${renderDeerChar(charId, 96, 102, 0.86, { pose: 'standing', expr: 'happy' })}
+                        ${renderDeerChar(partnerId, 232, 102, 0.86, { pose: 'standing', expr: 'excited' })}
+                        <!-- Büyük Kurdeleli Hediye Kutuları -->
+                        <rect x="134" y="118" width="54" height="46" rx="6" fill="#ef4444"/>
+                        <rect x="156" y="118" width="10" height="46" fill="#fbbf24"/>
+                        <rect x="134" y="136" width="54" height="10" fill="#fbbf24"/>
+                        <rect x="194" y="134" width="36" height="30" rx="5" fill="#10b981"/>
+                        <rect x="209" y="134" width="6" height="30" fill="#fde047"/>
                     `;
                     break;
 
                 case 'music_chill':
                     content = `
-                        <rect width="320" height="190" fill="#191334"/>
-                        <rect x="20" y="20" width="84" height="84" rx="8" fill="#0c4a6e" stroke="#475569" stroke-width="4"/>
-                        <circle cx="48" cy="44" r="2.5" fill="#fff"/><circle cx="78" cy="68" r="2.5" fill="#fff"/>
+                        <rect width="320" height="190" fill="#1b1438"/>
+                        <rect x="0" y="142" width="320" height="48" fill="#2d204d"/>
+                        ${drawSnowyWindow(18, 16, 86, 76, 'night')}
+                        <!-- Plak Çalar & Hoparlör -->
+                        <rect x="20" y="116" width="76" height="28" rx="4" fill="#5c3a21"/>
+                        <circle cx="52" cy="116" r="14" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+                        <circle cx="52" cy="116" r="4" fill="#ef4444"/>
                         <!-- Berjer Koltuk & Kulaklıklı Geyik -->
-                        <rect x="122" y="82" width="116" height="86" rx="18" fill="#7c2d12"/>
-                        ${renderDeerChar(charId, 180, 96, 0.96, { pose: 'sitting', headphones: true, expr: 'sleepy' })}
-                        <text x="118" y="54" font-size="24">🎵</text><text x="242" y="58" font-size="24">🎶</text>
+                        <rect x="128" y="80" width="122" height="88" rx="18" fill="#7c2d12"/>
+                        ${renderDeerChar(charId, 188, 94, 0.94, { pose: 'sitting', headphones: true, expr: 'sleepy' })}
+                        <text x="118" y="54" font-size="22">🎵</text><text x="252" y="56" font-size="22">🎶</text>
                     `;
                     break;
 
                 case 'roadtrip_car':
                     content = `
                         <rect width="320" height="190" fill="#0f2c42"/>
-                        <polygon points="0,150 76,42 154,150" fill="#1e3a5f"/>
-                        <polygon points="120,150 218,32 320,150" fill="#172f4d"/>
-                        <rect x="0" y="146" width="320" height="44" fill="#cbd5e1"/>
-                        <!-- Kırmızı Araba & Üstünde Bavul/Çam -->
+                        <polygon points="0,148 76,38 154,148" fill="#1e3a5f"/>
+                        <polygon points="120,148 218,28 320,148" fill="#172f4d"/>
+                        <rect x="0" y="144" width="320" height="46" fill="#cbd5e1"/>
+                        <!-- Kuşlar & Karda İzleyen Tavşan -->
+                        <path d="M242,32 Q248,26 254,32 M262,42 Q268,36 274,42" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+                        ${drawSnowRabbit(286, 158, 0.85)}
+                        <!-- Kırmızı Araba & Üstünde Bavul -->
                         <rect x="92" y="56" width="54" height="22" rx="4" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
                         <path d="M58,120 L86,78 L224,78 L254,120 Z" fill="#b91c1c"/>
                         <rect x="94" y="84" width="122" height="36" rx="4" fill="#bae6fd"/>
@@ -853,26 +1515,25 @@
 
                 case 'window_rain':
                     content = `
-                        <rect width="320" height="190" fill="#112233"/>
-                        <rect x="20" y="16" width="142" height="118" rx="8" fill="#1e3a5f" stroke="#475569" stroke-width="5"/>
-                        <line x1="91" y1="16" x2="91" y2="134" stroke="#475569" stroke-width="4"/>
-                        <line x1="44" y1="34" x2="36" y2="54" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
-                        <line x1="74" y1="62" x2="66" y2="82" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
-                        <line x1="126" y1="42" x2="118" y2="62" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
-                        <line x1="138" y1="86" x2="130" y2="106" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
-                        ${renderDeerChar(charId, 236, 98, 0.96, { pose: 'standing', expr: 'thinking', outfit: 'sweater' })}
+                        <rect width="320" height="190" fill="#142638"/>
+                        <rect x="0" y="142" width="320" height="48" fill="#2c3e50"/>
+                        ${drawSnowyWindow(18, 16, 134, 106, 'rain')}
+                        ${drawSleepingCat(82, 118, 0.85, '#f59e0b')}
+                        ${drawBookshelf(256, 46)}
+                        ${renderDeerChar(charId, 200, 96, 0.94, { pose: 'standing', expr: 'thinking', outfit: 'sweater' })}
                     `;
                     break;
 
                 case 'board_game':
                     content = `
-                        <rect width="320" height="190" fill="#1b2b28"/>
-                        ${renderDeerChar(charId, 92, 86, 0.86, { pose: 'sitting', expr: 'excited' })}
-                        ${renderDeerChar(partnerId, 228, 86, 0.86, { pose: 'sitting', expr: 'happy' })}
-                        <ellipse cx="160" cy="152" rx="146" ry="34" fill="#78350f"/>
-                        <rect x="92" y="124" width="112" height="40" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
-                        <rect x="104" y="132" width="16" height="16" fill="#ef4444"/><rect x="128" y="132" width="16" height="16" fill="#10b981"/>
-                        <rect x="152" y="132" width="16" height="16" fill="#3b82f6"/><rect x="176" y="132" width="16" height="16" fill="#f59e0b"/>
+                        <rect width="320" height="190" fill="#1e2f2b"/>
+                        ${drawFireplace(160, 44)}
+                        ${renderDeerChar(charId, 86, 86, 0.86, { pose: 'sitting', expr: 'excited' })}
+                        ${renderDeerChar(partnerId, 234, 86, 0.86, { pose: 'sitting', expr: 'happy' })}
+                        <ellipse cx="160" cy="152" rx="148" ry="34" fill="#78350f"/>
+                        <rect x="90" y="124" width="114" height="40" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+                        <rect x="102" y="132" width="16" height="16" fill="#ef4444"/><rect x="126" y="132" width="16" height="16" fill="#10b981"/>
+                        <rect x="150" y="132" width="16" height="16" fill="#3b82f6"/><rect x="174" y="132" width="16" height="16" fill="#f59e0b"/>
                         <rect x="218" y="126" width="24" height="24" rx="5" fill="#fff"/>
                         <circle cx="225" cy="133" r="2.2" fill="#111"/><circle cx="235" cy="143" r="2.2" fill="#111"/>
                     `;
@@ -880,97 +1541,132 @@
 
                 case 'cancel_pajama':
                     content = `
-                        <rect width="320" height="190" fill="#142938"/>
+                        <rect width="320" height="190" fill="#162d3d"/>
+                        <rect x="0" y="140" width="320" height="50" fill="#2c3e50"/>
                         <!-- Telefon Bildirimi: Plan İptal -->
-                        <rect x="18" y="24" width="136" height="58" rx="14" fill="#0f172a" stroke="#34d399" stroke-width="2.5"/>
-                        <text x="86" y="48" text-anchor="middle" fill="#34d399" font-family="Fredoka" font-size="14" font-weight="700">Plan İptal! 😅</text>
-                        <text x="86" y="68" text-anchor="middle" fill="#cbd5e1" font-family="Nunito" font-size="11" font-weight="700">Evde pijama keyfi!</text>
-                        ${renderDeerChar(charId, 224, 98, 0.96, { pose: 'celebrating', outfit: 'pajama', expr: 'excited' })}
+                        <rect x="18" y="20" width="142" height="58" rx="14" fill="#0f172a" stroke="#34d399" stroke-width="2.5"/>
+                        <text x="89" y="44" text-anchor="middle" fill="#34d399" font-family="Fredoka" font-size="14" font-weight="700">Plan İptal! 😅</text>
+                        <text x="89" y="64" text-anchor="middle" fill="#cbd5e1" font-family="Nunito" font-size="11" font-weight="700">Evde pijama keyfi!</text>
+                        ${drawSleepingCat(68, 152, 0.95, '#fb923c')}
+                        ${renderDeerChar(charId, 224, 96, 0.94, { pose: 'celebrating', outfit: 'pajama', expr: 'excited' })}
                     `;
                     break;
 
                 case 'phone_chat':
                     content = `
-                        <rect width="320" height="190" fill="#101f36"/>
-                        <!-- Büyük Mesaj Baloncukları -->
-                        <rect x="18" y="22" width="144" height="34" rx="14" fill="#10b981"/>
-                        <text x="90" y="44" text-anchor="middle" fill="#fff" font-family="Nunito" font-size="12.5" font-weight="800">5 dk'ya oradayım! 🏃</text>
-                        <rect x="34" y="68" width="128" height="34" rx="14" fill="#3b82f6"/>
-                        <text x="98" y="90" text-anchor="middle" fill="#fff" font-family="Nunito" font-size="12.5" font-weight="800">Geliyorum! ✨</text>
-                        <rect x="18" y="114" width="96" height="30" rx="12" fill="#334155"/>
-                        <text x="66" y="134" text-anchor="middle" fill="#fde047" font-family="Nunito" font-size="14" font-weight="800">• • •</text>
-                        ${renderDeerChar(charId, 232, 98, 0.96, { pose: 'standing', expr: 'happy' })}
+                        <rect width="320" height="190" fill="#12233b"/>
+                        ${drawSnowyWindow(232, 16, 72, 62, 'night')}
+                        <rect x="18" y="20" width="144" height="34" rx="14" fill="#10b981"/>
+                        <text x="90" y="42" text-anchor="middle" fill="#fff" font-family="Nunito" font-size="12.5" font-weight="800">5 dk'ya oradayım! 🏃</text>
+                        <rect x="34" y="66" width="128" height="34" rx="14" fill="#3b82f6"/>
+                        <text x="98" y="88" text-anchor="middle" fill="#fff" font-family="Nunito" font-size="12.5" font-weight="800">Geliyorum! ✨</text>
+                        <rect x="18" y="112" width="96" height="30" rx="12" fill="#334155"/>
+                        <text x="66" y="132" text-anchor="middle" fill="#fde047" font-family="Nunito" font-size="14" font-weight="800">• • •</text>
+                        ${renderDeerChar(charId, 228, 98, 0.94, { pose: 'standing', expr: 'happy' })}
+                    `;
+                    break;
+
+                case 'pizza_delivery':
+                    content = `
+                        <rect width="320" height="190" fill="#231c33"/>
+                        <rect x="0" y="136" width="320" height="54" fill="#47332b"/>
+                        ${drawSnowyWindow(18, 16, 78, 58, 'night')}
+                        ${renderDeerChar(charId, 220, 92, 0.92, { pose: 'sitting', outfit: 'pajama', expr: 'excited' })}
+                        <!-- Sehpa & Açık Sıcak Pizza Kutusu -->
+                        <rect x="26" y="132" width="154" height="44" rx="6" fill="#5c3a21"/>
+                        <rect x="44" y="112" width="84" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                        <ellipse cx="86" cy="124" rx="30" ry="9" fill="#fbbf24"/>
+                        <circle cx="76" cy="122" r="3.5" fill="#dc2626"/><circle cx="92" cy="126" r="3.5" fill="#dc2626"/><circle cx="96" cy="120" r="3" fill="#dc2626"/>
+                        <rect x="142" y="106" width="16" height="28" rx="3" fill="#dc2626"/>
+                        ${drawSleepingCat(268, 164, 0.9, '#f59e0b')}
                     `;
                     break;
 
                 case 'bakery_dessert':
                     content = `
-                        <rect width="320" height="190" fill="#2c1922"/>
-                        ${renderDeerChar(charId, 218, 94, 0.95, { pose: 'sitting', expr: 'excited' })}
+                        <rect width="320" height="190" fill="#2e1b24"/>
+                        ${drawSnowyWindow(18, 16, 86, 66, 'night')}
+                        ${renderDeerChar(charId, 218, 94, 0.94, { pose: 'sitting', expr: 'excited' })}
                         <rect x="0" y="138" width="320" height="52" fill="#5c3a21"/>
-                        <!-- Çikolatalı Pasta & Sıcak Çikolata -->
                         <ellipse cx="96" cy="144" rx="54" ry="14" fill="#f8fafc"/>
                         <path d="M58,138 L134,138 L134,104 L58,104 Z" fill="#78350f"/>
                         <path d="M56,104 Q96,92 136,104 L136,114 Q96,120 56,114 Z" fill="#fef3c7"/>
                         <circle cx="96" cy="94" r="7" fill="#ef4444"/>
-                        <text x="26" y="64" font-size="24">✨</text>
                     `;
                     break;
 
                 case 'wallet_budget':
                     content = `
                         <rect width="320" height="190" fill="#172434"/>
-                        <!-- Cüzdan & Fiş -->
-                        <rect x="26" y="68" width="110" height="72" rx="10" fill="#78350f" stroke="#fbbf24" stroke-width="2"/>
-                        <rect x="100" y="92" width="42" height="24" rx="6" fill="#92400e" stroke="#fbbf24" stroke-width="1.5"/>
-                        <circle cx="114" cy="104" r="4" fill="#fde047"/>
-                        <rect x="44" y="42" width="54" height="30" rx="4" fill="#10b981"/>
-                        <text x="71" y="62" text-anchor="middle" fill="#fff" font-family="Fredoka" font-size="14" font-weight="700">₺₺₺</text>
-                        ${renderDeerChar(charId, 224, 98, 0.96, { pose: 'standing', expr: 'thinking' })}
+                        ${drawBookshelf(14, 24)}
+                        <!-- Masa, Pembe Kumbara & Altınlar -->
+                        <rect x="0" y="136" width="320" height="54" fill="#5c3a21"/>
+                        <ellipse cx="106" cy="120" rx="28" ry="20" fill="#f472b6" stroke="#db2777" stroke-width="2"/>
+                        <circle cx="132" cy="118" r="6" fill="#fbcfe8"/>
+                        <circle cx="100" cy="112" r="2.2" fill="#1e293b"/>
+                        <circle cx="106" cy="94" r="6" fill="#fbbf24"/><circle cx="120" cy="86" r="5" fill="#fde047"/>
+                        ${renderDeerChar(charId, 224, 96, 0.94, { pose: 'sitting', glasses: true, expr: 'thinking' })}
                     `;
                     break;
 
                 case 'calendar_plan':
                     content = `
                         <rect width="320" height="190" fill="#152438"/>
-                        <!-- Duvar Takvimi -->
-                        <rect x="26" y="20" width="114" height="118" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-                        <rect x="26" y="20" width="114" height="28" rx="10" fill="#dc2626"/>
-                        <text x="83" y="39" text-anchor="middle" fill="#fff" font-family="Fredoka" font-size="13" font-weight="700">ARALIK 🎄</text>
-                        <text x="42" y="72" fill="#10b981" font-size="16" font-weight="800">✅ Plan 1</text>
-                        <text x="42" y="96" fill="#10b981" font-size="16" font-weight="800">✅ Plan 2</text>
-                        <text x="42" y="120" fill="#0f172a" font-size="15" font-weight="800">📌 31 Ara</text>
-                        ${renderDeerChar(charId, 224, 98, 0.96, { pose: 'standing', glasses: true, expr: 'happy' })}
+                        <rect x="24" y="18" width="114" height="118" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                        <rect x="24" y="18" width="114" height="28" rx="10" fill="#dc2626"/>
+                        <text x="81" y="37" text-anchor="middle" fill="#fff" font-family="Fredoka" font-size="13" font-weight="700">ARALIK 🎄</text>
+                        <text x="40" y="70" fill="#10b981" font-size="15" font-weight="800">✅ Plan 1</text>
+                        <text x="40" y="94" fill="#10b981" font-size="15" font-weight="800">✅ Plan 2</text>
+                        <text x="40" y="118" fill="#0f172a" font-size="14" font-weight="800">📌 31 Ara</text>
+                        ${renderDeerChar(charId, 224, 98, 0.94, { pose: 'standing', glasses: true, expr: 'happy' })}
                     `;
                     break;
 
                 case 'warm_hug':
                     content = `
                         <rect width="320" height="190" fill="#2e1328"/>
-                        <circle cx="160" cy="96" r="68" fill="#f43f5e" opacity="0.22"/>
-                        ${renderDeerChar(charId, 128, 102, 0.94, { pose: 'standing', expr: 'happy' })}
-                        ${renderDeerChar(partnerId, 192, 102, 0.94, { pose: 'standing', expr: 'happy' })}
-                        <text x="44" y="64" font-size="24">💛</text><text x="250" y="64" font-size="24">💖</text><text x="148" y="38" font-size="22">✨</text>
+                        ${drawFireplace(48, 84)}
+                        <circle cx="170" cy="96" r="66" fill="#f43f5e" opacity="0.22"/>
+                        ${renderDeerChar(charId, 138, 102, 0.92, { pose: 'standing', expr: 'happy' })}
+                        ${renderDeerChar(partnerId, 202, 102, 0.92, { pose: 'standing', expr: 'happy' })}
+                        <text x="108" y="48" font-size="22">💛</text><text x="236" y="54" font-size="22">💖</text>
                     `;
                     break;
 
                 case 'mirror_outfit':
                     content = `
                         <rect width="320" height="190" fill="#231a30"/>
-                        <!-- Boy Aynası -->
-                        <ellipse cx="86" cy="96" rx="48" ry="74" fill="#bae6fd" stroke="#fbbf24" stroke-width="5"/>
+                        <rect x="0" y="148" width="320" height="42" fill="#3d2c4a"/>
+                        <ellipse cx="86" cy="94" rx="48" ry="72" fill="#bae6fd" stroke="#fbbf24" stroke-width="5"/>
                         <path d="M58,52 L106,36 M52,80 L118,58" stroke="#ffffff" stroke-width="4" opacity="0.45"/>
-                        ${renderDeerChar(charId, 214, 96, 0.94, { pose: 'full', outfit: 'coat', expr: 'happy' })}
+                        <!-- Portmanto -->
+                        <rect x="276" y="44" width="6" height="114" fill="#78350f"/>
+                        <circle cx="279" cy="48" r="10" fill="#dc2626"/>
+                        ${renderDeerChar(charId, 206, 94, 0.92, { pose: 'full', outfit: 'coat', expr: 'happy' })}
                     `;
                     break;
 
                 case 'sport_active':
                     content = `
-                        <rect width="320" height="190" fill="#0f2d38"/>
-                        <circle cx="52" cy="38" r="18" fill="#fbbf24"/>
-                        <path d="M0,154 Q160,126 320,154 L320,190 L0,190 Z" fill="#e2e8f0"/>
-                        <text x="242" y="62" font-size="28">⚡</text>
-                        ${renderDeerChar(charId, 160, 94, 0.94, { pose: 'full', outfit: 'sport', expr: 'excited' })}
+                        <rect width="320" height="190" fill="#0f3a4a"/>
+                        <circle cx="52" cy="36" r="18" fill="#fde047"/>
+                        <path d="M0,152 Q160,124 320,152 L320,190 L0,190 Z" fill="#10b981"/>
+                        <path d="M0,168 Q160,146 320,168 L320,190 L0,190 Z" fill="#cbd5e1"/>
+                        ${drawSquirrel(264, 152, 0.95)}
+                        ${renderDeerChar(charId, 158, 92, 0.92, { pose: 'full', outfit: 'sport', expr: 'excited' })}
+                    `;
+                    break;
+
+                case 'peaceful_sleep':
+                    content = `
+                        <rect width="320" height="190" fill="#081224"/>
+                        ${drawSnowyWindow(208, 16, 92, 72, 'night')}
+                        <rect x="26" y="122" width="268" height="62" rx="12" fill="#1e3a8a"/>
+                        <rect x="34" y="110" width="68" height="24" rx="10" fill="#f8fafc"/>
+                        ${renderDeerChar(charId, 86, 100, 0.9, { pose: 'sleeping', expr: 'sleepy', outfit: 'pajama' })}
+                        <path d="M90,116 Q180,96 292,120 L292,184 L90,184 Z" fill="#312e81"/>
+                        <text x="122" y="64" fill="#93c5fd" font-family="Fredoka" font-size="18" font-weight="700">Zzz...</text>
+                        ${drawSleepingCat(236, 148, 0.95, '#f59e0b')}
                     `;
                     break;
 
@@ -978,15 +1674,17 @@
                 default:
                     content = `
                         <rect width="320" height="190" fill="#081328"/>
-                        <text x="36" y="54" font-size="28">🎆</text><text x="148" y="42" font-size="24">✨</text><text x="252" y="56" font-size="28">🎇</text>
-                        <rect x="122" y="12" width="76" height="24" rx="12" fill="rgba(251,191,36,0.2)" stroke="#fbbf24" stroke-width="1.2"/>
+                        <!-- Şehir Silueti -->
+                        <rect x="14" y="96" width="38" height="60" fill="#0f172a"/><rect x="60" y="78" width="44" height="78" fill="#1e293b"/>
+                        <rect x="218" y="84" width="42" height="72" fill="#1e293b"/><rect x="268" y="102" width="38" height="54" fill="#0f172a"/>
+                        <text x="34" y="54" font-size="28">🎆</text><text x="148" y="42" font-size="22">✨</text><text x="252" y="56" font-size="28">🎇</text>
+                        <rect x="122" y="12" width="76" height="24" rx="12" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.2"/>
                         <text x="160" y="28" text-anchor="middle" fill="#fde047" font-family="monospace" font-size="12" font-weight="800">00:00</text>
-                        <!-- Balkonda İzleyen Geyik Ailesi -->
                         ${renderDeerChar(charId, 96, 108, 0.84, { pose: 'standing', expr: 'excited' })}
                         ${renderDeerChar('deer_kid', 160, 118, 0.66, { pose: 'standing', expr: 'excited' })}
                         ${renderDeerChar(partnerId, 224, 108, 0.84, { pose: 'standing', expr: 'happy' })}
                         <rect x="0" y="148" width="320" height="42" fill="#1e293b"/>
-                        <line x1="0" y1="148" x2="320" y2="148" stroke="#64748b" stroke-width="4"/>
+                        <line x1="0" y1="148" x2="320" y2="148" stroke="#fbbf24" stroke-width="3.5"/>
                     `;
                     break;
             }
@@ -995,7 +1693,7 @@
         }
 
         /* =========================================================
-           4. 60 GÜNLÜK HAYAT & KARAKTER ANALİZİ SORUSU
+           5. 60 GÜNLÜK HAYAT & KARAKTER ANALİZİ SORUSU
            ========================================================= */
         const QUESTIONS = [
             { cat: "Yılbaşı Gecesi 🎄", q: "İdeal yılbaşı gecesi onun için hangisidir?", opts: [
@@ -1019,7 +1717,7 @@
             { cat: "Plan İptali 📅", q: "Yorgun olduğu bir gün dışarı çıkma planı iptal olunca ne hisseder?", opts: [
                 { text: "İçinden gizlice sevinir, evde pijama keyfi yapar", scene: "cancel_pajama" },
                 { text: "Hemen dizi/film açıp akşamı değerlendirir", scene: "tv_sofa" },
-                { text: "Erkenden uyuyup güzelce dinlenir", scene: "morning_alarm" },
+                { text: "Erkenden uyuyup güzelce dinlenir", scene: "peaceful_sleep" },
                 { text: "Üzülür, yine de tek başına yürüyüşe çıkar", scene: "snow_walk" }
             ]},
             { cat: "Kahve & Çay ☕", q: "Gün içinde sıcak içecek alışkanlığı nasıldır?", opts: [
@@ -1029,19 +1727,19 @@
                 { text: "Çok aramaz, canı çekerse içer", scene: "window_rain" }
             ]},
             { cat: "Hafta Sonu 🗓️", q: "Boş bir pazar gününü nasıl geçirmeyi sever?", opts: [
-                { text: "Öğlene kadar uyuyup evde dinlenerek", scene: "morning_alarm" },
+                { text: "Öğlene kadar uyuyup evde dinlenerek", scene: "peaceful_sleep" },
                 { text: "Aileyle/arkadaşlarla uzun kahvaltı yaparak", scene: "family_dinner" },
-                { text: "Dışarı çıkıp yürüyüş, alışveriş veya gezmeyle", scene: "market_shop" },
+                { text: "Dışarı çıkıp yürüyüş, alışveriş veya gezmeyle", scene: "shopping_street" },
                 { text: "Evi toparlayıp yeni hafta için plan yaparak", scene: "calendar_plan" }
             ]},
             { cat: "Akşam Yemeği 🍽️", q: "İş/okul dönüşü akşam yemeğinde genellikle ne yapar?", opts: [
                 { text: "Üşenmez, mutfağa girip kendi yemeğini yapar", scene: "kitchen_cook" },
                 { text: "Pratik tatlı/atıştırmalık bir şeyler hazırlar", scene: "bakery_dessert" },
-                { text: "Telefondan sipariş verip keyfine bakar", scene: "phone_chat" },
+                { text: "Telefondan pizza/yemek sipariş verip keyfine bakar", scene: "pizza_delivery" },
                 { text: "Dizi karşısında koltukta bir şeyler yer", scene: "tv_sofa" }
             ]},
             { cat: "Sosyal Pil 🔋", q: "Kalabalık bir günün ardından nasıl şarj olur?", opts: [
-                { text: "Kimseyle konuşmadan sessizce dinlenerek", scene: "morning_alarm" },
+                { text: "Kimseyle konuşmadan sessizce dinlenerek", scene: "peaceful_sleep" },
                 { text: "Kulaklığı takıp sevdiği müzikleri dinleyerek", scene: "music_chill" },
                 { text: "Sıcak bir içecekle camdan dışarıyı izleyerek", scene: "window_rain" },
                 { text: "En yakın arkadaşıyla günün dedikodusunu yaparak", scene: "tea_coffee" }
@@ -1049,13 +1747,13 @@
             { cat: "Yolculuk & Trafik 🚌", q: "Toplu taşımada veya uzun yolda vakit nasıl geçer?", opts: [
                 { text: "Kulaklık takılı, camdan dışarıyı izleyerek", scene: "music_chill" },
                 { text: "Telefonda sosyal medya veya mesajlarla ilgilenerek", scene: "phone_chat" },
-                { text: "Yolun 15. dakikasında uykuya dalarak", scene: "morning_alarm" },
+                { text: "Yolun 15. dakikasında uykuya dalarak", scene: "peaceful_sleep" },
                 { text: "Aileyle/arkadaşlarla yolda sohbet ederek", scene: "roadtrip_car" }
             ]},
             { cat: "Alışveriş Alışkanlığı 🛍️", q: "Bir mağazaya veya alışveriş sitesine girdiğinde nasıldır?", opts: [
                 { text: "Ne lazımsa alıp 10 dakikada çıkar", scene: "market_shop" },
                 { text: "Bütçeyi hesaplayıp günlerce düşünür", scene: "wallet_budget" },
-                { text: "İndirim görünce dayanamayıp hediye alır", scene: "gift_family" },
+                { text: "İndirim görünce dayanamayıp hediye alır", scene: "shopping_street" },
                 { text: "Ayna karşısında kombin deneyip özenle seçer", scene: "mirror_outfit" }
             ]},
             { cat: "Gece 02:00 🌙", q: "Gece geç saatte uyuyamadığında onu ne yaparken bulursun?", opts: [
@@ -1067,7 +1765,7 @@
             { cat: "Stres Yönetimi 🧘", q: "Çok stresli bir gün geçirdiğinde ilk ne yapar?", opts: [
                 { text: "Güvendiği birini arayıp içini döker", scene: "warm_hug" },
                 { text: "Dışarı çıkıp temiz havada yürüyüş yapar", scene: "snow_walk" },
-                { text: "Uyuyup ertesi güne temiz başlangıç yapar", scene: "morning_alarm" },
+                { text: "Uyuyup ertesi güne temiz başlangıç yapar", scene: "peaceful_sleep" },
                 { text: "Komik bir dizi/film açıp kafasını dağıtır", scene: "tv_sofa" }
             ]},
             { cat: "Zaman Yönetimi ⏰", q: "Arkadaş buluşmalarına dakiklik konusunda nasıldır?", opts: [
@@ -1092,7 +1790,7 @@
                 { text: "30 dakika ne izlesem diye arayıp sonunda vazgeçer", scene: "window_rain" },
                 { text: "Daha önce sevdiği eski bir diziyi tekrar açar", scene: "tv_sofa" },
                 { text: "Yeni çıkan popüler ne varsa hemen ona başlar", scene: "night_phone" },
-                { text: "İzlerken 20. dakikada uykuya dalar", scene: "morning_alarm" }
+                { text: "İzlerken 20. dakikada uykuya dalar", scene: "peaceful_sleep" }
             ]},
             { cat: "Müzik Zevki 🎧", q: "Günlük hayatta müzikle ilişkisi nasıldır?", opts: [
                 { text: "Yürürken, çalışırken, her an kulaklığı takılıdır", scene: "music_chill" },
@@ -1102,7 +1800,7 @@
             ]},
             { cat: "Hediye Seçimi 🎁", q: "Bir arkadaşına hediye alırken nasıl davranır?", opts: [
                 { text: "Haftalar öncesinden düşünüp kişiye özel hediye alır", scene: "gift_family" },
-                { text: "Son gün mağazaları gezip en güzelini seçer", scene: "market_shop" },
+                { text: "Son gün mağazaları gezip en güzelini seçer", scene: "shopping_street" },
                 { text: "Bütçesine uygun ve kullanışlı bir şey seçer", scene: "wallet_budget" },
                 { text: "Birlikte yemek/kahve gibi anı biriktirmeyi seçer", scene: "family_dinner" }
             ]},
@@ -1120,8 +1818,8 @@
             ]},
             { cat: "Tatil Tercihi ✈️", q: "1 haftalık izni olsa hangi tatili seçer?", opts: [
                 { text: "Arabaya atlayıp aileyle/arkadaşlarla yol gezisi", scene: "roadtrip_car" },
-                { text: "Doğa içinde karlı sakin bir dağ evi", scene: "snow_walk" },
-                { text: "Yeni yerler ve eğlenceli akşamlar", scene: "party_friends" },
+                { text: "Doğa içinde karlı sakin bir dağ evi", scene: "mountain_cabin" },
+                { text: "Güneşli deniz, kum ve yaz tatili", scene: "summer_beach" },
                 { text: "Evde kalıp tamamen kafa dinlemek", scene: "cancel_pajama" }
             ]},
             { cat: "İltifat Tepkisi 😊", q: "Biri ona içten bir iltifat ettiğinde ne yapar?", opts: [
@@ -1158,7 +1856,7 @@
                 { text: "Elinden her yemek gelir, misafir ağırlamayı sever", scene: "kitchen_cook" },
                 { text: "Tatlı, kek ve kurabiye işlerinde çok iyidir", scene: "bakery_dessert" },
                 { text: "Karnını doyuracak kadar temel yemekleri yapar", scene: "market_shop" },
-                { text: "Mutfakla pek arası yoktur, hazır/sipariş sever", scene: "phone_chat" }
+                { text: "Mutfakla pek arası yoktur, pizza/sipariş sever", scene: "pizza_delivery" }
             ]},
             { cat: "Para & Bütçe 💳", q: "Harcama ve birikim konusunda hangisi ona daha yakın?", opts: [
                 { text: "Hesaplıdır, geleceği için kenara para ayırır", scene: "wallet_budget" },
@@ -1188,13 +1886,13 @@
                 { text: "Kimseye söylemez, sonuna kadar güvenilir biridir", scene: "warm_hug" },
                 { text: "Ağzından çıkmaz ama senin adına endişelenip düşünür", scene: "window_rain" },
                 { text: "Sakinleştirip sana en mantıklı çözümü sunar", scene: "tea_coffee" },
-                { text: "Bir hafta sonra detayı bile unutabilir, kafası rahattır", scene: "morning_alarm" }
+                { text: "Bir hafta sonra detayı bile unutabilir, kafası rahattır", scene: "peaceful_sleep" }
             ]},
             { cat: "Saat 00:00 🎆", q: "Yılbaşı gecesi tam gece yarısında onu ne yaparken görürsün?", opts: [
                 { text: "Geri sayım yapıp yanındakilere sarılırken", scene: "warm_hug" },
                 { text: "Sevdiklerine yeni yıl mesajı atarken", scene: "phone_chat" },
                 { text: "Balkondan ailece havai fişekleri izlerken", scene: "midnight_fireworks" },
-                { text: "Çoktan uykusu gelmiş, esnerken", scene: "morning_alarm" }
+                { text: "Çoktan uykusu gelmiş, uyurken", scene: "peaceful_sleep" }
             ]},
             { cat: "Karar Verme 🤔", q: "Restoranda menüye bakarken ne kadar sürede karar verir?", opts: [
                 { text: "Hemen ne istediğini bilir, ilk o sipariş verir", scene: "family_dinner" },
@@ -1221,10 +1919,10 @@
                 { text: "Kendine ve sevdiklerine daha çok vakit ayırmak", scene: "warm_hug" }
             ]},
             { cat: "Mevsim Tercihi ❄️", q: "En sevdiği mevsim ve hava hangisidir?", opts: [
-                { text: "Kış! Kazaklar, kar ve sıcak içecekler", scene: "tea_coffee" },
+                { text: "Kış! Kazaklar, kar ve dağ evi", scene: "mountain_cabin" },
                 { text: "Sonbahar! Hafif serin, yağmurlu ve huzurlu", scene: "window_rain" },
-                { text: "İlkbahar! Güneşli ama bunaltmayan yürüyüş havası", scene: "snow_walk" },
-                { text: "Yaz! Uzun akşamlar, yol gezileri ve tatil", scene: "roadtrip_car" }
+                { text: "İlkbahar! Güneşli ama bunaltmayan yürüyüş havası", scene: "sport_active" },
+                { text: "Yaz! Deniz, güneş ve uzun tatil günleri", scene: "summer_beach" }
             ]},
             { cat: "Beklenmedik Misafir 🚪", q: "Bir arkadaşı '10 dakikaya kahveye geliyorum' dese ne yapar?", opts: [
                 { text: "Çok sevinir, hemen çay/kahve hazırlığına başlar", scene: "tea_coffee" },
@@ -1246,7 +1944,7 @@
             ]},
             { cat: "Tatlı mı Tuzlu mu? 🍪", q: "Canı bir şeyler atıştırmak istediğinde eli neye gider?", opts: [
                 { text: "Kesinlikle tatlı! Çikolata, pasta veya kurabiye", scene: "bakery_dessert" },
-                { text: "Tuzlu! Patlamış mısır, cips veya kuruyemiş", scene: "tv_sofa" },
+                { text: "Tuzlu! Pizza, patlamış mısır veya cips", scene: "pizza_delivery" },
                 { text: "Meyve veya daha hafif, sağlıklı atıştırmalıklar", scene: "market_shop" },
                 { text: "Sadece sıcak bir kahve/çay ona yeter", scene: "tea_coffee" }
             ]},
@@ -1271,7 +1969,7 @@
             { cat: "Yemek Seçimi 🍕", q: "Dışarıda arkadaşlarla yemek yenecekse nereyi önerir?", opts: [
                 { text: "Güzel kahvesi ve tatlısı olan sıcak bir kafe", scene: "bakery_dessert" },
                 { text: "Doyurucu, lezzetli yemekleri olan bilinen bir mekan", scene: "family_dinner" },
-                { text: "Daha önce denemedikleri yeni ve farklı bir yer", scene: "roadtrip_car" },
+                { text: "Daha önce denemedikleri yeni ve farklı bir yer", scene: "shopping_street" },
                 { text: "'Fark etmez, siz nereyi isterseniz uyarım' der", scene: "warm_hug" }
             ]},
             { cat: "Kış Giyimi 🧣", q: "Soğuk havalarda giyim tarzı nasıldır?", opts: [
@@ -1284,7 +1982,7 @@
                 { text: "Önce borçları kapatıp sağlam bir yatırım yapar", scene: "wallet_budget" },
                 { text: "Hemen bavulunu toplayıp uzun bir tura çıkar", scene: "roadtrip_car" },
                 { text: "Ailesine ve yakın dostlarına büyük sürprizler yapar", scene: "gift_family" },
-                { text: "Kimseye çaktırmadan sakin ve konforlu bir hayat kurar", scene: "window_rain" }
+                { text: "Kimseye çaktırmadan sakin bir dağ evi alır", scene: "mountain_cabin" }
             ]},
             { cat: "Doğum Günü 🎂", q: "Kendi doğum günlerini nasıl kutlamayı sever?", opts: [
                 { text: "En yakın birkaç arkadaşıyla samimi bir yemek/kahve", scene: "tea_coffee" },
@@ -1296,7 +1994,7 @@
                 { text: "Müzik açıp kendi halinde takılmak", scene: "music_chill" },
                 { text: "Dizi/film maratonu yapmak", scene: "tv_sofa" },
                 { text: "Mutfakta yeni bir tarif veya yemek denemek", scene: "kitchen_cook" },
-                { text: "Sessizce dinlenip kafa toplamak", scene: "cancel_pajama" }
+                { text: "Sessizce dinlenip kafa toplamak", scene: "peaceful_sleep" }
             ]},
             { cat: "İş / Okul Çıkışı 🌆", q: "Yoğun bir günün ardından eve ilk girdiğinde ne yapar?", opts: [
                 { text: "Anında rahat ev kıyafetlerini giyip koltuğa uzanır", scene: "cancel_pajama" },
@@ -1326,7 +2024,7 @@
                 { text: "Çocuk gibi sevinir, paketi hemen heyecanla açar", scene: "gift_family" },
                 { text: "Çok duygulanır, 'Hiç gerek yoktu' deyip sarılır", scene: "warm_hug" },
                 { text: "Paketi yırtmadan özenle açar, notunu saklar", scene: "window_rain" },
-                { text: "Hemen karşılığında ona ne alsam diye düşünür", scene: "market_shop" }
+                { text: "Hemen karşılığında ona ne alsam diye düşünür", scene: "shopping_street" }
             ]},
             { cat: "Enerji Kaynağı ✨", q: "Onu gün içinde en hızlı mutlu eden küçük şey nedir?", opts: [
                 { text: "Güzel bir kahve veya sevdiği bir tatlı", scene: "bakery_dessert" },
@@ -1344,7 +2042,7 @@
                 { text: "Sevdikleriyle sağlık, huzur ve bol kahkaha", scene: "warm_hug" },
                 { text: "Kariyer/okulda büyük başarı ve bol kazanç", scene: "desk_work" },
                 { text: "Bol bol seyahat ve yeni deneyimler", scene: "roadtrip_car" },
-                { text: "Stressiz, sakin ve keyifli bir yıl", scene: "midnight_fireworks" }
+                { text: "Stressiz, sakin ve keyifli bir yıl", scene: "mountain_cabin" }
             ]},
             { cat: "Hafta İçi Akşamı 🌃", q: "Sıradan bir çarşamba akşamını nasıl geçirir?", opts: [
                 { text: "Yemek, çay ve dizi/film üçlüsüyle", scene: "tv_sofa" },
@@ -1374,7 +2072,7 @@
         ];
 
         /* =========================================================
-           5. UTF-8 GÜVENLİ BASE64URL & DURUM YÖNETİMİ
+           6. UTF-8 GÜVENLİ BASE64URL & DURUM YÖNETİMİ
            ========================================================= */
         function encodeState(obj) {
             try {
@@ -1401,8 +2099,8 @@
             }
         }
 
-        const STORAGE_QUIZ_KEY = 'yilbasi_v4_latest_quiz';
-        const STORAGE_BOARD_PREFIX = 'yilbasi_v4_board_';
+        const STORAGE_QUIZ_KEY = 'yilbasi_v5_latest_quiz';
+        const STORAGE_BOARD_PREFIX = 'yilbasi_v5_board_';
 
         const state = {
             creatorName: '',
@@ -1455,7 +2153,7 @@
         }
 
         /* =========================================================
-           6. NOEL BABA'NIN 10 EVLİK DOSTLUK KÖYÜ (0..10 POZİTİF EVLER)
+           7. NOEL BABA'NIN 10 EVLİK DOSTLUK KÖYÜ (0..10)
            ========================================================= */
         const HOUSE_LEVELS = [
             { score: 0,  name: "Yeni Tanışık Durağı",  emoji: "❄️", comment: "Sıcak bir başlangıç! Yeni yılda bol bol kahve içip birbirinizi yakından tanıma zamanı! ☕💛" },
@@ -1573,17 +2271,10 @@
         function buildVillagePostcardSVG(quizObj, participants, highlightName = '') {
             const titleText = `${escapeHtml(quizObj.n)} • 10 Evlik Dostluk Köyü`;
             const coords = [
-                { x: 86,  y: 462 }, // 0
-                { x: 248, y: 462 }, // 1
-                { x: 422, y: 458 }, // 2
-                { x: 602, y: 458 }, // 3
-                { x: 785, y: 455 }, // 4
-                { x: 852, y: 315 }, // 5
-                { x: 658, y: 305 }, // 6
-                { x: 455, y: 305 }, // 7
-                { x: 245, y: 300 }, // 8
-                { x: 355, y: 158 }, // 9
-                { x: 758, y: 152 }  // 10
+                { x: 86,  y: 462 }, { x: 248, y: 462 }, { x: 422, y: 458 },
+                { x: 602, y: 458 }, { x: 785, y: 455 }, { x: 852, y: 315 },
+                { x: 658, y: 305 }, { x: 455, y: 305 }, { x: 245, y: 300 },
+                { x: 355, y: 158 }, { x: 758, y: 152 }
             ];
 
             const housesMarkup = coords.map((pt, idx) => renderVillageHouseSVG(idx, pt.x, pt.y)).join('');
@@ -1622,39 +2313,31 @@
                         <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
                     </linearGradient>
                 </defs>
-
                 <rect width="960" height="540" fill="url(#vSky)"/>
                 <path d="M0,105 Q260,30 520,90 T960,65 L960,145 Q700,175 460,130 T0,165 Z" fill="url(#vAurora)"/>
-
                 <circle cx="88" cy="78" r="26" fill="#fef08a"/>
                 <circle cx="100" cy="72" r="22" fill="#07152c"/>
                 <g fill="#fff" opacity="0.8">
                     <circle cx="195" cy="48" r="2"/><circle cx="320" cy="36" r="1.8"/><circle cx="480" cy="54" r="2.2"/>
                     <circle cx="620" cy="38" r="1.8"/><circle cx="845" cy="50" r="2.2"/><circle cx="910" cy="88" r="1.8"/>
                 </g>
-
                 <path d="M0,185 Q240,125 480,170 T960,150 L960,540 L0,540 Z" fill="#cbd5e1"/>
                 <path d="M0,255 Q280,215 560,250 T960,235 L960,540 L0,540 Z" fill="#e2e8f0"/>
                 <path d="M0,390 Q320,365 640,395 T960,380 L960,540 L0,540 Z" fill="#f1f5f9"/>
-
                 <g fill="#065f46">
                     <polygon points="155,155 135,205 175,205"/><polygon points="545,145 525,195 565,195"/>
                     <polygon points="915,155 895,205 935,205"/><polygon points="95,280 75,330 115,330"/>
                     <polygon points="920,410 900,460 940,460"/>
                 </g>
-
                 <path d="M86,475 L785,468 C905,465 915,325 852,322 L245,314 C145,310 175,172 355,168 L758,162"
                       fill="none" stroke="#94a3b8" stroke-width="20" stroke-linecap="round" opacity="0.45"/>
                 <path d="M86,475 L785,468 C905,465 915,325 852,322 L245,314 C145,310 175,172 355,168 L758,162"
                       fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-dasharray="9 9" stroke-linecap="round"/>
-
                 ${housesMarkup}
                 ${santasMarkup}
                 ${emptyHint}
-
                 <rect x="24" y="16" width="380" height="34" rx="17" fill="rgba(4,12,26,0.82)" stroke="rgba(251,191,36,0.55)" stroke-width="1.3"/>
                 <text x="42" y="38" fill="#fef08a" font-family="Fredoka, sans-serif" font-size="15.5" font-weight="700">🏡 ${titleText}</text>
-
                 <text x="938" y="528" text-anchor="end" fill="#475569" font-family="Nunito, sans-serif" font-size="11.5" font-weight="800">Noel Baba'nın 10 Evlik Dostluk Köyü • 2027</text>
             </svg>`;
         }
@@ -1696,13 +2379,8 @@
         function addSampleFriendAndRefresh(containerId) {
             if (!state.activeQuiz) return;
             const samples = [
-                { n: 'Zeynep', s: 10 },
-                { n: 'Mert',   s: 8 },
-                { n: 'Elif',   s: 6 },
-                { n: 'Kerem',  s: 4 },
-                { n: 'Selin',  s: 9 },
-                { n: 'Can',    s: 2 },
-                { n: 'Deniz',  s: 0 }
+                { n: 'Zeynep', s: 10 }, { n: 'Mert', s: 8 }, { n: 'Elif', s: 6 },
+                { n: 'Kerem', s: 4 }, { n: 'Selin', s: 9 }, { n: 'Can', s: 2 }, { n: 'Deniz', s: 0 }
             ];
             const existing = getBoard(state.activeQuiz.id);
             const pick = samples[existing.length % samples.length];
@@ -1713,7 +2391,7 @@
         }
 
         /* =========================================================
-           7. EKRAN, TOAST & KARAKTER SEÇİCİ YARDIMCILARI
+           8. EKRAN, TOAST & KARAKTER SEÇİCİ YARDIMCILARI
            ========================================================= */
         function showScreen(id) {
             ['screen-home', 'screen-create-profile', 'screen-create-quiz', 'screen-share', 'screen-friend-intro', 'screen-friend-quiz', 'screen-friend-result']
@@ -1773,7 +2451,7 @@
         }
 
         /* =========================================================
-           8. TEST OLUŞTURMA AKIŞI
+           9. TEST OLUŞTURMA AKIŞI
            ========================================================= */
         function openCreateProfile() {
             AudioEngine.chime();
@@ -1871,7 +2549,7 @@
         }
 
         /* =========================================================
-           9. ARKADAŞ TESTİ ÇÖZME & ANINDA SONUÇ AKIŞI
+           10. ARKADAŞ TESTİ ÇÖZME & ANINDA SONUÇ AKIŞI
            ========================================================= */
         function openFriendIntro(quizObj, encodedStr) {
             state.activeQuiz = quizObj;
@@ -2015,8 +2693,13 @@
             triggerFireworks(score >= 7 ? 7 : 4);
         }
 
+        function buildResultShareUrl() {
+            const resObj = { qid: state.activeQuiz.id, n: state.friendName, s: state.playScore };
+            return `${getBaseUrl()}?sonuc=${encodeState(resObj)}`;
+        }
+
         /* =========================================================
-           10. OLAY DİNLEYİCİLERİ
+           11. OLAY DİNLEYİCİLERİ
            ========================================================= */
         $('btn-music-toggle').addEventListener('click', () => {
             AudioEngine.musicEnabled = !AudioEngine.musicEnabled;
@@ -2040,6 +2723,21 @@
         $('btn-begin-create-quiz').addEventListener('click', startCreateQuestions);
         $('btn-swap-question').addEventListener('click', swapCreateQuestion);
         $('btn-open-my-saved-quiz').addEventListener('click', () => { AudioEngine.chime(); openSharePanel(); });
+
+        $('btn-join-code').addEventListener('click', () => {
+            const raw = $('input-paste-code').value.trim();
+            if (!raw) { showToast('Lütfen bir link veya test kodu yapıştır!', true); return; }
+            let code = raw;
+            if (raw.includes('test=')) code = raw.split('test=')[1].split('&')[0];
+            const qData = decodeState(code);
+            if (qData && qData.n && Array.isArray(qData.q) && Array.isArray(qData.r)) {
+                AudioEngine.sparkle();
+                openFriendIntro(qData, code);
+            } else {
+                AudioEngine.wrong();
+                showToast('Geçersiz test linki veya kodu!', true);
+            }
+        });
 
         $('btn-copy-link').addEventListener('click', () => {
             AudioEngine.chime();
@@ -2066,18 +2764,18 @@
         $('btn-share-res-wa').addEventListener('click', () => {
             AudioEngine.chime();
             const rank = getFriendshipRank(state.playScore);
-            const msg = `🎄 ${state.activeQuiz.n}'ın Yılbaşı Dostluk Testini çözdüm! Skorum: ${state.playScore}/10 (%${state.playScore * 10}) — ${rank.emoji} ${rank.title}! 🏡🎅`;
+            const resUrl = buildResultShareUrl();
+            const msg = `🎄 ${state.activeQuiz.n}'ın Yılbaşı Dostluk Testini çözdüm! Skorum: ${state.playScore}/10 (%${state.playScore * 10}) — ${rank.emoji} ${rank.title}! 🏡🎅\nKöyüne eklemek için: ${resUrl}`;
             window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
         });
         $('btn-copy-res-text').addEventListener('click', () => {
             AudioEngine.chime();
-            const rank = getFriendshipRank(state.playScore);
-            copyText(`🎄 ${state.activeQuiz.n}'ın Yılbaşı Dostluk Testi Skorum: ${state.playScore}/10 — ${rank.emoji} ${rank.title}`, 'Sonuç metni kopyalandı! 📋');
+            copyText(buildResultShareUrl(), 'Sonuç linki kopyalandı! 📋');
         });
         $('btn-create-own-after').addEventListener('click', openCreateProfile);
 
         /* =========================================================
-           11. GÖRSEL EFEKTLER: IŞIKLAR, KAR & HAVAİ FİŞEK
+           12. GÖRSEL EFEKTLER: IŞIKLAR, KAR & HAVAİ FİŞEK
            ========================================================= */
         const snowCanvas = $('snow-canvas');
         const snowCtx = snowCanvas.getContext('2d');
@@ -2174,7 +2872,7 @@
         }
 
         /* =========================================================
-           12. BAŞLANGIÇ & URL YÖNLENDİRMESİ (?test=...)
+           13. BAŞLANGIÇ & URL YÖNLENDİRMESİ (?test=... & ?sonuc=...)
            ========================================================= */
         function boot() {
             resizeAll();
@@ -2197,11 +2895,25 @@
             try {
                 const params = new URLSearchParams(window.location.search);
                 const testParam = params.get('test');
+                const sonucParam = params.get('sonuc');
+
                 if (testParam) {
                     const qData = decodeState(testParam);
                     if (qData && qData.n && Array.isArray(qData.q) && Array.isArray(qData.r)) {
                         openFriendIntro(qData, testParam);
                         return;
+                    }
+                }
+
+                if (sonucParam) {
+                    const rData = decodeState(sonucParam);
+                    if (rData && rData.qid && rData.n) {
+                        addFriendToBoard(rData.qid, { n: rData.n, s: rData.s });
+                        if (state.activeQuiz && state.activeQuiz.id === rData.qid) {
+                            openSharePanel();
+                            showToast(`🎅 ${rData.n} (${rData.s}/10) 10 Evlik Köyüne eklendi!`);
+                            return;
+                        }
                     }
                 }
             } catch (e) {}
