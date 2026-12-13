@@ -495,6 +495,120 @@
             margin-bottom: 14px;
         }
 
+        .info-banner {
+            background: rgba(16, 185, 129, 0.16);
+            border: 1.5px solid rgba(52, 211, 153, 0.48);
+            color: #a7f3d0;
+            border-radius: 16px;
+            padding: 12px 15px;
+            font-size: 13.5px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        /* Canlı Dostluk Sıralaması Listesi */
+        .leaderboard-box {
+            margin-top: 16px;
+            background: rgba(4, 12, 26, 0.62);
+            border: 1.5px solid rgba(251, 191, 36, 0.28);
+            border-radius: 20px;
+            padding: 14px;
+        }
+        .lb-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .lb-status {
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.18);
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            color: #6ee7b7;
+        }
+        .lb-row {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 14px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            transition: background 0.2s;
+        }
+        .lb-row.me {
+            background: rgba(251, 191, 36, 0.14);
+            border-color: rgba(251, 191, 36, 0.55);
+        }
+        .lb-row-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .lb-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .lb-rank {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: rgba(251, 191, 36, 0.2);
+            color: #fde68a;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .lb-name {
+            font-weight: 800;
+            font-size: 14px;
+            color: #fff;
+        }
+        .lb-house {
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+        .lb-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .lb-score-pill {
+            background: rgba(16, 185, 129, 0.22);
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            color: #6ee7b7;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        .lb-details {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.14);
+            font-size: 12px;
+            color: #e2e8f0;
+        }
+        .lb-detail-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 3px 0;
+        }
+
         #toast-container {
             position: fixed;
             bottom: 20px;
@@ -638,12 +752,12 @@
         <!-- 4. EKRAN: PAYLAŞIM & 10 EVLİK KÖY -->
         <section id="screen-share" class="glass-card hidden">
             <div style="text-align:center; margin-bottom:14px;">
-                <div style="font-size:44px;">🎉🎄🎁</div>
+                <div style="font-size:44px;">👑🎄🎁</div>
                 <h2 style="font-size:24px; color:#fef08a; margin-top:4px;">
-                    <span id="share-creator-name"></span>'ın Yılbaşı Testi Hazır!
+                    <span id="share-creator-name"></span>'ın Kurucu Paneli
                 </h2>
                 <p style="color:var(--text-muted); font-size:13.5px; margin-top:4px;">
-                    Aşağıdaki linki arkadaşlarına gönder. Testi bitirdikleri an sonuçlarını ve ulaştıkları evi anında görecekler!
+                    Test linkini arkadaşlarına gönder! Çözen herkes anında aşağıdaki <strong>10 Evlik Köy</strong>'de ve <strong>Canlı Dostluk Sıralaması</strong>'nda görünecek.
                 </p>
             </div>
 
@@ -652,12 +766,13 @@
             </div>
 
             <div class="row-gap" style="margin-bottom:10px;">
-                <button id="btn-copy-link" class="btn btn-gold" type="button">📋 Linki Kopyala</button>
+                <button id="btn-copy-link" class="btn btn-gold" type="button">📋 Test Linkini Kopyala</button>
                 <button id="btn-share-wa" class="btn btn-green" type="button">💬 WhatsApp'ta Paylaş</button>
             </div>
-            <button id="btn-preview-friend" class="btn btn-ghost btn-full" type="button" style="margin-bottom:18px;">
-                👀 Testimi Önizle / Kendim Çöz
-            </button>
+            <div class="row-gap" style="margin-bottom:16px;">
+                <button id="btn-copy-creator-link" class="btn btn-ghost btn-sm" type="button">👑 Kurucu Takip Linkini Kopyala</button>
+                <button id="btn-preview-friend" class="btn btn-ghost btn-sm" type="button">👀 Önizle (Skor Kaydetmez)</button>
+            </div>
 
             <!-- Noel Baba'nın 10 Evlik Dostluk Köyü -->
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -668,6 +783,15 @@
                 </div>
             </div>
             <div id="share-postcard-wrap" class="postcard-box"></div>
+
+            <!-- Canlı Dostluk Sıralaması (Kurucu Detay Görünümlü) -->
+            <div class="leaderboard-box">
+                <div class="lb-header">
+                    <h3 style="font-size:16px; color:#fde68a;">🏆 Canlı Dostluk Sıralaması (Kim Ne Yaptı?)</h3>
+                    <span id="share-lb-status" class="lb-status">🟢 Canlı</span>
+                </div>
+                <div id="share-leaderboard-list"></div>
+            </div>
         </section>
 
         <!-- 5. EKRAN: ARKADAŞ GİRİŞİ -->
@@ -713,6 +837,13 @@
 
         <!-- 7. EKRAN: ANINDA SONUÇ, 10 EVLİK KÖY & 10 SORULUK KARŞILAŞTIRMA -->
         <section id="screen-friend-result" class="glass-card hidden">
+            <div id="already-solved-banner" class="info-banner hidden">
+                🔒 Bu testi daha önce tamamladın! Tekrar çözemezsin ama kendi sonucunu ve güncel canlı skor tablosunu istediğin zaman inceleyebilirsin.
+            </div>
+            <div id="preview-mode-banner" class="warn-box hidden" style="text-align:center;">
+                👀 <strong>Kurucu Önizleme Modu:</strong> Bu deneme skor tablosuna kaydedilmedi ve tek hak kilidi uygulanmadı.
+            </div>
+
             <div style="text-align:center; margin-bottom:16px;">
                 <div id="res-emoji" style="font-size:52px; margin-bottom:4px;">🏡</div>
                 <h2 id="res-title" style="font-size:24px; color:#fef08a; margin-bottom:6px;"></h2>
@@ -730,7 +861,16 @@
                     <button id="btn-res-download-png" class="btn btn-gold btn-sm" type="button">📸 Sahneyi İndir (PNG)</button>
                 </div>
             </div>
-            <div id="result-postcard-wrap" class="postcard-box" style="margin-bottom:16px;"></div>
+            <div id="result-postcard-wrap" class="postcard-box" style="margin-bottom:14px;"></div>
+
+            <!-- Herkesin Gördüğü Canlı Dostluk Sıralaması -->
+            <div class="leaderboard-box" style="margin-bottom:16px;">
+                <div class="lb-header">
+                    <h3 style="font-size:16px; color:#fde68a;">🏆 Canlı Dostluk Sıralaması</h3>
+                    <span id="res-lb-status" class="lb-status">🟢 Canlı</span>
+                </div>
+                <div id="result-leaderboard-list"></div>
+            </div>
 
             <!-- Opsiyonel Paylaşım & Kendi Testini Oluştur -->
             <div class="row-gap" style="margin-bottom:10px;">
@@ -750,6 +890,105 @@
     </div>
 
     <div id="toast-container" aria-live="polite"></div>
+
+    <!-- Firebase Firestore Canlı Veritabanı Köprüsü (Opsiyonel: Ortamda varsa otomatik bağlanır, yoksa yerel yedeğe düşer) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const CloudDB = {
+            ready: false,
+            db: null,
+            auth: null,
+            user: null,
+            appId: typeof window.__app_id !== 'undefined' ? window.__app_id : 'yilbasi-dostluk-app',
+            unsub: null,
+
+            async init() {
+                try {
+                    if (typeof window.__firebase_config === 'undefined' || !window.__firebase_config) return false;
+                    const cfg = typeof window.__firebase_config === 'string'
+                        ? JSON.parse(window.__firebase_config)
+                        : window.__firebase_config;
+                    if (!cfg || !cfg.apiKey) return false;
+
+                    const app = initializeApp(cfg);
+                    this.auth = getAuth(app);
+                    this.db = getFirestore(app);
+
+                    if (typeof window.__initial_auth_token !== 'undefined' && window.__initial_auth_token) {
+                        const cred = await signInWithCustomToken(this.auth, window.__initial_auth_token);
+                        this.user = cred.user;
+                    } else {
+                        const cred = await signInAnonymously(this.auth);
+                        this.user = cred.user;
+                    }
+                    this.ready = Boolean(this.user);
+                    return this.ready;
+                } catch (e) {
+                    this.ready = false;
+                    return false;
+                }
+            },
+
+            async saveScore(quizId, entry) {
+                if (!this.ready || !this.user || !this.db) return false;
+                try {
+                    const colRef = collection(this.db, 'artifacts', this.appId, 'public', 'data', 'yilbasi_scores');
+                    await addDoc(colRef, {
+                        quizId: String(quizId),
+                        n: String(entry.n || ''),
+                        s: Number(entry.s) || 0,
+                        g: JSON.stringify(entry.g || []),
+                        t: Number(entry.t) || Date.now(),
+                        uid: this.user.uid
+                    });
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            },
+
+            subscribeScores(quizId, onUpdate) {
+                if (this.unsub) { this.unsub(); this.unsub = null; }
+                if (!this.ready || !this.user || !this.db) return false;
+                try {
+                    const colRef = collection(this.db, 'artifacts', this.appId, 'public', 'data', 'yilbasi_scores');
+                    this.unsub = onSnapshot(colRef, (snap) => {
+                        const items = [];
+                        snap.forEach(d => {
+                            const data = d.data();
+                            if (data && data.quizId === quizId) {
+                                let guesses = [];
+                                try { guesses = JSON.parse(data.g || '[]'); } catch (err) {}
+                                items.push({
+                                    n: data.n || 'Misafir',
+                                    s: Math.max(0, Math.min(10, Number(data.s) || 0)),
+                                    g: guesses,
+                                    t: Number(data.t) || 0,
+                                    uid: data.uid || ''
+                                });
+                            }
+                        });
+                        onUpdate(items);
+                    }, (err) => {
+                        console.warn('Firestore dinleme hatası:', err);
+                    });
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+        };
+
+        window.YilbasiCloudDB = CloudDB;
+        CloudDB.init().then((ok) => {
+            if (ok && typeof window.onYilbasiCloudReady === 'function') {
+                window.onYilbasiCloudReady();
+            }
+        });
+    </script>
 
     <script>
     (function () {
@@ -1200,6 +1439,103 @@
             `;
         }
 
+        /* Zengin Ev İçi & Dış Mekan Yardımcıları */
+        function drawFramedArt(x, y, w = 44, h = 30, kind = 'mountain') {
+            const inner = kind === 'family'
+                ? `<circle cx="${x + w*0.35}" cy="${y + h*0.55}" r="5" fill="#d97706"/><circle cx="${x + w*0.65}" cy="${y + h*0.55}" r="5" fill="#b45309"/><circle cx="${x + w*0.5}" cy="${y + h*0.68}" r="3.5" fill="#f59e0b"/>`
+                : `<polygon points="${x+4},${y+h-4} ${x+w*0.42},${y+8} ${x+w*0.75},${y+h-4}" fill="#065f46"/><polygon points="${x+w*0.45},${y+h-4} ${x+w*0.72},${y+12} ${x+w-4},${y+h-4}" fill="#047857"/><circle cx="${x+w-10}" cy="${y+9}" r="3.5" fill="#fde047"/>`;
+            return `
+                <g>
+                    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
+                    <rect x="${x+3}" y="${y+3}" width="${w-6}" height="${h-6}" fill="#bae6fd" opacity="0.85"/>
+                    ${inner}
+                </g>
+            `;
+        }
+
+        function drawFloorLamp(x, y) {
+            return `
+                <g transform="translate(${x},${y})">
+                    <ellipse cx="0" cy="74" rx="11" ry="3.5" fill="#475569"/>
+                    <rect x="-1.8" y="16" width="3.6" height="58" fill="#94a3b8"/>
+                    <polygon points="-11,16 11,16 15,0 -15,0" fill="#fde68a" stroke="#d97706" stroke-width="1.2"/>
+                    <circle cx="0" cy="18" r="18" fill="#fde047" opacity="0.16"/>
+                </g>
+            `;
+        }
+
+        function drawParkBench(x, y) {
+            return `
+                <g transform="translate(${x},${y})">
+                    <rect x="0" y="0" width="66" height="6" rx="2" fill="#78350f"/>
+                    <rect x="0" y="9" width="66" height="6" rx="2" fill="#92400e"/>
+                    <rect x="-2" y="18" width="70" height="6" rx="2" fill="#78350f"/>
+                    <rect x="6" y="0" width="4" height="32" fill="#1e293b"/>
+                    <rect x="56" y="0" width="4" height="32" fill="#1e293b"/>
+                    <path d="M2,12 Q6,8 10,12 M56,12 Q60,8 64,12" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                </g>
+            `;
+        }
+
+        function drawShopfront(x, y, w, h, signText, theme = 'cafe') {
+            const wallCol = theme === 'cafe' ? '#5c3a21' : (theme === 'bakery' ? '#7c2d12' : (theme === 'boutique' ? '#4c1d95' : (theme === 'market' ? '#065f46' : '#1e3a5f')));
+            const awningA = theme === 'cafe' ? '#dc2626' : (theme === 'bakery' ? '#f59e0b' : (theme === 'boutique' ? '#db2777' : (theme === 'market' ? '#10b981' : '#0284c7')));
+            const winX = x + 8, winY = y + 34, winW = w - 16, winH = h - 44;
+
+            let display = '';
+            if (theme === 'cafe') {
+                display = `
+                    <rect x="${winX+6}" y="${winY+winH-22}" width="18" height="18" rx="2" fill="#334155"/>
+                    <circle cx="${winX+15}" cy="${winY+winH-13}" r="3" fill="#fbbf24"/>
+                    <rect x="${winX+30}" y="${winY+winH-12}" width="10" height="9" rx="2" fill="#fff"/>
+                    <ellipse cx="${winX+winW-18}" cy="${winY+winH-8}" rx="10" ry="5" fill="#d97706"/>
+                `;
+            } else if (theme === 'bakery') {
+                display = `
+                    <rect x="${winX+4}" y="${winY+winH-18}" width="${winW-8}" height="4" fill="#78350f"/>
+                    <ellipse cx="${winX+16}" cy="${winY+winH-22}" rx="9" ry="5" fill="#d97706"/>
+                    <rect x="${winX+30}" y="${winY+winH-30}" width="18" height="12" rx="2" fill="#fef3c7" stroke="#f43f5e" stroke-width="1.5"/>
+                    <circle cx="${winX+39}" cy="${winY+winH-32}" r="3" fill="#ef4444"/>
+                    <circle cx="${winX+winW-14}" cy="${winY+winH-22}" r="4.5" fill="#b45309"/>
+                `;
+            } else if (theme === 'boutique') {
+                display = `
+                    <path d="M${winX+18},${winY+12} L${winX+28},${winY+12} L${winX+32},${winY+winH-6} L${winX+14},${winY+winH-6} Z" fill="#dc2626"/>
+                    <rect x="${winX+19}" y="${winY+12}" width="8" height="4" fill="#fbbf24"/>
+                    <rect x="${winX+winW-28}" y="${winY+winH-22}" width="18" height="18" rx="2" fill="#10b981"/>
+                    <rect x="${winX+winW-21}" y="${winY+winH-22}" width="4" height="18" fill="#fde047"/>
+                `;
+            } else if (theme === 'market') {
+                display = `
+                    <rect x="${winX+4}" y="${winY+winH-18}" width="24" height="14" rx="2" fill="#92400e"/>
+                    <circle cx="${winX+10}" cy="${winY+winH-18}" r="4.5" fill="#ef4444"/><circle cx="${winX+18}" cy="${winY+winH-19}" r="4.5" fill="#ef4444"/><circle cx="${winX+24}" cy="${winY+winH-18}" r="4.5" fill="#10b981"/>
+                    <rect x="${winX+32}" y="${winY+winH-18}" width="24" height="14" rx="2" fill="#92400e"/>
+                    <circle cx="${winX+38}" cy="${winY+winH-18}" r="4.5" fill="#f97316"/><circle cx="${winX+46}" cy="${winY+winH-19}" r="4.5" fill="#fde047"/>
+                `;
+            } else {
+                display = `
+                    <rect x="${winX+8}" y="${winY+winH-24}" width="8" height="20" fill="#ef4444"/>
+                    <rect x="${winX+18}" y="${winY+winH-20}" width="8" height="16" fill="#38bdf8"/>
+                    <rect x="${winX+28}" y="${winY+winH-26}" width="9" height="22" fill="#10b981"/>
+                    <rect x="${winX+40}" y="${winY+winH-18}" width="14" height="6" fill="#fbbf24"/>
+                `;
+            }
+
+            return `
+                <g>
+                    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${wallCol}" stroke="#fbbf24" stroke-width="1.5"/>
+                    <!-- Tabela -->
+                    <rect x="${x+6}" y="${y+5}" width="${w-12}" height="17" rx="4" fill="#0f172a" stroke="#fbbf24" stroke-width="1.2"/>
+                    <text x="${x + w/2}" y="${y+17}" text-anchor="middle" fill="#fde047" font-family="Fredoka, sans-serif" font-size="9.5" font-weight="700">${signText}</text>
+                    <!-- Tente -->
+                    <path d="M${x-2},${y+24} L${x+w+2},${y+24} L${x+w-2},${y+33} L${x+2},${y+33} Z" fill="${awningA}"/>
+                    <!-- Vitrin -->
+                    <rect x="${winX}" y="${winY}" width="${winW}" height="${winH}" rx="3" fill="#fef3c7" opacity="0.88" stroke="#451a03" stroke-width="1.5"/>
+                    ${display}
+                </g>
+            `;
+        }
+
         /* =========================================================
            4. 29 KATMANLI, GERÇEKÇİ HİKAYE SAHNESİ (320x190)
            ========================================================= */
@@ -1214,17 +1550,23 @@
                         <rect width="320" height="190" fill="#2c2137"/>
                         <rect x="0" y="136" width="320" height="54" fill="#47332b"/>
                         <ellipse cx="160" cy="172" rx="125" ry="18" fill="#7f1d1d" stroke="#fbbf24" stroke-width="1.5"/>
-                        ${drawSnowyWindow(14, 14, 72, 56, 'night')}
-                        ${drawChristmasTree(282, 86, 0.92)}
-                        <!-- Parlak TV & Sehpa -->
-                        <rect x="16" y="78" width="98" height="60" rx="5" fill="#0f172a" stroke="#64748b" stroke-width="3"/>
-                        <rect x="22" y="84" width="86" height="48" rx="3" fill="#0284c7" opacity="0.55"/>
-                        <polygon points="58,98 76,108 58,118" fill="#fde047"/>
-                        <rect x="14" y="140" width="102" height="24" rx="3" fill="#5c3a21"/>
-                        <!-- Koltuk & Geyik + Mısır + Uyuyan Kedi -->
-                        <rect x="134" y="84" width="118" height="66" rx="14" fill="#991b1b"/>
+                        ${drawSnowyWindow(14, 12, 66, 52, 'night')}
+                        ${drawFramedArt(142, 16, 48, 30, 'mountain')}
+                        ${drawFloorLamp(258, 62)}
+                        ${drawChristmasTree(292, 86, 0.85)}
+                        <!-- Geniş Ekran TV, Hoparlör & TV Ünitesi -->
+                        <rect x="14" y="76" width="102" height="60" rx="5" fill="#0f172a" stroke="#64748b" stroke-width="3"/>
+                        <rect x="20" y="82" width="90" height="48" rx="3" fill="#0284c7" opacity="0.6"/>
+                        <polygon points="58,96 76,106 58,116" fill="#fde047"/>
+                        <rect x="12" y="138" width="106" height="26" rx="3" fill="#5c3a21"/>
+                        <rect x="22" y="144" width="36" height="14" rx="2" fill="#3b2313"/>
+                        <rect x="68" y="144" width="38" height="14" rx="2" fill="#3b2313"/>
+                        <!-- Yastıklı & Battaniyeli Koltuk + Geyik + Mısır + Kedi -->
+                        <rect x="132" y="80" width="118" height="68" rx="14" fill="#991b1b"/>
+                        <rect x="138" y="96" width="22" height="22" rx="6" fill="#fbbf24" transform="rotate(-10 149 107)"/>
                         ${renderDeerChar(charId, 194, 92, 0.9, { pose: 'sitting', outfit: 'pajama', expr: 'happy' })}
-                        <rect x="128" y="126" width="130" height="30" rx="10" fill="#b91c1c"/>
+                        <rect x="126" y="126" width="130" height="30" rx="10" fill="#b91c1c"/>
+                        <path d="M214,126 L246,126 L242,158 L218,158 Z" fill="#10b981" opacity="0.85"/>
                         <path d="M148,114 L174,114 L170,136 L152,136 Z" fill="#fef08a" stroke="#d97706" stroke-width="1.5"/>
                         <circle cx="155" cy="111" r="4.5" fill="#fff"/><circle cx="163" cy="109" r="5" fill="#fef9c3"/><circle cx="169" cy="112" r="4" fill="#fff"/>
                         ${drawSleepingCat(242, 168, 0.95, '#f59e0b')}
@@ -1334,23 +1676,30 @@
 
                 case 'market_shop':
                     content = `
-                        <rect width="320" height="190" fill="#1e293b"/>
-                        <rect x="0" y="144" width="320" height="46" fill="#334155"/>
-                        <!-- Market Rafları & Ürünler -->
-                        <rect x="14" y="14" width="292" height="24" rx="3" fill="#475569"/>
-                        <rect x="24" y="18" width="18" height="16" rx="2" fill="#ef4444"/><rect x="48" y="18" width="22" height="16" rx="2" fill="#10b981"/>
-                        <rect x="78" y="18" width="18" height="16" rx="2" fill="#fbbf24"/><rect x="104" y="18" width="24" height="16" rx="2" fill="#38bdf8"/>
-                        <rect x="234" y="18" width="24" height="16" rx="2" fill="#f472b6"/><rect x="266" y="18" width="24" height="16" rx="2" fill="#fb923c"/>
-                        <rect x="14" y="50" width="292" height="24" rx="3" fill="#475569"/>
-                        <rect x="28" y="54" width="24" height="16" rx="2" fill="#f59e0b"/><rect x="60" y="54" width="20" height="16" rx="2" fill="#ef4444"/>
-                        <rect x="88" y="54" width="26" height="16" rx="2" fill="#10b981"/>
-                        ${renderDeerChar(charId, 224, 96, 0.92, { pose: 'full', outfit: 'coat', expr: 'happy' })}
+                        <rect width="320" height="190" fill="#0f233b"/>
+                        <rect x="0" y="146" width="320" height="44" fill="#cbd5e1"/>
+                        <!-- Tabelalı MANAV / MARKET Dükkanı & Dış Meyve Kasaları -->
+                        ${drawShopfront(12, 22, 118, 124, 'MANAV & MARKET', 'market')}
+                        ${drawShopfront(224, 34, 86, 112, 'FIRIN 🥖', 'bakery')}
+                        ${renderDeerChar(charId, 194, 96, 0.9, { pose: 'full', outfit: 'coat', expr: 'happy' })}
                         <!-- Metal Market Arabası -->
-                        <path d="M44,104 L152,104 L140,148 L56,148 Z" fill="rgba(226,232,240,0.22)" stroke="#cbd5e1" stroke-width="3"/>
-                        <line x1="48" y1="126" x2="146" y2="126" stroke="#cbd5e1" stroke-width="2"/>
-                        <circle cx="72" cy="162" r="9" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-                        <circle cx="130" cy="162" r="9" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-                        <circle cx="78" cy="100" r="12" fill="#10b981"/><rect x="96" y="84" width="22" height="24" rx="3" fill="#f59e0b"/><circle cx="130" cy="98" r="10" fill="#ef4444"/>
+                        <path d="M104,112 L168,112 L160,148 L112,148 Z" fill="rgba(226,232,240,0.28)" stroke="#334155" stroke-width="2.5"/>
+                        <circle cx="120" cy="158" r="7" fill="#0f172a"/><circle cx="152" cy="158" r="7" fill="#0f172a"/>
+                        <circle cx="126" cy="108" r="9" fill="#10b981"/><rect x="138" y="96" width="16" height="18" rx="2" fill="#f59e0b"/>
+                    `;
+                    break;
+
+                case 'shopping_street':
+                    content = `
+                        <rect width="320" height="190" fill="#10253f"/>
+                        <rect x="0" y="144" width="320" height="46" fill="#cbd5e1"/>
+                        <!-- Tabelalı BUTİK & KAHVECİ Dükkanları -->
+                        ${drawShopfront(10, 26, 108, 118, 'BUTİK ✨', 'boutique')}
+                        ${drawShopfront(208, 28, 102, 116, 'KAHVECİ ☕', 'cafe')}
+                        <!-- Geyik & Renkli Alışveriş Poşetleri + Köpek -->
+                        ${renderDeerChar(charId, 158, 94, 0.9, { pose: 'full', outfit: 'coat', expr: 'excited' })}
+                        <rect x="116" y="122" width="20" height="24" rx="3" fill="#ef4444"/><rect x="180" y="124" width="20" height="22" rx="3" fill="#10b981"/>
+                        ${drawCuteDog(68, 154, 0.85)}
                     `;
                     break;
 
@@ -1391,16 +1740,16 @@
                     content = `
                         <rect width="320" height="190" fill="#0c2742"/>
                         <ellipse cx="160" cy="182" rx="190" ry="42" fill="#e2e8f0"/>
-                        <!-- Sokak Lambası, Park Bankı & Çamlar -->
-                        <rect x="42" y="28" width="7" height="126" fill="#334155"/>
-                        <circle cx="46" cy="28" r="16" fill="#fef08a" opacity="0.35"/>
-                        <circle cx="46" cy="28" r="7" fill="#fde047"/>
-                        <rect x="12" y="128" width="64" height="12" rx="3" fill="#78350f"/>
-                        ${drawChristmasTree(274, 104, 0.95)}
-                        ${drawRobinBird(256, 76, 0.8)}
-                        <circle cx="110" cy="30" r="2.5" fill="#fff"/><circle cx="196" cy="22" r="3" fill="#fff"/><circle cx="232" cy="46" r="2" fill="#fff"/>
-                        ${renderDeerChar(charId, 152, 94, 0.9, { pose: 'full', outfit: 'coat', expr: 'happy' })}
-                        ${drawCuteDog(214, 154, 0.92)}
+                        <!-- Arka Planda KİTAPÇI Dükkanı, Sokak Lambası & Demir Kollu Park Bankı -->
+                        ${drawShopfront(212, 26, 94, 112, 'KİTAPÇI 📚', 'book')}
+                        <rect x="26" y="24" width="7" height="130" fill="#334155"/>
+                        <circle cx="30" cy="24" r="16" fill="#fef08a" opacity="0.35"/>
+                        <circle cx="30" cy="24" r="7" fill="#fde047"/>
+                        ${drawParkBench(38, 118)}
+                        ${drawRobinBird(48, 110, 0.78)}
+                        <circle cx="110" cy="26" r="2.5" fill="#fff"/><circle cx="180" cy="20" r="3" fill="#fff"/><circle cx="152" cy="44" r="2" fill="#fff"/>
+                        ${renderDeerChar(charId, 146, 94, 0.9, { pose: 'full', outfit: 'coat', expr: 'happy' })}
+                        ${drawCuteDog(204, 154, 0.9)}
                     `;
                     break;
 
@@ -1585,13 +1934,14 @@
                 case 'bakery_dessert':
                     content = `
                         <rect width="320" height="190" fill="#2e1b24"/>
-                        ${drawSnowyWindow(18, 16, 86, 66, 'night')}
-                        ${renderDeerChar(charId, 218, 94, 0.94, { pose: 'sitting', expr: 'excited' })}
+                        ${drawShopfront(12, 14, 108, 122, 'PASTANE 🍰', 'bakery')}
+                        ${drawFramedArt(132, 16, 44, 28, 'family')}
+                        ${renderDeerChar(charId, 224, 94, 0.94, { pose: 'sitting', expr: 'excited' })}
                         <rect x="0" y="138" width="320" height="52" fill="#5c3a21"/>
-                        <ellipse cx="96" cy="144" rx="54" ry="14" fill="#f8fafc"/>
-                        <path d="M58,138 L134,138 L134,104 L58,104 Z" fill="#78350f"/>
-                        <path d="M56,104 Q96,92 136,104 L136,114 Q96,120 56,114 Z" fill="#fef3c7"/>
-                        <circle cx="96" cy="94" r="7" fill="#ef4444"/>
+                        <ellipse cx="126" cy="144" rx="48" ry="13" fill="#f8fafc"/>
+                        <path d="M92,138 L160,138 L160,106 L92,106 Z" fill="#78350f"/>
+                        <path d="M90,106 Q126,94 162,106 L162,115 Q126,121 90,115 Z" fill="#fef3c7"/>
+                        <circle cx="126" cy="96" r="6.5" fill="#ef4444"/>
                     `;
                     break;
 
@@ -2101,6 +2451,7 @@
 
         const STORAGE_QUIZ_KEY = 'yilbasi_v5_latest_quiz';
         const STORAGE_BOARD_PREFIX = 'yilbasi_v5_board_';
+        const STORAGE_SOLVED_PREFIX = 'solved_quiz_';
 
         const state = {
             creatorName: '',
@@ -2111,12 +2462,14 @@
 
             activeQuiz: null,
             activeQuizEncoded: '',
+            liveScores: [],
 
             friendName: '',
             playStep: 0,
             playScore: 0,
             friendGuesses: [],
-            isAnswering: false
+            isAnswering: false,
+            isPreview: false
         };
 
         const $ = id => document.getElementById(id);
@@ -2132,13 +2485,36 @@
             try { localStorage.setItem(STORAGE_BOARD_PREFIX + quizId, JSON.stringify(list)); } catch (e) {}
         }
 
+        function mergeScores(localList, cloudList) {
+            const map = new Map();
+            [...(localList || []), ...(cloudList || [])].forEach(item => {
+                if (!item || !item.n) return;
+                const key = item.n.toLowerCase();
+                const prev = map.get(key);
+                if (!prev || (item.t || 0) >= (prev.t || 0)) {
+                    map.set(key, {
+                        n: item.n,
+                        s: Math.max(0, Math.min(10, Number(item.s) || 0)),
+                        g: Array.isArray(item.g) ? item.g : (prev && prev.g ? prev.g : []),
+                        t: Number(item.t) || Date.now()
+                    });
+                }
+            });
+            return Array.from(map.values()).sort((a, b) => b.s - a.s || b.t - a.t);
+        }
+
+        function getMergedBoard(quizId) {
+            return mergeScores(getBoard(quizId), state.liveScores);
+        }
+
         function addFriendToBoard(quizId, entry) {
             const list = getBoard(quizId);
             const idx = list.findIndex(x => x.n.toLowerCase() === entry.n.toLowerCase());
             const item = {
                 n: entry.n,
                 s: Math.max(0, Math.min(10, Number(entry.s) || 0)),
-                t: Date.now()
+                g: Array.isArray(entry.g) ? entry.g : [],
+                t: Number(entry.t) || Date.now()
             };
             if (idx >= 0) list[idx] = item;
             else list.push(item);
@@ -2146,34 +2522,58 @@
             saveBoard(quizId, list);
         }
 
-        function escapeHtml(s) {
-            const d = document.createElement('div');
-            d.textContent = String(s == null ? '' : s);
-            return d.innerHTML;
+        function getSolvedRecord(quizId) {
+            try {
+                const raw = localStorage.getItem(STORAGE_SOLVED_PREFIX + quizId);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) { return null; }
         }
 
-        /* =========================================================
-           7. NOEL BABA'NIN 10 EVLİK DOSTLUK KÖYÜ (0..10)
-           ========================================================= */
-        const HOUSE_LEVELS = [
-            { score: 0,  name: "Yeni Tanışık Durağı",  emoji: "❄️", comment: "Sıcak bir başlangıç! Yeni yılda bol bol kahve içip birbirinizi yakından tanıma zamanı! ☕💛" },
-            { score: 1,  name: "Tatlı Tanıdık Evi",    emoji: "🏡", comment: "İlk adımı attın! Birkaç keyifli sohbetle bu köyde çok hızlı yükseleceksin! ✨" },
-            { score: 2,  name: "Hoş Sohbet Evi",       emoji: "☕", comment: "Sıcacık bir kahve sohbeti kıvamında tatlı bir yakınlık! Birlikte vakit geçirdikçe bağınız güçleniyor." },
-            { score: 3,  name: "İyi Arkadaş Evi",      emoji: "💬", comment: "Güzel bir uyum var! Birlikte vakit geçirmesi keyifli, iyi bir arkadaşlık." },
-            { score: 4,  name: "Samimi Arkadaş Evi",   emoji: "🎄", comment: "Neredeyse yarıladın! Günlük alışkanlıklarını şimdiden güzel yakalıyorsun!" },
-            { score: 5,  name: "Yakın Arkadaş Evi",    emoji: "🎁", comment: "Tam orta nokta! Birbirinizi iyi tanıyorsunuz, birlikte her ortamda eğlenirsiniz!" },
-            { score: 6,  name: "Kanka Evi",            emoji: "🌟", comment: "Hoş geldin kanka! Günlük detaylarını ve karakterini gerçekten iyi biliyorsun!" },
-            { score: 7,  name: "Has Kanka Evi",        emoji: "💛", comment: "Harika bir skor! Aranızda çok güçlü ve sıcak bir kankalık bağı var!" },
-            { score: 8,  name: "En Yakın Arkadaş Evi", emoji: "🛷", comment: "Muhteşem! Onun neredeyse tüm alışkanlıklarını avucunun içi gibi biliyorsun!" },
-            { score: 9,  name: "Can Dostu Evi",        emoji: "👑", comment: "İnanılmaz! Zihnini mi okuyorsun? Yeni yılda da ayrılmaz can dostlarısınız!" },
-            { score: 10, name: "Öz Kardeş Şatosu",     emoji: "🏰", comment: "10'DA 10 EFSANE! Sen artık sadece arkadaş değil, öz kardeşsin! 🎅🎆" }
-        ];
-
-        function getFriendshipRank(score) {
-            const lvl = HOUSE_LEVELS[Math.max(0, Math.min(10, score))] || HOUSE_LEVELS[0];
-            return { emoji: lvl.emoji, title: `${lvl.score}. Ev: ${lvl.name}`, comment: lvl.comment };
+        function saveSolvedRecord(quizId, rec) {
+            try { localStorage.setItem(STORAGE_SOLVED_PREFIX + quizId, JSON.stringify(rec)); } catch (e) {}
         }
 
+        function formatSolveTime(ts) {
+            if (!ts) return '';
+            try {
+                return new Date(ts).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+            } catch (e) { return ''; }
+        }
+
+        function startLiveBoardSync(quizId) {
+            state.liveScores = [];
+            const updateStatus = (text) => {
+                if ($('share-lb-status')) $('share-lb-status').textContent = text;
+                if ($('res-lb-status')) $('res-lb-status').textContent = text;
+            };
+            if (window.YilbasiCloudDB && window.YilbasiCloudDB.ready) {
+                updateStatus('🟢 Canlı Bulut Senkron');
+                window.YilbasiCloudDB.subscribeScores(quizId, (cloudItems) => {
+                    state.liveScores = cloudItems;
+                    refreshVisibleBoards();
+                });
+            } else {
+                updateStatus('🟡 Yerel & Link Senkron');
+            }
+        }
+
+        window.onYilbasiCloudReady = function () {
+            if (state.activeQuiz && state.activeQuiz.id) {
+                startLiveBoardSync(state.activeQuiz.id);
+            }
+        };
+
+        function refreshVisibleBoards() {
+            if (!state.activeQuiz) return;
+            if (!$('screen-share').classList.contains('hidden')) {
+                renderPostcardInto('share-postcard-wrap');
+                renderLeaderboardInto('share-leaderboard-list', true, '');
+            }
+            if (!$('screen-friend-result').classList.contains('hidden')) {
+                renderPostcardInto('result-postcard-wrap', state.friendName);
+                renderLeaderboardInto('result-leaderboard-list', false, state.friendName);
+            }
+        }
         function renderMiniSantaSVG(x, y, name, score, isCurrentPlayer = false) {
             const safeName = escapeHtml(name.length > 9 ? name.slice(0, 9) + '…' : name);
             const aura = isCurrentPlayer
@@ -2197,8 +2597,9 @@
                     <path d="M-8,-14 Q0,-26 10,-16 Z" fill="#dc2626"/>
                     <rect x="-9" y="-16" width="18" height="3.5" rx="1.7" fill="#ffffff"/>
                     <circle cx="10.5" cy="-16" r="2.6" fill="#ffffff"/>
-                    <rect x="-38" y="16" width="76" height="16" rx="8" fill="${isCurrentPlayer ? 'rgba(180,83,9,0.96)' : 'rgba(4,12,26,0.92)'}" stroke="${isCurrentPlayer ? '#fef08a' : '#fbbf24'}" stroke-width="1.2"/>
-                    <text x="0" y="27" text-anchor="middle" fill="#fef9c3" font-family="Nunito, sans-serif" font-size="9.5" font-weight="800">${safeName} • ${score}/10</text>
+                    <!-- İsim & Puan Etiketi: Noel Baba'nın ÜSTÜNDE, ev tabelasıyla ASLA çakışmaz -->
+                    <rect x="-42" y="-42" width="84" height="17" rx="8.5" fill="${isCurrentPlayer ? 'rgba(180,83,9,0.96)' : 'rgba(4,12,26,0.92)'}" stroke="${isCurrentPlayer ? '#fef08a' : '#fbbf24'}" stroke-width="1.2"/>
+                    <text x="0" y="-30" text-anchor="middle" fill="#fef9c3" font-family="Nunito, sans-serif" font-size="10" font-weight="800">${safeName} • ${score}/10</text>
                 </g>
             `;
         }
@@ -2208,14 +2609,14 @@
             if (score === 0) {
                 return `
                     <g transform="translate(${x}, ${y})">
-                        <ellipse cx="0" cy="18" rx="34" ry="11" fill="#cbd5e1" opacity="0.6"/>
+                        <ellipse cx="0" cy="18" rx="36" ry="11" fill="#cbd5e1" opacity="0.6"/>
                         <rect x="-24" y="-16" width="4" height="32" fill="#78350f"/>
                         <rect x="20" y="-16" width="4" height="32" fill="#78350f"/>
-                        <rect x="-32" y="-22" width="64" height="16" rx="4" fill="#92400e" stroke="#fbbf24" stroke-width="1.3"/>
-                        <text x="0" y="-11" text-anchor="middle" fill="#fef08a" font-family="Fredoka, sans-serif" font-size="8.5" font-weight="700">0 • BAŞLANGIÇ</text>
-                        <circle cx="-26" cy="-22" r="3" fill="#ef4444"/><circle cx="26" cy="-22" r="3" fill="#10b981"/>
-                        <rect x="-52" y="20" width="104" height="14" rx="7" fill="rgba(15,23,42,0.85)" stroke="rgba(251,191,36,0.5)" stroke-width="0.9"/>
-                        <text x="0" y="30" text-anchor="middle" fill="#fef3c7" font-family="Nunito, sans-serif" font-size="8" font-weight="800">0 • ${lvl.name}</text>
+                        <rect x="-34" y="-22" width="68" height="16" rx="4" fill="#92400e" stroke="#fbbf24" stroke-width="1.3"/>
+                        <text x="0" y="-11" text-anchor="middle" fill="#fef08a" font-family="Fredoka, sans-serif" font-size="9" font-weight="700">0 • BAŞLANGIÇ</text>
+                        <circle cx="-28" cy="-22" r="3" fill="#ef4444"/><circle cx="28" cy="-22" r="3" fill="#10b981"/>
+                        <rect x="-66" y="24" width="132" height="19" rx="9.5" fill="rgba(10,20,38,0.94)" stroke="#fbbf24" stroke-width="1.1"/>
+                        <text x="0" y="37" text-anchor="middle" fill="#fef3c7" font-family="Nunito, sans-serif" font-size="10" font-weight="800">0 • ${lvl.name}</text>
                     </g>
                 `;
             }
@@ -2237,13 +2638,13 @@
                         <rect x="9" y="-24" width="11" height="13" rx="2" fill="#fde047"/>
                         <rect x="-5.5" y="-26" width="11" height="13" rx="5" fill="#fef08a"/>
                         <rect x="-8" y="-2" width="16" height="20" rx="7" fill="#451a03" stroke="#fbbf24" stroke-width="1.2"/>
-                        <rect x="-58" y="21" width="116" height="16" rx="8" fill="#7f1d1d" stroke="#fbbf24" stroke-width="1.2"/>
-                        <text x="0" y="32" text-anchor="middle" fill="#fef08a" font-family="Fredoka, sans-serif" font-size="8.5" font-weight="700">10 • ${lvl.name}</text>
+                        <rect x="-72" y="24" width="144" height="20" rx="10" fill="#7f1d1d" stroke="#fbbf24" stroke-width="1.4"/>
+                        <text x="0" y="38" text-anchor="middle" fill="#fef08a" font-family="Fredoka, sans-serif" font-size="10.5" font-weight="700">10 • ${lvl.name}</text>
                     </g>
                 `;
             }
 
-            const scale = 0.78 + score * 0.04;
+            const scale = 0.84 + score * 0.035;
             const wallColors = ['#92400e', '#9a3412', '#854d0e', '#065f46', '#1e40af', '#7e22ce', '#9d174d', '#991b1b', '#b45309'];
             const roofColors = ['#b91c1c', '#991b1b', '#047857', '#b91c1c', '#7f1d1d', '#be123c', '#0f766e', '#991b1b', '#7c2d12'];
             const wall = wallColors[(score - 1) % wallColors.length];
@@ -2262,44 +2663,48 @@
                         <rect x="-5" y="2" width="10" height="16" rx="2" fill="#451a03"/>
                         ${score >= 5 ? `<circle cx="-18" cy="-13" r="2" fill="#fbbf24"/><circle cx="0" cy="-13" r="2" fill="#10b981"/><circle cx="18" cy="-13" r="2" fill="#ef4444"/>` : ''}
                     </g>
-                    <rect x="-52" y="20" width="104" height="14" rx="7" fill="rgba(15,23,42,0.85)" stroke="rgba(251,191,36,0.5)" stroke-width="0.9"/>
-                    <text x="0" y="30" text-anchor="middle" fill="#fef3c7" font-family="Nunito, sans-serif" font-size="8" font-weight="800">${score} • ${lvl.name}</text>
+                    <rect x="-66" y="24" width="132" height="19" rx="9.5" fill="rgba(10,20,38,0.94)" stroke="#fbbf24" stroke-width="1.1"/>
+                    <text x="0" y="37" text-anchor="middle" fill="#fef3c7" font-family="Nunito, sans-serif" font-size="10" font-weight="800">${score} • ${lvl.name}</text>
                 </g>
             `;
         }
 
         function buildVillagePostcardSVG(quizObj, participants, highlightName = '') {
             const titleText = `${escapeHtml(quizObj.n)} • 10 Evlik Dostluk Köyü`;
+            // Geniş ve ferah 1200x760 yerleşim: Her evin üstünde Noel Babalar için özel boş alan
             const coords = [
-                { x: 86,  y: 462 }, { x: 248, y: 462 }, { x: 422, y: 458 },
-                { x: 602, y: 458 }, { x: 785, y: 455 }, { x: 852, y: 315 },
-                { x: 658, y: 305 }, { x: 455, y: 305 }, { x: 245, y: 300 },
-                { x: 355, y: 158 }, { x: 758, y: 152 }
+                { x: 110, y: 665 }, { x: 335, y: 665 }, { x: 565, y: 662 },
+                { x: 795, y: 662 }, { x: 1030, y: 658 },
+                { x: 1055, y: 445 }, { x: 790, y: 440 }, { x: 525, y: 440 }, { x: 260, y: 435 },
+                { x: 420, y: 225 }, { x: 920, y: 215 }
             ];
 
             const housesMarkup = coords.map((pt, idx) => renderVillageHouseSVG(idx, pt.x, pt.y)).join('');
 
+            // Noel Babalar ASLA ev tabelasının üstüne binmez; evin çatısının ÜSTÜNDE kademeli/yelpaze dizilir
             const buckets = {};
-            const santasMarkup = participants.slice(0, 14).map((p) => {
+            const santasMarkup = participants.slice(0, 18).map((p) => {
                 const sc = Math.max(0, Math.min(10, Number(p.s) || 0));
                 const cnt = buckets[sc] || 0;
                 buckets[sc] = cnt + 1;
 
                 const pt = coords[sc];
-                const offsetX = cnt === 0 ? 0 : (cnt % 2 === 1 ? -34 : 34) * Math.ceil(cnt / 2);
-                const sx = Math.max(44, Math.min(916, pt.x + offsetX));
-                const sy = pt.y + 4;
+                const colStep = cnt === 0 ? 0 : (cnt % 2 === 1 ? -1 : 1) * Math.ceil(cnt / 2);
+                const rowShift = Math.floor(cnt / 3) * 44;
+                const baseAbove = sc === 10 ? 86 : (sc === 0 ? 48 : 66);
+                const sx = Math.max(54, Math.min(1146, pt.x + colStep * 76));
+                const sy = Math.max(66, pt.y - baseAbove - rowShift);
                 const isMe = Boolean(highlightName && p.n.toLowerCase() === highlightName.toLowerCase());
                 return renderMiniSantaSVG(sx, sy, p.n, sc, isMe);
             }).join('');
 
             const emptyHint = participants.length === 0
-                ? `<rect x="275" y="218" width="410" height="34" rx="17" fill="rgba(4,12,26,0.85)" stroke="#fbbf24" stroke-width="1.2"/>
-                   <text x="480" y="239" text-anchor="middle" fill="#fde68a" font-family="Nunito, sans-serif" font-size="13" font-weight="800">Henüz Noel Baba yok! "✨ Örnek Arkadaş Ekle" ile dene 🎅</text>`
+                ? `<rect x="370" y="315" width="460" height="38" rx="19" fill="rgba(4,12,26,0.88)" stroke="#fbbf24" stroke-width="1.3"/>
+                   <text x="600" y="339" text-anchor="middle" fill="#fde68a" font-family="Nunito, sans-serif" font-size="14" font-weight="800">Henüz Noel Baba yok! "✨ Örnek Arkadaş Ekle" ile dene 🎅</text>`
                 : '';
 
             return `
-            <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <linearGradient id="vSky" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stop-color="#040c1c"/>
@@ -2313,39 +2718,104 @@
                         <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
                     </linearGradient>
                 </defs>
-                <rect width="960" height="540" fill="url(#vSky)"/>
-                <path d="M0,105 Q260,30 520,90 T960,65 L960,145 Q700,175 460,130 T0,165 Z" fill="url(#vAurora)"/>
-                <circle cx="88" cy="78" r="26" fill="#fef08a"/>
-                <circle cx="100" cy="72" r="22" fill="#07152c"/>
+                <rect width="1200" height="760" fill="url(#vSky)"/>
+                <path d="M0,120 Q320,35 640,105 T1200,75 L1200,175 Q860,210 560,155 T0,195 Z" fill="url(#vAurora)"/>
+                <circle cx="96" cy="86" r="28" fill="#fef08a"/>
+                <circle cx="109" cy="80" r="24" fill="#07152c"/>
                 <g fill="#fff" opacity="0.8">
-                    <circle cx="195" cy="48" r="2"/><circle cx="320" cy="36" r="1.8"/><circle cx="480" cy="54" r="2.2"/>
-                    <circle cx="620" cy="38" r="1.8"/><circle cx="845" cy="50" r="2.2"/><circle cx="910" cy="88" r="1.8"/>
+                    <circle cx="225" cy="52" r="2.2"/><circle cx="380" cy="40" r="2"/><circle cx="600" cy="60" r="2.4"/>
+                    <circle cx="780" cy="42" r="2"/><circle cx="1050" cy="56" r="2.4"/><circle cx="1140" cy="105" r="2"/>
                 </g>
-                <path d="M0,185 Q240,125 480,170 T960,150 L960,540 L0,540 Z" fill="#cbd5e1"/>
-                <path d="M0,255 Q280,215 560,250 T960,235 L960,540 L0,540 Z" fill="#e2e8f0"/>
-                <path d="M0,390 Q320,365 640,395 T960,380 L960,540 L0,540 Z" fill="#f1f5f9"/>
+                <path d="M0,245 Q300,180 600,230 T1200,205 L1200,760 L0,760 Z" fill="#cbd5e1"/>
+                <path d="M0,380 Q350,335 700,375 T1200,355 L1200,760 L0,760 Z" fill="#e2e8f0"/>
+                <path d="M0,575 Q400,545 800,580 T1200,560 L1200,760 L0,760 Z" fill="#f1f5f9"/>
                 <g fill="#065f46">
-                    <polygon points="155,155 135,205 175,205"/><polygon points="545,145 525,195 565,195"/>
-                    <polygon points="915,155 895,205 935,205"/><polygon points="95,280 75,330 115,330"/>
-                    <polygon points="920,410 900,460 940,460"/>
+                    <polygon points="185,205 160,265 210,265"/><polygon points="670,195 645,255 695,255"/>
+                    <polygon points="1135,205 1110,265 1160,265"/><polygon points="95,395 70,455 120,455"/>
+                    <polygon points="1150,580 1125,640 1175,640"/>
                 </g>
-                <path d="M86,475 L785,468 C905,465 915,325 852,322 L245,314 C145,310 175,172 355,168 L758,162"
-                      fill="none" stroke="#94a3b8" stroke-width="20" stroke-linecap="round" opacity="0.45"/>
-                <path d="M86,475 L785,468 C905,465 915,325 852,322 L245,314 C145,310 175,172 355,168 L758,162"
-                      fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-dasharray="9 9" stroke-linecap="round"/>
+                <path d="M110,678 L1030,670 C1165,665 1170,458 1055,455 L260,446 C135,442 180,238 420,234 L920,226"
+                      fill="none" stroke="#94a3b8" stroke-width="24" stroke-linecap="round" opacity="0.45"/>
+                <path d="M110,678 L1030,670 C1165,665 1170,458 1055,455 L260,446 C135,442 180,238 420,234 L920,226"
+                      fill="none" stroke="#fbbf24" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round"/>
                 ${housesMarkup}
                 ${santasMarkup}
                 ${emptyHint}
-                <rect x="24" y="16" width="380" height="34" rx="17" fill="rgba(4,12,26,0.82)" stroke="rgba(251,191,36,0.55)" stroke-width="1.3"/>
-                <text x="42" y="38" fill="#fef08a" font-family="Fredoka, sans-serif" font-size="15.5" font-weight="700">🏡 ${titleText}</text>
-                <text x="938" y="528" text-anchor="end" fill="#475569" font-family="Nunito, sans-serif" font-size="11.5" font-weight="800">Noel Baba'nın 10 Evlik Dostluk Köyü • 2027</text>
+                <rect x="26" y="18" width="420" height="38" rx="19" fill="rgba(4,12,26,0.84)" stroke="rgba(251,191,36,0.55)" stroke-width="1.4"/>
+                <text x="46" y="42" fill="#fef08a" font-family="Fredoka, sans-serif" font-size="17" font-weight="700">🏡 ${titleText}</text>
+                <text x="1175" y="746" text-anchor="end" fill="#475569" font-family="Nunito, sans-serif" font-size="13" font-weight="800">Noel Baba'nın 10 Evlik Dostluk Köyü • 2027</text>
             </svg>`;
         }
 
         function renderPostcardInto(containerId, highlightName = '') {
             if (!state.activeQuiz) return;
-            const list = getBoard(state.activeQuiz.id);
+            const list = getMergedBoard(state.activeQuiz.id);
             $(containerId).innerHTML = buildVillagePostcardSVG(state.activeQuiz, list, highlightName);
+        }
+
+        function renderLeaderboardInto(containerId, isCreatorView = false, highlightName = '') {
+            if (!state.activeQuiz) return;
+            const wrap = $(containerId);
+            if (!wrap) return;
+            const list = getMergedBoard(state.activeQuiz.id);
+
+            if (list.length === 0) {
+                wrap.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:13px; padding:12px 4px;">Henüz testi çözen arkadaş yok. Linkini paylaş, çözenler anında burada sıralansın! 🎅</div>`;
+                return;
+            }
+
+            wrap.innerHTML = '';
+            list.forEach((item, idx) => {
+                const lvl = HOUSE_LEVELS[Math.max(0, Math.min(10, item.s))] || HOUSE_LEVELS[0];
+                const isMe = Boolean(highlightName && item.n.toLowerCase() === highlightName.toLowerCase());
+                const timeStr = formatSolveTime(item.t);
+                const hasGuesses = Array.isArray(item.g) && item.g.length === 10;
+
+                const row = document.createElement('div');
+                row.className = 'lb-row' + (isMe ? ' me' : '');
+
+                let detailsHtml = '';
+                if (isCreatorView && hasGuesses) {
+                    const lines = state.activeQuiz.q.map((qIdx, step) => {
+                        const qObj = QUESTIONS[qIdx] || QUESTIONS[0];
+                        const gIdx = item.g[step];
+                        const rIdx = state.activeQuiz.r[step];
+                        const ok = gIdx === rIdx;
+                        const guessTxt = qObj.opts[gIdx] ? qObj.opts[gIdx].text : '-';
+                        return `<div class="lb-detail-line"><span>${step + 1}. ${escapeHtml(qObj.q)} <em style="color:#94a3b8;">(${escapeHtml(guessTxt)})</em></span><span>${ok ? '✅' : '❌'}</span></div>`;
+                    }).join('');
+                    detailsHtml = `<div class="lb-details hidden">${lines}</div>`;
+                }
+
+                row.innerHTML = `
+                    <div class="lb-row-top">
+                        <div class="lb-left">
+                            <span class="lb-rank">${idx + 1}</span>
+                            <div>
+                                <div class="lb-name">🎅 ${escapeHtml(item.n)} ${isMe ? '<span style="color:#fde047; font-size:11px;">(Sen)</span>' : ''}</div>
+                                <div class="lb-house">${lvl.emoji} ${lvl.score}. Ev: ${lvl.name}${timeStr ? ' • ' + timeStr : ''}</div>
+                            </div>
+                        </div>
+                        <div class="lb-right">
+                            <span class="lb-score-pill">${item.s} / 10</span>
+                            ${isCreatorView && hasGuesses ? '<button type="button" class="btn btn-ghost btn-sm btn-toggle-ans" style="padding:5px 9px; font-size:11.5px;">📋 Cevaplar</button>' : ''}
+                        </div>
+                    </div>
+                    ${detailsHtml}
+                `;
+
+                if (isCreatorView && hasGuesses) {
+                    const toggleBtn = row.querySelector('.btn-toggle-ans');
+                    const detBox = row.querySelector('.lb-details');
+                    if (toggleBtn && detBox) {
+                        toggleBtn.addEventListener('click', () => {
+                            AudioEngine.chime();
+                            detBox.classList.toggle('hidden');
+                        });
+                    }
+                }
+                wrap.appendChild(row);
+            });
         }
 
         function downloadPostcardPNG(containerId) {
@@ -2359,10 +2829,10 @@
                 const img = new Image();
                 img.onload = () => {
                     const canvas = document.createElement('canvas');
-                    canvas.width = 1920;
-                    canvas.height = 1080;
+                    canvas.width = 2400;
+                    canvas.height = 1520;
                     const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, 1920, 1080);
+                    ctx.drawImage(img, 0, 0, 2400, 1520);
                     URL.revokeObjectURL(url);
                     const a = document.createElement('a');
                     a.download = 'noel-baba-10-evlik-dostluk-koyu.png';
@@ -2382,11 +2852,11 @@
                 { n: 'Zeynep', s: 10 }, { n: 'Mert', s: 8 }, { n: 'Elif', s: 6 },
                 { n: 'Kerem', s: 4 }, { n: 'Selin', s: 9 }, { n: 'Can', s: 2 }, { n: 'Deniz', s: 0 }
             ];
-            const existing = getBoard(state.activeQuiz.id);
+            const existing = getMergedBoard(state.activeQuiz.id);
             const pick = samples[existing.length % samples.length];
             addFriendToBoard(state.activeQuiz.id, pick);
             AudioEngine.fanfare();
-            renderPostcardInto(containerId, state.friendName);
+            refreshVisibleBoards();
             showToast(`🎅 ${pick.n} (${pick.s}/10) ${HOUSE_LEVELS[pick.s].name}'ne ulaştı!`);
         }
 
@@ -2544,17 +3014,33 @@
         function openSharePanel() {
             $('share-creator-name').textContent = state.activeQuiz.n;
             $('local-file-warning').classList.toggle('hidden', window.location.protocol !== 'file:');
+            startLiveBoardSync(state.activeQuiz.id);
             renderPostcardInto('share-postcard-wrap');
+            renderLeaderboardInto('share-leaderboard-list', true, '');
             showScreen('screen-share');
         }
 
         /* =========================================================
            10. ARKADAŞ TESTİ ÇÖZME & ANINDA SONUÇ AKIŞI
            ========================================================= */
-        function openFriendIntro(quizObj, encodedStr) {
+        function openFriendIntro(quizObj, encodedStr, isPreview = false) {
             state.activeQuiz = quizObj;
             state.activeQuizEncoded = encodedStr;
+            state.isPreview = Boolean(isPreview);
             state.friendName = '';
+
+            // Tek Seferlik Çözme Kilidi: Önizleme değilse ve daha önce çözüldüyse direkt sonuç ekranına al
+            if (!state.isPreview) {
+                const prev = getSolvedRecord(quizObj.id);
+                if (prev && prev.n) {
+                    state.friendName = prev.n;
+                    state.playScore = prev.s;
+                    state.friendGuesses = Array.isArray(prev.g) ? prev.g : [];
+                    startLiveBoardSync(quizObj.id);
+                    renderResultScreen(true, false);
+                    return;
+                }
+            }
 
             const validChar = quizObj.a === 'deer_man' ? 'deer_man' : 'deer_woman';
             $('friend-creator-avatar-wrap').innerHTML = renderStandaloneCharacterSVG(validChar, 108, 126);
@@ -2652,9 +3138,33 @@
 
         function finishFriendQuiz() {
             const score = state.playScore;
+            const entry = {
+                n: state.friendName,
+                s: score,
+                g: state.friendGuesses.slice(),
+                t: Date.now()
+            };
+
+            if (!state.isPreview) {
+                addFriendToBoard(state.activeQuiz.id, entry);
+                saveSolvedRecord(state.activeQuiz.id, entry);
+                if (window.YilbasiCloudDB && window.YilbasiCloudDB.ready) {
+                    window.YilbasiCloudDB.saveScore(state.activeQuiz.id, entry);
+                }
+            }
+
+            startLiveBoardSync(state.activeQuiz.id);
+            renderResultScreen(false, state.isPreview);
+            AudioEngine.fanfare();
+            triggerFireworks(score >= 7 ? 7 : 4);
+        }
+
+        function renderResultScreen(alreadySolved = false, isPreview = false) {
+            const score = state.playScore;
             const rank = getFriendshipRank(score);
 
-            addFriendToBoard(state.activeQuiz.id, { n: state.friendName, s: score });
+            $('already-solved-banner').classList.toggle('hidden', !alreadySolved);
+            $('preview-mode-banner').classList.toggle('hidden', !isPreview);
 
             $('res-emoji').textContent = rank.emoji;
             $('res-title').textContent = rank.title;
@@ -2664,6 +3174,7 @@
             $('comp-owner-name').textContent = state.activeQuiz.n;
 
             renderPostcardInto('result-postcard-wrap', state.friendName);
+            renderLeaderboardInto('result-leaderboard-list', false, state.friendName);
 
             const compList = $('comparison-list');
             compList.innerHTML = '';
@@ -2689,12 +3200,10 @@
             });
 
             showScreen('screen-friend-result');
-            AudioEngine.fanfare();
-            triggerFireworks(score >= 7 ? 7 : 4);
         }
 
         function buildResultShareUrl() {
-            const resObj = { qid: state.activeQuiz.id, n: state.friendName, s: state.playScore };
+            const resObj = { qid: state.activeQuiz.id, n: state.friendName, s: state.playScore, g: state.friendGuesses };
             return `${getBaseUrl()}?sonuc=${encodeState(resObj)}`;
         }
 
@@ -2743,11 +3252,19 @@
             AudioEngine.chime();
             copyText(`${getBaseUrl()}?test=${state.activeQuizEncoded}`, 'Test linki kopyalandı! Arkadaşlarına gönder 🎁');
         });
+        $('btn-copy-creator-link').addEventListener('click', () => {
+            AudioEngine.chime();
+            copyText(`${getBaseUrl()}?kurucu=${state.activeQuizEncoded}`, '👑 Kurucu Takip Linki kopyalandı! İstediğin zaman buradan skorları açabilirsin.');
+        });
         $('btn-share-wa').addEventListener('click', () => {
             AudioEngine.chime();
             const url = `${getBaseUrl()}?test=${state.activeQuizEncoded}`;
             const msg = `🎄 Yılbaşı Özel Dostluk Testi! Bakalım beni (${state.activeQuiz.n}) ne kadar tanıyorsun? 10 görselli soruda tahmin et, Noel Baba'nın 10 Evlik Dostluk Köyü'nde hangi eve ulaştığını gör! 🏡🎅👇\n${url}`;
             window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        });
+        $('btn-preview-friend').addEventListener('click', () => {
+            AudioEngine.chime();
+            openFriendIntro(state.activeQuiz, state.activeQuizEncoded, true);
         });
         $('btn-preview-friend').addEventListener('click', () => {
             AudioEngine.chime();
@@ -2895,12 +3412,23 @@
             try {
                 const params = new URLSearchParams(window.location.search);
                 const testParam = params.get('test');
+                const kurucuParam = params.get('kurucu');
                 const sonucParam = params.get('sonuc');
+
+                if (kurucuParam) {
+                    const qData = decodeState(kurucuParam);
+                    if (qData && qData.n && Array.isArray(qData.q) && Array.isArray(qData.r)) {
+                        state.activeQuiz = qData;
+                        state.activeQuizEncoded = kurucuParam;
+                        openSharePanel();
+                        return;
+                    }
+                }
 
                 if (testParam) {
                     const qData = decodeState(testParam);
                     if (qData && qData.n && Array.isArray(qData.q) && Array.isArray(qData.r)) {
-                        openFriendIntro(qData, testParam);
+                        openFriendIntro(qData, testParam, false);
                         return;
                     }
                 }
@@ -2908,7 +3436,7 @@
                 if (sonucParam) {
                     const rData = decodeState(sonucParam);
                     if (rData && rData.qid && rData.n) {
-                        addFriendToBoard(rData.qid, { n: rData.n, s: rData.s });
+                        addFriendToBoard(rData.qid, { n: rData.n, s: rData.s, g: rData.g || [] });
                         if (state.activeQuiz && state.activeQuiz.id === rData.qid) {
                             openSharePanel();
                             showToast(`🎅 ${rData.n} (${rData.s}/10) 10 Evlik Köyüne eklendi!`);
