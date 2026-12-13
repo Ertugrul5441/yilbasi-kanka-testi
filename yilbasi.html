@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yılbaşı Özel Dostluk Testi 🎄 Arkadaşını Ne Kadar Tanıyorsun?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================
+           1. TEMEL DEĞİŞKENLER & GENEL STİLLER
+           ========================================================= */
+        :root {
+            --bg-top: #0f2940;
+            --bg-mid: #081828;
+            --bg-bot: #040b14;
+            --card-bg: rgba(12, 26, 44, 0.80);
+            --card-border: rgba(251, 191, 36, 0.28);
+            --gold: #fbbf24;
+            --gold-soft: #fde68a;
+            --red: #dc2626;
+            --green: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(circle at top center, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bot) 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 64px 14px 48px;
+            line-height: 1.5;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+        }
+
+        button { font-family: inherit; cursor: pointer; border: none; outline: none; }
+        input { font-family: inherit; outline: none; }
+        .hidden { display: none !important; }
+
+        /* =========================================================
+           2. KAR YAĞIŞI, HAVAİ FİŞEK & YILBAŞI IŞIKLARI
+           ========================================================= */
+        #snow-canvas, #fireworks-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #snow-canvas { z-index: 1; }
+        #fireworks-canvas { z-index: 55; }
+
+        .lightrope {
+            position: fixed;
+            top: -12px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 30;
+            list-style: none;
+        }
+        .lightrope li {
+            position: relative;
+            display: inline-block;
+            width: 12px;
+            height: 22px;
+            margin: 0 18px;
+            top: 10px;
+            border-radius: 50%;
+            background: #fbbf24;
+            box-shadow: 0 4px 18px 3px rgba(251, 191, 36, 0.9);
+            animation: twinkleA 1.9s infinite alternate;
+        }
+        .lightrope li:nth-child(2n+1) {
+            background: #ef4444;
+            box-shadow: 0 4px 18px 3px rgba(239, 68, 68, 0.9);
+            animation: twinkleB 1.5s infinite alternate;
+        }
+        .lightrope li:nth-child(3n+2) {
+            background: #10b981;
+            box-shadow: 0 4px 18px 3px rgba(16, 185, 129, 0.9);
+            animation: twinkleC 2.1s infinite alternate;
+        }
+        .lightrope li:nth-child(4n+1) {
+            background: #38bdf8;
+            box-shadow: 0 4px 18px 3px rgba(56, 189, 248, 0.9);
+            animation: twinkleA 1.7s infinite alternate;
+        }
+        .lightrope li::before {
+            content: "";
+            position: absolute;
+            width: 10px;
+            height: 7px;
+            background: #1e293b;
+            border-radius: 3px;
+            top: -4px;
+            left: 1px;
+        }
+        .lightrope li::after {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 9px;
+            width: 48px;
+            height: 15px;
+            border-bottom: 2px solid #334155;
+            border-radius: 50%;
+        }
+        .lightrope li:last-child::after { content: none; }
+
+        @keyframes twinkleA { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0.45; transform: scale(0.92); } }
+        @keyframes twinkleB { 0% { opacity: 0.5; transform: scale(0.92); } 100% { opacity: 1; transform: scale(1.06); } }
+        @keyframes twinkleC { 0% { opacity: 0.95; transform: scale(1.02); } 100% { opacity: 0.4; transform: scale(0.9); } }
+
+        /* Sağ Üst Sabit Müzik & Efekt Kontrolleri */
+        .audio-controls {
+            position: fixed;
+            top: 20px;
+            right: 14px;
+            z-index: 45;
+            display: flex;
+            gap: 8px;
+        }
+        .audio-pill {
+            background: rgba(12, 26, 44, 0.88);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(251, 191, 36, 0.45);
+            color: var(--gold);
+            border-radius: 999px;
+            padding: 7px 12px;
+            font-size: 12.5px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s, background 0.2s, opacity 0.2s;
+        }
+        .audio-pill:hover { transform: scale(1.04); background: rgba(251, 191, 36, 0.18); }
+        .audio-pill.off { border-color: rgba(148, 163, 184, 0.35); color: #94a3b8; }
+
+        /* =========================================================
+           3. ANA KAPSAYICI & CAM KARTLAR
+           ========================================================= */
+        .app-shell {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding: 0 4px;
+        }
+        .brand-btn {
+            background: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+        }
+        .brand-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #fcd34d, #fef08a, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--card-border);
+            border-radius: 26px;
+            padding: 24px 18px;
+            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: fadeUp 0.35s ease-out;
+        }
+        @media (min-width: 640px) {
+            .glass-card { padding: 32px 30px; }
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================================
+           4. BUTONLAR, GİRDİLER & AVATAR SEÇİCİ
+           ========================================================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 15px;
+            padding: 13px 18px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-full { width: 100%; }
+        .btn-sm { padding: 9px 14px; font-size: 13px; border-radius: 12px; }
+
+        .btn-red {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(220, 38, 38, 0.4);
+        }
+        .btn-red:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(220, 38, 38, 0.55); }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            color: #0f172a;
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+        }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(245, 158, 11, 0.45); }
+
+        .btn-green {
+            background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.32);
+        }
+        .btn-green:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(16, 185, 129, 0.48); }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #f1f5f9;
+        }
+        .btn-ghost:hover { background: rgba(255, 255, 255, 0.15); }
+
+        .text-input {
+            width: 100%;
+            background: rgba(2, 6, 23, 0.68);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            padding: 13px 16px;
+            color: #fff;
+            font-size: 15px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .text-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+        }
+        .text-input::placeholder { color: #64748b; }
+
+        /* 6 Özel SVG Avatar Seçici */
+        .avatar-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        @media (min-width: 560px) {
+            .avatar-grid { grid-template-columns: repeat(6, 1fr); }
+        }
+        .avatar-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            border-radius: 18px;
+            padding: 10px 6px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+        .avatar-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-2px);
+        }
+        .avatar-card.selected {
+            border-color: var(--gold);
+            background: rgba(251, 191, 36, 0.18);
+            color: #fef08a;
+            transform: scale(1.04);
+            box-shadow: 0 0 18px rgba(251, 191, 36, 0.32);
+        }
+        .avatar-card span {
+            font-size: 11px;
+            font-weight: 800;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        /* =========================================================
+           5. 2x2 GÖRSELLİ ŞIK KARTLARI (AVATAR SAHNENİN İÇİNDE)
+           ========================================================= */
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(15, 23, 42, 0.85);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 18px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ef4444, #fbbf24, #10b981);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        .visual-options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        @media (min-width: 500px) {
+            .visual-options-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+        }
+
+        .visual-option-card {
+            background: rgba(15, 29, 48, 0.78);
+            border: 2px solid rgba(255, 255, 255, 0.14);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            color: #fff;
+            transition: all 0.22s ease;
+            position: relative;
+        }
+        .visual-option-card:hover:not(:disabled) {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px rgba(251, 191, 36, 0.22);
+        }
+        .visual-option-card:active:not(:disabled) { transform: scale(0.98); }
+
+        .scene-frame {
+            width: 100%;
+            aspect-ratio: 200 / 110;
+            background: #0b192c;
+            overflow: hidden;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .scene-frame svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .option-badge-letter {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: rgba(2, 6, 23, 0.78);
+            border: 1px solid rgba(251, 191, 36, 0.55);
+            color: var(--gold);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .option-caption {
+            padding: 11px 13px;
+            font-size: 13.5px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #f1f5f9;
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .visual-option-card.opt-correct {
+            border-color: #34d399 !important;
+            background: rgba(16, 185, 129, 0.22) !important;
+            box-shadow: 0 0 22px rgba(52, 211, 153, 0.45);
+            animation: popOk 0.35s ease;
+        }
+        .visual-option-card.opt-wrong {
+            border-color: #f87171 !important;
+            background: rgba(239, 68, 68, 0.22) !important;
+            box-shadow: 0 0 18px rgba(248, 113, 113, 0.4);
+            animation: shakeNo 0.4s ease;
+        }
+        @keyframes popOk { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+        @keyframes shakeNo { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+        .feedback-box {
+            margin-top: 14px;
+            border-radius: 16px;
+            padding: 12px 16px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 800;
+        }
+        .feedback-ok { background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(52, 211, 153, 0.45); color: #a7f3d0; }
+        .feedback-no { background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(248, 113, 113, 0.45); color: #fecaca; }
+
+        /* =========================================================
+           6. PANORAMİK 16:9 NOEL BABA GÖKYÜZÜ YARIŞI KARTPOSTALI
+           ========================================================= */
+        .postcard-box {
+            background: rgba(4, 12, 24, 0.65);
+            border: 1.5px solid rgba(251, 191, 36, 0.32);
+            border-radius: 22px;
+            padding: 14px;
+            margin-top: 18px;
+        }
+        .postcard-svg-wrap {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid rgba(251, 191, 36, 0.35);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+            background: #061326;
+        }
+        .postcard-svg-wrap svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .postcard-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        /* =========================================================
+           7. CEVAP KARŞILAŞTIRMASI LİSTESİ
+           ========================================================= */
+        .comparison-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .comp-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 12px 14px;
+            font-size: 13.5px;
+        }
+        .comp-item.ok { border-left: 4px solid #34d399; background: rgba(16, 185, 129, 0.09); }
+        .comp-item.no { border-left: 4px solid #f87171; background: rgba(239, 68, 68, 0.09); }
+        .comp-q { font-weight: 800; color: #f8fafc; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; }
+        .comp-meta { font-size: 12.5px; color: var(--text-muted); display: flex; flex-direction: column; gap: 2px; }
+
+        /* Yardımcı Sınıflar */
+        .warning-box {
+            background: rgba(245, 158, 11, 0.16);
+            border: 1.5px solid rgba(251, 191, 36, 0.65);
+            border-radius: 16px;
+            padding: 13px 15px;
+            margin-bottom: 16px;
+            color: #fef3c7;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .share-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        @media (min-width: 500px) { .share-grid { grid-template-columns: 1fr 1fr; } }
+
+        #toast-container {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 80;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 90%;
+            max-width: 420px;
+        }
+        .toast {
+            background: rgba(6, 95, 70, 0.96);
+            border: 1px solid #34d399;
+            color: #fff;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 11px 18px;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .toast.error { background: rgba(153, 27, 27, 0.96); border-color: #f87171; }
+
+        .text-center { text-align: center; }
+        .text-gold { color: var(--gold); }
+        .text-muted { color: var(--text-muted); }
+        .text-sm { font-size: 14px; }
+        .text-xs { font-size: 12px; }
+        .mb-2 { margin-bottom: 8px; }
+        .mb-3 { margin-bottom: 12px; }
+        .mb-4 { margin-bottom: 16px; }
+        .mb-5 { margin-bottom: 22px; }
+        .mt-3 { margin-top: 12px; }
+        .mt-4 { margin-top: 16px; }
+        .inline-row { display: flex; gap: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- Üst Yılbaşı Işıkları -->
+    <ul class="lightrope" id="fairy-lights" aria-hidden="true"></ul>
+
+    <!-- Arka Plan Kar & Havai Fişek -->
+    <canvas id="snow-canvas"></canvas>
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Sağ Üst Müzik & Efekt Kontrolleri -->
+    <div class="audio-controls">
+        <button id="btn-music-toggle" class="audio-pill" type="button" title="Yılbaşı Tema Müziği">
+            <span id="music-icon">🎵</span>
+            <span id="music-label">Müzik: Açık</span>
+        </button>
+        <button id="btn-sfx-toggle" class="audio-pill" type="button" title="Ses Efektleri">
+            <span id="sfx-icon">🔊</span>
+            <span id="sfx-label">Efekt: Açık</span>
+        </button>
+    </div>
+
+    <!-- Ana Uygulama -->
+    <main class="app-shell">
+        <header class="top-bar">
+            <button id="btn-home-logo" class="brand-btn" type="button">
+                <span style="font-size: 28px;">🎄</span>
+                <span class="brand-title">Yılbaşı Dostluk Testi</span>
+            </button>
+        </header>
+
+        <!-- =====================================================
+             EKRAN 1: ANA SAYFA
+             ===================================================== -->
+        <section id="screen-home" class="glass-card">
+            <div class="text-center mb-5">
+                <div style="font-size: 56px; margin-bottom: 8px;">🎅✨</div>
+                <h1 style="font-size: 30px; line-height: 1.2; margin-bottom: 10px;">
+                    Arkadaşların Seni <span class="text-gold">Ne Kadar Tanıyor?</span>
+                </h1>
+                <p class="text-muted text-sm">
+                    Kış avatarını seç, avatarının canlandırdığı görselli 10 karakter sorusunu yanıtla ve linkini paylaş! Arkadaşların çözer çözmez skorlarını ve <strong>Noel Baba'nın Gökyüzü Yarışı</strong> kartpostalını anında görsün! 🛷❄️
+                </p>
+            </div>
+
+            <button id="btn-start-create" class="btn btn-red btn-full mb-3" type="button" style="font-size: 17px; padding: 16px;">
+                ✨ Kendi Yılbaşı Testini Oluştur
+            </button>
+
+            <div id="saved-quiz-shortcut" class="hidden mb-3">
+                <button id="btn-open-my-saved-quiz" class="btn btn-gold btn-full" type="button">
+                    🛷 Oluşturduğun Testi & Gökyüzü Yarışını Gör
+                </button>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; margin-top: 18px;">
+                <div style="background: rgba(255,255,255,0.05); border-radius: 14px; padding: 10px 6px;">
+                    <div style="font-size: 20px;">🎨</div>
+                    <div class="text-xs text-muted">Avatarlı Görseller</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); border-radius: 14px; padding: 10px 6px;">
+                    <div style="font-size: 20px;">🛷</div>
+                    <div class="text-xs text-muted">Tek Kare Kartpostal</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); border-radius: 14px; padding: 10px 6px;">
+                    <div style="font-size: 20px;">🎵</div>
+                    <div class="text-xs text-muted">Yılbaşı Müziği</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             EKRAN 2A: PROFİL & AVATAR SEÇİMİ
+             ===================================================== -->
+        <section id="screen-create-profile" class="glass-card hidden">
+            <div class="text-center mb-5">
+                <span class="text-xs text-gold" style="background: rgba(251,191,36,0.15); padding: 4px 12px; border-radius: 999px; font-weight: 800;">Adım 1 / 2</span>
+                <h2 style="font-size: 26px; margin-top: 8px;">Kış Avatarını Seç 🎄</h2>
+                <p class="text-muted text-sm">Seçtiğin karakter tüm soru görsellerinin içinde yer alacak!</p>
+            </div>
+
+            <div class="mb-4">
+                <label for="input-creator-name" class="text-sm text-gold" style="display:block; font-weight:800; margin-bottom:6px;">Adın veya Lakabın</label>
+                <input id="input-creator-name" class="text-input" type="text" maxlength="22" placeholder="Örn: Zeynep, Mert, Kardan Adam...">
+            </div>
+
+            <div class="mb-5">
+                <label class="text-sm text-gold" style="display:block; font-weight:800; margin-bottom:8px;">Avatar Karakterin</label>
+                <div id="creator-avatar-grid" class="avatar-grid"></div>
+            </div>
+
+            <div class="inline-row">
+                <button id="btn-back-home" class="btn btn-ghost" type="button" style="padding: 14px 18px;">⬅️</button>
+                <button id="btn-begin-create-quiz" class="btn btn-red" type="button" style="flex:1;">
+                    Görselli Sorulara Geç (10 Soru) ✨
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             EKRAN 2B: 10 GÖRSELLİ SORU YANITLAMA
+             ===================================================== -->
+        <section id="screen-create-quiz" class="glass-card hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span id="create-progress-text" class="text-sm text-gold" style="font-weight:800;">Soru 1 / 10</span>
+                <span id="create-cat-badge" class="text-xs" style="background: rgba(251,191,36,0.16); border: 1px solid rgba(251,191,36,0.35); color:#fde68a; padding: 3px 10px; border-radius: 999px; font-weight: 800;">Karakter</span>
+            </div>
+            <div class="progress-track">
+                <div id="create-progress-bar" class="progress-fill" style="width: 10%;"></div>
+            </div>
+
+            <h2 id="create-question-text" style="font-size: 20px; line-height: 1.35; margin-bottom: 16px;"></h2>
+            <div id="create-options-list" class="visual-options-grid mb-4"></div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top: 1px solid rgba(255,255,255,0.1); flex-wrap:wrap; gap:8px;">
+                <button id="btn-swap-question" class="btn btn-ghost btn-sm" type="button" style="color: #fde68a; border-color: rgba(251,191,36,0.35);">
+                    🔄 Soruyu Değiştir
+                </button>
+                <span class="text-xs text-muted">Seni en iyi anlatan sahneye dokun 👆</span>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             EKRAN 3: PAYLAŞIM & NOEL BABA GÖKYÜZÜ YARIŞI
+             ===================================================== -->
+        <section id="screen-share" class="glass-card hidden">
+            <div class="text-center mb-4">
+                <div style="font-size: 44px; margin-bottom: 4px;">🎁</div>
+                <h2 style="font-size: 25px;">Testin Hazır, <span id="share-creator-name" class="text-gold"></span>!</h2>
+                <p class="text-muted text-sm">Linki arkadaşlarına gönder! Çözdükleri an kendi skorlarını, cevap karşılaştırmasını ve Noel Baba yarışını direkt görebilecekler.</p>
+            </div>
+
+            <div id="local-file-warning" class="warning-box hidden">
+                ⚠️ Şu an dosyayı kendi bilgisayarından (<strong>file://</strong>) açtığın için arkadaşların bu linke giremez. Ücretsiz ve süresiz yayınlamak için <strong>GitHub Pages</strong> veya <strong>app.netlify.com/drop</strong> kullanabilirsin!
+            </div>
+
+            <div class="share-grid mb-3">
+                <button id="btn-copy-link" class="btn btn-gold" type="button">🔗 Test Linkini Kopyala</button>
+                <button id="btn-share-wa" class="btn btn-green" type="button">💬 WhatsApp'ta Paylaş</button>
+            </div>
+            <button id="btn-preview-friend" class="btn btn-ghost btn-full btn-sm" type="button">
+                👀 Testi Önizle (Arkadaş Gözüyle Çöz)
+            </button>
+
+            <!-- Panoramik Noel Baba'nın Gökyüzü Yarışı Kartpostalı -->
+            <div class="postcard-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+                    <h3 class="text-gold" style="font-size: 17px;">🛷 Noel Baba'nın Gökyüzü Yarışı</h3>
+                    <span class="text-xs text-muted">Tek kare yılbaşı kartpostalı</span>
+                </div>
+                <div id="share-postcard-wrap" class="postcard-svg-wrap"></div>
+                <div class="postcard-actions">
+                    <button id="btn-share-add-sample" class="btn btn-ghost btn-sm" type="button">✨ Örnek Arkadaş Ekle</button>
+                    <button id="btn-share-download-png" class="btn btn-gold btn-sm" type="button">📸 Sahneyi İndir (PNG)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             EKRAN 4A: ARKADAŞ GİRİŞ EKRANI (?test=...)
+             ===================================================== -->
+        <section id="screen-friend-intro" class="glass-card hidden">
+            <div class="text-center mb-5">
+                <div id="friend-creator-avatar-wrap" style="width:76px; height:76px; margin:0 auto 10px;"></div>
+                <h2 style="font-size: 26px; line-height: 1.25;">
+                    <span id="friend-creator-name" class="text-gold">Arkadaşın</span>'ı Ne Kadar Tanıyorsun?
+                </h2>
+                <p class="text-muted text-sm mt-3">
+                    10 görselli karakter sorusunda onun seçimlerini tahmin et; bitince skorunu ve <strong>Noel Baba'nın Gökyüzü Yarışı</strong> kartpostalını anında gör! 🛷✨
+                </p>
+            </div>
+
+            <div class="mb-4">
+                <label for="input-friend-name" class="text-sm text-gold" style="display:block; font-weight:800; margin-bottom:6px;">Senin Adın</label>
+                <input id="input-friend-name" class="text-input" type="text" maxlength="22" placeholder="Örn: Ali, Elif, Ece...">
+            </div>
+
+            <div class="mb-5">
+                <label class="text-sm text-gold" style="display:block; font-weight:800; margin-bottom:8px;">Yarış Avatarını Seç</label>
+                <div id="friend-avatar-grid" class="avatar-grid"></div>
+            </div>
+
+            <button id="btn-start-friend-quiz" class="btn btn-red btn-full" type="button" style="font-size:17px; padding:16px;">
+                Tahmin Etmeye Başla! 🎯
+            </button>
+        </section>
+
+        <!-- =====================================================
+             EKRAN 4B: ARKADAŞ GÖRSELLİ SORU ÇÖZME
+             ===================================================== -->
+        <section id="screen-friend-quiz" class="glass-card hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span id="play-progress-text" class="text-sm text-gold" style="font-weight:800;">Soru 1 / 10</span>
+                <span id="play-score-badge" class="text-xs" style="background: rgba(16,185,129,0.2); border: 1px solid rgba(52,211,153,0.4); color:#6ee7b7; padding: 4px 12px; border-radius: 999px; font-weight: 800;">Skor: 0</span>
+            </div>
+            <div class="progress-track">
+                <div id="play-progress-bar" class="progress-fill" style="width: 10%;"></div>
+            </div>
+
+            <div id="play-owner-hint" class="text-xs text-gold mb-2" style="font-weight:800;"></div>
+            <h2 id="play-question-text" style="font-size: 20px; line-height: 1.35; margin-bottom: 16px;"></h2>
+            <div id="play-options-list" class="visual-options-grid"></div>
+            <div id="play-feedback-box" class="feedback-box hidden"></div>
+        </section>
+
+        <!-- =====================================================
+             EKRAN 5: ARKADAŞ ANINDA SONUÇ + KARTPOSTAL + KARŞILAŞTIRMA
+             ===================================================== -->
+        <section id="screen-friend-result" class="glass-card hidden">
+            <div class="text-center mb-4">
+                <div id="res-emoji" style="font-size: 56px; margin-bottom: 4px;">🎅</div>
+                <div id="res-title" class="text-sm text-gold" style="display:inline-block; background: rgba(251,191,36,0.16); border: 1px solid rgba(251,191,36,0.4); padding: 4px 14px; border-radius: 999px; font-weight: 800; margin-bottom: 8px;">
+                    Ruh İkizi!
+                </div>
+                <h2 style="font-size: 34px; margin-bottom: 4px;">
+                    <span id="res-score" class="text-gold">0</span> / 10 Doğru
+                    <span id="res-percent" class="text-sm text-muted" style="font-weight:700;">(%0)</span>
+                </h2>
+                <p id="res-comment" class="text-muted text-sm mt-3" style="background: rgba(255,255,255,0.06); padding: 12px 14px; border-radius: 14px;"></p>
+            </div>
+
+            <!-- Panoramik Noel Baba'nın Gökyüzü Yarışı Kartpostalı (Direkt Sonuç) -->
+            <div class="postcard-box mb-4">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+                    <h3 class="text-gold" style="font-size: 17px;">🛷 Noel Baba'nın Gökyüzü Yarışı</h3>
+                    <span class="text-xs text-muted">Senin konumun gökyüzünde! ✨</span>
+                </div>
+                <div id="result-postcard-wrap" class="postcard-svg-wrap"></div>
+                <div class="postcard-actions">
+                    <button id="btn-res-add-sample" class="btn btn-ghost btn-sm" type="button">✨ Örnek Arkadaş Ekle</button>
+                    <button id="btn-res-download-png" class="btn btn-gold btn-sm" type="button">📸 Sahneyi İndir (PNG)</button>
+                </div>
+            </div>
+
+            <!-- Opsiyonel Paylaşım & Kendi Testini Yap -->
+            <div class="share-grid mb-3">
+                <button id="btn-share-res-wa" class="btn btn-green btn-sm" type="button">💬 Skorumu WhatsApp'ta Paylaş</button>
+                <button id="btn-copy-res-text" class="btn btn-ghost btn-sm" type="button">📋 Sonuç Metnini Kopyala</button>
+            </div>
+            <button id="btn-create-own-after" class="btn btn-red btn-full mb-5" type="button">
+                ✨ Ben de Kendi Testimi Yapayım
+            </button>
+
+            <!-- 10 Soruluk Cevap Karşılaştırması -->
+            <div style="border-top: 1px solid rgba(255,255,255,0.12); padding-top: 16px;">
+                <h3 class="text-gold mb-2" style="font-size: 18px;">📋 Cevap Karşılaştırması (10 Soru)</h3>
+                <p class="text-xs text-muted mb-3">Senin tahminin vs. <span id="comp-owner-name"></span>'ın gerçek seçimi:</p>
+                <div id="comparison-list" class="comparison-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Bildirimleri -->
+    <div id="toast-container"></div>
+
+    <script>
+    (function () {
+        'use strict';
+
+        /* =========================================================
+           1. WEB AUDIO API: SÖZSÜZ YILBAŞI TEMA MÜZİĞİ & SES EFEKTLERİ
+           ========================================================= */
+        const AudioEngine = {
+            ctx: null,
+            musicEnabled: true,
+            sfxEnabled: true,
+            musicTimer: null,
+            musicPlaying: false,
+            noteIdx: 0,
+
+            // Jingle Bells + We Wish You a Merry Christmas (Müzik Kutusu Melodisi)
+            // [frekansHz, süre(beat), basHz]
+            melody: [
+                // Jingle Bells
+                [659.25, 1, 261.63], [659.25, 1, 0], [659.25, 2, 196.00],
+                [659.25, 1, 261.63], [659.25, 1, 0], [659.25, 2, 196.00],
+                [659.25, 1, 261.63], [783.99, 1, 0], [523.25, 1.5, 196.00], [587.33, 0.5, 0],
+                [659.25, 4, 261.63],
+                [698.46, 1, 174.61], [698.46, 1, 0], [698.46, 1.5, 174.61], [698.46, 0.5, 0],
+                [698.46, 1, 261.63], [659.25, 1, 0], [659.25, 1, 196.00], [659.25, 1, 0],
+                [659.25, 1, 196.00], [587.33, 1, 0], [587.33, 1, 196.00], [659.25, 1, 0],
+                [587.33, 2, 196.00], [783.99, 2, 196.00],
+                // We Wish You a Merry Christmas
+                [523.25, 1, 261.63], [698.46, 1, 174.61], [698.46, 0.5, 0], [783.99, 0.5, 0], [698.46, 0.5, 0], [659.25, 0.5, 0],
+                [587.33, 1, 146.83], [587.33, 1, 0], [587.33, 1, 146.83],
+                [783.99, 1, 196.00], [783.99, 0.5, 0], [880.00, 0.5, 0], [783.99, 0.5, 0], [698.46, 0.5, 0],
+                [659.25, 1, 261.63], [523.25, 1, 0], [523.25, 1, 261.63],
+                [880.00, 1, 174.61], [880.00, 0.5, 0], [987.77, 0.5, 0], [880.00, 0.5, 0], [783.99, 0.5, 0],
+                [698.46, 1, 196.00], [587.33, 1, 0], [523.25, 0.5, 0], [523.25, 0.5, 0],
+                [587.33, 1, 196.00], [783.99, 1, 196.00], [659.25, 1, 261.63], [698.46, 3, 174.61]
+            ],
+
+            ensureCtx() {
+                if (!this.ctx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) this.ctx = new AC();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+                return this.ctx;
+            },
+
+            startMusic() {
+                if (!this.musicEnabled || this.musicPlaying) return;
+                if (!this.ensureCtx()) return;
+                this.musicPlaying = true;
+                this.scheduleNextNote();
+            },
+
+            stopMusic() {
+                this.musicPlaying = false;
+                if (this.musicTimer) {
+                    clearTimeout(this.musicTimer);
+                    this.musicTimer = null;
+                }
+            },
+
+            scheduleNextNote() {
+                if (!this.musicPlaying || !this.musicEnabled) return;
+                const ctx = this.ensureCtx();
+                if (!ctx) return;
+
+                const [freq, beats, bass] = this.melody[this.noteIdx];
+                const beatMs = 310;
+                const durSec = (beats * beatMs) / 1000;
+                const now = ctx.currentTime;
+
+                // Celesta / Müzik Kutusu üst melodi
+                if (freq > 0) {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.0005, now);
+                    gain.gain.exponentialRampToValueAtTime(0.045, now + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0005, now + Math.max(0.28, durSec * 1.15));
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + Math.max(0.3, durSec * 1.2));
+
+                    // Yumuşak üst harmonik parıltı
+                    const osc2 = ctx.createOscillator();
+                    const gain2 = ctx.createGain();
+                    osc2.type = 'triangle';
+                    osc2.frequency.setValueAtTime(freq * 2, now);
+                    gain2.gain.setValueAtTime(0.0003, now);
+                    gain2.gain.exponentialRampToValueAtTime(0.012, now + 0.015);
+                    gain2.gain.exponentialRampToValueAtTime(0.0003, now + 0.2);
+                    osc2.connect(gain2);
+                    gain2.connect(ctx.destination);
+                    osc2.start(now);
+                    osc2.stop(now + 0.22);
+                }
+
+                // Yumuşak sıcak bas armonisi
+                if (bass > 0) {
+                    const bOsc = ctx.createOscillator();
+                    const bGain = ctx.createGain();
+                    bOsc.type = 'triangle';
+                    bOsc.frequency.setValueAtTime(bass, now);
+                    bGain.gain.setValueAtTime(0.0005, now);
+                    bGain.gain.exponentialRampToValueAtTime(0.026, now + 0.05);
+                    bGain.gain.exponentialRampToValueAtTime(0.0005, now + durSec * 1.5);
+                    bOsc.connect(bGain);
+                    bGain.connect(ctx.destination);
+                    bOsc.start(now);
+                    bOsc.stop(now + durSec * 1.55);
+                }
+
+                this.noteIdx = (this.noteIdx + 1) % this.melody.length;
+                this.musicTimer = setTimeout(() => this.scheduleNextNote(), beats * beatMs);
+            },
+
+            // SFX Yardımcıları
+            playTone(freq, type, startOffset, duration, vol = 0.13) {
+                if (!this.sfxEnabled) return;
+                const ctx = this.ensureCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime + startOffset;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + duration + 0.02);
+            },
+            chime() {
+                this.playTone(880, 'sine', 0, 0.15, 0.10);
+                this.playTone(1318.5, 'triangle', 0.04, 0.18, 0.07);
+            },
+            sparkle() {
+                [523, 659, 784, 1046].forEach((f, i) => this.playTone(f, 'sine', i * 0.045, 0.14, 0.08));
+            },
+            correct() {
+                this.playTone(587.3, 'triangle', 0, 0.16, 0.12);
+                this.playTone(784.0, 'triangle', 0.08, 0.16, 0.13);
+                this.playTone(1174.6, 'sine', 0.16, 0.34, 0.14);
+            },
+            wrong() {
+                this.playTone(349.2, 'sine', 0, 0.18, 0.11);
+                this.playTone(277.2, 'sine', 0.12, 0.28, 0.10);
+            },
+            fanfare() {
+                const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+                const times = [0, 0.1, 0.2, 0.32, 0.48, 0.58];
+                const durs  = [0.12, 0.12, 0.12, 0.2, 0.12, 0.45];
+                notes.forEach((n, i) => this.playTone(n, 'triangle', times[i], durs[i], 0.14));
+            },
+            pop() {
+                if (!this.sfxEnabled) return;
+                const ctx = this.ensureCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(195, now);
+                osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+                gain.gain.setValueAtTime(0.11, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.16);
+            }
+        };
+
+        // İlk kullanıcı dokunuşunda müziği yumuşakça başlat
+        const unlockAudioOnce = () => {
+            if (AudioEngine.musicEnabled && !AudioEngine.musicPlaying) {
+                AudioEngine.startMusic();
+            }
+            window.removeEventListener('pointerdown', unlockAudioOnce);
+            window.removeEventListener('keydown', unlockAudioOnce);
+        };
+        window.addEventListener('pointerdown', unlockAudioOnce);
+        window.addEventListener('keydown', unlockAudioOnce);
+
+        /* =========================================================
+           2. 6 ÖZEL SVG KIŞ AVATARI
+           ========================================================= */
+        const AVATARS = [
+            { id: 'santa',    name: 'Noel Şapkalı',   color: '#ef4444' },
+            { id: 'reindeer', name: 'Geyik Taçlı',    color: '#d97706' },
+            { id: 'scarf',    name: 'Atkılı Kışlık',  color: '#38bdf8' },
+            { id: 'elf',      name: 'Elf Şapkalı',    color: '#10b981' },
+            { id: 'snowman',  name: 'Kardan Adam',    color: '#93c5fd' },
+            { id: 'cookie',   name: 'Kurabiye Sever', color: '#f59e0b' }
+        ];
+
+        // Her sahnenin veya kartpostalın içine yerleştirilebilen ölçeklenebilir SVG karakter başı
+        function renderAvatarHeadSVG(avatarId, cx = 0, cy = 0, scale = 1, mood = 'happy') {
+            const skin = avatarId === 'snowman' ? '#f8fafc' : (avatarId === 'cookie' ? '#c67d3b' : '#fde2c4');
+            const cheek = avatarId === 'snowman' ? '#93c5fd' : '#fda4af';
+            const eyeColor = '#1e293b';
+
+            let hat = '';
+            if (avatarId === 'santa') {
+                hat = `
+                    <path d="M-16,-8 Q-4,-32 16,-16 Q18,-10 15,-8 Z" fill="#dc2626"/>
+                    <rect x="-18" y="-12" width="36" height="7" rx="3.5" fill="#ffffff"/>
+                    <circle cx="17" cy="-15" r="4.5" fill="#ffffff"/>
+                `;
+            } else if (avatarId === 'reindeer') {
+                hat = `
+                    <path d="M-10,-12 L-16,-25 M-14,-20 L-20,-22 M-13,-18 L-9,-23" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M10,-12 L16,-25 M14,-20 L20,-22 M13,-18 L9,-23" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M-15,-9 Q0,-16 15,-9" fill="none" stroke="#b91c1c" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="0" cy="3" r="3.2" fill="#ef4444"/>
+                `;
+            } else if (avatarId === 'scarf') {
+                hat = `
+                    <path d="M-16,-7 C-16,-24 16,-24 16,-7 Z" fill="#0284c7"/>
+                    <rect x="-18" y="-11" width="36" height="6" rx="3" fill="#bae6fd"/>
+                    <circle cx="0" cy="-22" r="4.5" fill="#fef08a"/>
+                    <rect x="-14" y="13" width="28" height="6" rx="3" fill="#ef4444"/>
+                    <rect x="4" y="16" width="6" height="10" rx="2" fill="#dc2626"/>
+                `;
+            } else if (avatarId === 'elf') {
+                hat = `
+                    <polygon points="-16,-8 2,-29 16,-8" fill="#059669"/>
+                    <path d="M-17,-9 L-11,-5 L-5,-9 L0,-5 L5,-9 L11,-5 L17,-9 L17,-13 L-17,-13 Z" fill="#dc2626"/>
+                    <circle cx="2" cy="-29" r="3.5" fill="#fbbf24"/>
+                `;
+            } else if (avatarId === 'snowman') {
+                hat = `
+                    <rect x="-16" y="-13" width="32" height="4" rx="2" fill="#1e293b"/>
+                    <rect x="-11" y="-26" width="22" height="14" rx="2" fill="#1e293b"/>
+                    <rect x="-11" y="-16" width="22" height="3.5" fill="#ef4444"/>
+                    <polygon points="0,1 11,3.5 0,5.5" fill="#f97316"/>
+                `;
+            } else if (avatarId === 'cookie') {
+                hat = `
+                    <path d="M-15,-7 Q-10,-15 -4,-10 Q0,-15 4,-10 Q10,-15 15,-7" fill="none" stroke="#fff7ed" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="-11" cy="-14" r="3" fill="#ef4444"/>
+                    <circle cx="11" cy="-14" r="3" fill="#10b981"/>
+                    <circle cx="0" cy="-16" r="2.8" fill="#fbbf24"/>
+                `;
+            }
+
+            const eyes = mood === 'sleep'
+                ? `<path d="M-9,0 Q-6,3 -3,0" fill="none" stroke="${eyeColor}" stroke-width="2" stroke-linecap="round"/>
+                   <path d="M3,0 Q6,3 9,0" fill="none" stroke="${eyeColor}" stroke-width="2" stroke-linecap="round"/>`
+                : `<circle cx="-6" cy="-1" r="2.2" fill="${eyeColor}"/>
+                   <circle cx="6" cy="-1" r="2.2" fill="${eyeColor}"/>
+                   <circle cx="-5.3" cy="-1.7" r="0.7" fill="#fff"/>
+                   <circle cx="6.7" cy="-1.7" r="0.7" fill="#fff"/>`;
+
+            const mouth = mood === 'sleep'
+                ? `<circle cx="0" cy="6" r="2" fill="#9f1239" opacity="0.65"/>`
+                : `<path d="M-5,5 Q0,10 5,5" fill="none" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/>`;
+
+            return `
+                <g transform="translate(${cx},${cy}) scale(${scale})">
+                    <circle cx="0" cy="1" r="16" fill="${skin}" stroke="rgba(15,23,42,0.28)" stroke-width="1.2"/>
+                    <circle cx="-9.5" cy="4" r="3" fill="${cheek}" opacity="0.65"/>
+                    <circle cx="9.5" cy="4" r="3" fill="${cheek}" opacity="0.65"/>
+                    ${eyes}
+                    ${mouth}
+                    ${hat}
+                </g>
+            `;
+        }
+
+        function renderStandaloneAvatarSVG(avatarId, size = 54) {
+            return `<svg width="${size}" height="${size}" viewBox="-26 -34 52 58" xmlns="http://www.w3.org/2000/svg">${renderAvatarHeadSVG(avatarId, 0, 0, 1)}</svg>`;
+        }
+
+        /* =========================================================
+           3. 20+ AVATARLI INLINE SVG SAHNE ÇİZİCİ
+           ========================================================= */
+        function renderOptionScene(sceneType, avatarId) {
+            let bg = '#0f253c';
+            let scene = '';
+
+            switch (sceneType) {
+                case 'movie_couch':
+                    bg = '#131b34';
+                    scene = `
+                        <rect x="12" y="14" width="66" height="42" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                        <rect x="17" y="19" width="56" height="32" rx="3" fill="#0ea5e9" opacity="0.35"/>
+                        <polygon points="40,29 52,35 40,41" fill="#fde047"/>
+                        <rect x="92" y="56" width="94" height="36" rx="10" fill="#991b1b"/>
+                        <rect x="88" y="68" width="102" height="28" rx="8" fill="#b91c1c"/>
+                        <rect x="108" y="64" width="22" height="22" rx="4" fill="#fef08a"/>
+                        <circle cx="114" cy="63" r="4" fill="#fff"/><circle cx="121" cy="61" r="4" fill="#fef9c3"/><circle cx="126" cy="64" r="3.5" fill="#fff"/>
+                        ${renderAvatarHeadSVG(avatarId, 152, 54, 0.95)}
+                    `;
+                    break;
+                case 'hot_cocoa':
+                    bg = '#1c2438';
+                    scene = `
+                        <rect x="18" y="14" width="76" height="62" rx="6" fill="#0c4a6e" stroke="#78350f" stroke-width="4"/>
+                        <line x1="56" y1="14" x2="56" y2="76" stroke="#78350f" stroke-width="3"/>
+                        <line x1="18" y1="45" x2="94" y2="45" stroke="#78350f" stroke-width="3"/>
+                        <circle cx="32" cy="28" r="2" fill="#fff"/><circle cx="72" cy="34" r="2.5" fill="#fff"/><circle cx="42" cy="60" r="2" fill="#fff"/>
+                        <rect x="104" y="64" width="32" height="28" rx="6" fill="#ef4444"/>
+                        <path d="M136,70 Q146,70 146,78 Q146,86 136,86" fill="none" stroke="#ef4444" stroke-width="4"/>
+                        <path d="M114,58 Q110,48 116,42 M126,58 Q122,48 128,42" fill="none" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+                        ${renderAvatarHeadSVG(avatarId, 160, 56, 0.95)}
+                    `;
+                    break;
+                case 'party_dance':
+                    bg = '#241338';
+                    scene = `
+                        <path d="M0,18 Q50,36 100,18 Q150,36 200,18" fill="none" stroke="#fbbf24" stroke-width="2"/>
+                        <circle cx="30" cy="25" r="4" fill="#ef4444"/><circle cx="70" cy="26" r="4" fill="#10b981"/><circle cx="130" cy="26" r="4" fill="#38bdf8"/><circle cx="170" cy="25" r="4" fill="#f472b6"/>
+                        <text x="26" y="72" font-size="22">🎉</text><text x="150" y="72" font-size="22">✨</text>
+                        <path d="M84,96 L100,72 L116,96" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/>
+                        ${renderAvatarHeadSVG(avatarId, 100, 54, 1.05)}
+                    `;
+                    break;
+                case 'sleeping':
+                    bg = '#0b1528';
+                    scene = `
+                        <circle cx="34" cy="28" r="13" fill="#fde68a"/>
+                        <circle cx="40" cy="24" r="11" fill="#0b1528"/>
+                        <rect x="24" y="68" width="152" height="28" rx="8" fill="#1e3a8a"/>
+                        <rect x="24" y="64" width="44" height="16" rx="6" fill="#e2e8f0"/>
+                        <path d="M68,66 Q122,52 174,68 L174,94 L68,94 Z" fill="#dc2626"/>
+                        <text x="108" y="34" fill="#93c5fd" font-family="Fredoka" font-size="16" font-weight="700">Z</text>
+                        <text x="124" y="24" fill="#bae6fd" font-family="Fredoka" font-size="12" font-weight="700">z</text>
+                        ${renderAvatarHeadSVG(avatarId, 66, 56, 0.92, 'sleep')}
+                    `;
+                    break;
+                case 'board_game':
+                    bg = '#1b2b28';
+                    scene = `
+                        <ellipse cx="100" cy="86" rx="76" ry="18" fill="#78350f"/>
+                        <rect x="52" y="68" width="66" height="26" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                        <rect x="60" y="74" width="10" height="10" fill="#ef4444"/><rect x="76" y="74" width="10" height="10" fill="#10b981"/><rect x="92" y="74" width="10" height="10" fill="#3b82f6"/>
+                        <rect x="130" y="66" width="18" height="18" rx="4" fill="#fff"/>
+                        <circle cx="135" cy="71" r="1.8" fill="#111"/><circle cx="143" cy="79" r="1.8" fill="#111"/><circle cx="139" cy="75" r="1.8" fill="#111"/>
+                        ${renderAvatarHeadSVG(avatarId, 100, 44, 0.95)}
+                    `;
+                    break;
+                case 'phone_2am':
+                    bg = '#070e1c';
+                    scene = `
+                        <rect x="16" y="14" width="52" height="24" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+                        <text x="42" y="31" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="13" font-weight="700">02:00</text>
+                        <polygon points="104,54 140,34 140,86 104,74" fill="#38bdf8" opacity="0.22"/>
+                        <rect x="88" y="54" width="18" height="28" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                        ${renderAvatarHeadSVG(avatarId, 138, 56, 1.0)}
+                    `;
+                    break;
+                case 'baking':
+                    bg = '#2c1d18';
+                    scene = `
+                        <rect x="20" y="68" width="160" height="32" rx="6" fill="#78350f"/>
+                        <rect x="34" y="60" width="76" height="10" rx="3" fill="#94a3b8"/>
+                        <circle cx="52" cy="57" r="7" fill="#d97706"/><circle cx="72" cy="57" r="7" fill="#d97706"/><circle cx="92" cy="57" r="7" fill="#d97706"/>
+                        <text x="34" y="38" font-size="18">✨</text>
+                        ${renderAvatarHeadSVG(avatarId, 146, 52, 0.96)}
+                    `;
+                    break;
+                case 'snow_walk':
+                    bg = '#0c2742';
+                    scene = `
+                        <ellipse cx="100" cy="102" rx="110" ry="22" fill="#e2e8f0"/>
+                        <polygon points="38,34 18,86 58,86" fill="#059669"/>
+                        <polygon points="164,38 146,86 182,86" fill="#047857"/>
+                        <circle cx="30" cy="20" r="2.5" fill="#fff"/><circle cx="76" cy="16" r="2" fill="#fff"/><circle cx="136" cy="24" r="2.5" fill="#fff"/><circle cx="176" cy="18" r="2" fill="#fff"/>
+                        ${renderAvatarHeadSVG(avatarId, 100, 58, 1.0)}
+                    `;
+                    break;
+                case 'gift_wrap':
+                    bg = '#271426';
+                    scene = `
+                        <rect x="26" y="54" width="46" height="40" rx="5" fill="#ef4444"/>
+                        <rect x="45" y="54" width="8" height="40" fill="#fbbf24"/>
+                        <rect x="26" y="70" width="46" height="8" fill="#fbbf24"/>
+                        <rect x="80" y="64" width="36" height="30" rx="5" fill="#10b981"/>
+                        <rect x="95" y="64" width="6" height="30" fill="#fde047"/>
+                        ${renderAvatarHeadSVG(avatarId, 150, 56, 0.98)}
+                    `;
+                    break;
+                case 'music_headphones':
+                    bg = '#1b1436';
+                    scene = `
+                        <text x="26" y="42" font-size="22" fill="#38bdf8">🎵</text>
+                        <text x="150" y="40" font-size="22" fill="#f472b6">🎶</text>
+                        <path d="M74,56 C74,26 126,26 126,56" fill="none" stroke="#fbbf24" stroke-width="5"/>
+                        <rect x="69" y="50" width="9" height="18" rx="4" fill="#ef4444"/>
+                        <rect x="122" y="50" width="9" height="18" rx="4" fill="#ef4444"/>
+                        ${renderAvatarHeadSVG(avatarId, 100, 58, 1.0)}
+                    `;
+                    break;
+                case 'coffee_chat':
+                    bg = '#281c18';
+                    scene = `
+                        <rect x="24" y="76" width="152" height="20" rx="6" fill="#78350f"/>
+                        <rect x="46" y="56" width="24" height="20" rx="4" fill="#fef3c7"/>
+                        <rect x="128" y="56" width="24" height="20" rx="4" fill="#fef3c7"/>
+                        <path d="M88,26 Q100,14 112,26 Q100,40 88,26 Z" fill="#f43f5e"/>
+                        ${renderAvatarHeadSVG(avatarId, 100, 56, 0.95)}
+                    `;
+                    break;
+                case 'travel_luggage':
+                    bg = '#0f2c42';
+                    scene = `
+                        <polygon points="10,96 58,34 106,96" fill="#1e3a5f"/>
+                        <polygon points="44,52 58,34 72,52" fill="#f8fafc"/>
+                        <rect x="134" y="52" width="38" height="44" rx="6" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+                        <rect x="145" y="40" width="16" height="12" rx="3" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+                        <text x="144" y="79" font-size="16">✈️</text>
+                        ${renderAvatarHeadSVG(avatarId, 96, 58, 0.98)}
+                    `;
+                    break;
+                case 'cooking_feast':
+                    bg = '#2a1618';
+                    scene = `
+                        <rect x="16" y="74" width="168" height="24" rx="6" fill="#991b1b"/>
+                        <ellipse cx="70" cy="70" rx="28" ry="12" fill="#f59e0b"/>
+                        <rect x="132" y="50" width="8" height="24" fill="#fef08a"/>
+                        <circle cx="136" cy="45" r="4.5" fill="#fb923c"/>
+                        ${renderAvatarHeadSVG(avatarId, 106, 48, 0.95)}
+                    `;
+                    break;
+                case 'cancel_plan_happy':
+                    bg = '#142938';
+                    scene = `
+                        <rect x="20" y="22" width="64" height="36" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+                        <text x="52" y="44" text-anchor="middle" fill="#34d399" font-family="Fredoka" font-size="13" font-weight="700">İPTAL! 🎉</text>
+                        <text x="150" y="34" font-size="20">😌✨</text>
+                        ${renderAvatarHeadSVG(avatarId, 126, 62, 1.02)}
+                    `;
+                    break;
+                case 'overthinking':
+                    bg = '#111834';
+                    scene = `
+                        <circle cx="48" cy="36" r="18" fill="#334155"/>
+                        <circle cx="68" cy="30" r="14" fill="#334155"/>
+                        <text x="48" y="41" text-anchor="middle" fill="#fbbf24" font-family="Fredoka" font-size="16" font-weight="700">?!?</text>
+                        <circle cx="84" cy="52" r="4" fill="#475569"/>
+                        ${renderAvatarHeadSVG(avatarId, 124, 60, 1.0)}
+                    `;
+                    break;
+                case 'hug_heart':
+                    bg = '#2d1226';
+                    scene = `
+                        <circle cx="100" cy="56" r="42" fill="#f43f5e" opacity="0.22"/>
+                        <text x="32" y="46" font-size="20">💛</text>
+                        <text x="148" y="46" font-size="20">💖</text>
+                        ${renderAvatarHeadSVG(avatarId, 100, 58, 1.06)}
+                    `;
+                    break;
+                case 'cat_pet':
+                    bg = '#1c2432';
+                    scene = `
+                        <ellipse cx="64" cy="76" rx="22" ry="15" fill="#fb923c"/>
+                        <polygon points="48,66 52,52 60,64" fill="#fb923c"/>
+                        <polygon points="78,66 74,52 66,64" fill="#fb923c"/>
+                        <circle cx="58" cy="74" r="2" fill="#1e293b"/><circle cx="70" cy="74" r="2" fill="#1e293b"/>
+                        <text x="94" y="40" font-size="18">🐾</text>
+                        ${renderAvatarHeadSVG(avatarId, 134, 58, 0.98)}
+                    `;
+                    break;
+                case 'workout_active':
+                    bg = '#0f2d38';
+                    scene = `
+                        <circle cx="34" cy="28" r="14" fill="#fbbf24"/>
+                        <path d="M10,88 Q100,66 190,88" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+                        <text x="148" y="42" font-size="22">⚡</text>
+                        ${renderAvatarHeadSVG(avatarId, 100, 56, 1.0)}
+                    `;
+                    break;
+                case 'shopping_gifts':
+                    bg = '#28152c';
+                    scene = `
+                        <rect x="26" y="48" width="32" height="42" rx="4" fill="#ec4899"/>
+                        <path d="M34,48 Q42,36 50,48" fill="none" stroke="#fde047" stroke-width="3"/>
+                        <rect x="142" y="48" width="32" height="42" rx="4" fill="#38bdf8"/>
+                        <path d="M150,48 Q158,36 166,48" fill="none" stroke="#fde047" stroke-width="3"/>
+                        ${renderAvatarHeadSVG(avatarId, 100, 58, 1.0)}
+                    `;
+                    break;
+                case 'stargazing':
+                default:
+                    bg = '#081328';
+                    scene = `
+                        <circle cx="32" cy="24" r="2" fill="#fde047"/><circle cx="66" cy="18" r="2.5" fill="#fff"/>
+                        <circle cx="144" cy="22" r="2.5" fill="#fde047"/><circle cx="172" cy="34" r="2" fill="#38bdf8"/>
+                        <text x="26" y="54" font-size="20">🎆</text><text x="152" y="54" font-size="20">✨</text>
+                        ${renderAvatarHeadSVG(avatarId, 100, 62, 1.0)}
+                    `;
+                    break;
+            }
+
+            return `
+                <svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="200" height="110" fill="${bg}"/>
+                    ${scene}
+                </svg>
+            `;
+        }
+
+        /* =========================================================
+           4. 32 GÖRSELLİ KARAKTER ANALİZİ & YILBAŞI SORUSU
+           ========================================================= */
+        const QUESTIONS = [
+            { cat: "Yılbaşı Gecesi 🎄", q: "İdeal yılbaşı gecesi onun için hangisidir?", opts: [
+                { text: "Battaniye altında film & mısır keyfi", scene: "movie_couch" },
+                { text: "Işıklar altında müzik ve dans partisi", scene: "party_dance" },
+                { text: "Sevdikleriyle bol kahkahalı tombala & oyun", scene: "board_game" },
+                { text: "Balkonda havai fişek izleyip dilek tutmak", scene: "stargazing" }
+            ]},
+            { cat: "Sosyal Pil 🔋", q: "Sosyal pili tamamen bittiğinde ilk ne yapar?", opts: [
+                { text: "Sessizce eve kaçıp pijamalarını giyer", scene: "sleeping" },
+                { text: "Kulaklığı takıp kendi dünyasına dalar", scene: "music_headphones" },
+                { text: "Sıcak bir içecek alıp camdan dışarıyı izler", scene: "hot_cocoa" },
+                { text: "Evcil dostuna sarılıp şarj olur", scene: "cat_pet" }
+            ]},
+            { cat: "Gece 02:00 🌙", q: "Gece saat 02:00'de uyuyamadığında onu ne yaparken bulursun?", opts: [
+                { text: "Yatakta telefonda video/mesaj kaydırırken", scene: "phone_2am" },
+                { text: "5 yıl önceki bir olayı kafasında kurarken", scene: "overthinking" },
+                { text: "Mutfakta gizlice bir şeyler atıştırırken", scene: "baking" },
+                { text: "Müzik açıp tavanı izlerken", scene: "music_headphones" }
+            ]},
+            { cat: "Plan İptali 📅", q: "Çok hazırlanmadığı bir buluşma son dakikada iptal olunca ne hisseder?", opts: [
+                { text: "İçinden sevinç çığlığı atar! 🎉", scene: "cancel_plan_happy" },
+                { text: "Hemen film açıp akşamı kurtarır", scene: "movie_couch" },
+                { text: "Erkenden uyuyup güzelce dinlenir", scene: "sleeping" },
+                { text: "Kendi başına yürüyüşe veya kahveye çıkar", scene: "snow_walk" }
+            ]},
+            { cat: "Sevgi Dili 💛", q: "Birine değer verdiğini en çok nasıl belli eder?", opts: [
+                { text: "Küçük detayları hatırlayıp sürpriz hediye alarak", scene: "gift_wrap" },
+                { text: "Kahve eşliğinde saatlerce dert dinleyerek", scene: "coffee_chat" },
+                { text: "Sımsıkı sarılıp güzel sözler söyleyerek", scene: "hug_heart" },
+                { text: "Kendi elleriyle güzel bir yemek/tatlı yaparak", scene: "baking" }
+            ]},
+            { cat: "Kış Keyfi ❄️", q: "Lapa lapa kar yağdığını görünce ilk tepkisi ne olur?", opts: [
+                { text: "Çocuk gibi sevinip hemen dışarı fırlar", scene: "snow_walk" },
+                { text: "Camdan sıcak çikolatasıyla karı izler", scene: "hot_cocoa" },
+                { text: "Battaniyenin altına girip film maratonu yapar", scene: "movie_couch" },
+                { text: "Hemen karda enerjik bir aktivite planlar", scene: "workout_active" }
+            ]},
+            { cat: "Hediye Seçimi 🎁", q: "Bir arkadaşına yılbaşı hediyesi alırken nasıl davranır?", opts: [
+                { text: "Özenle paketleyip içine duygusal not yazar", scene: "gift_wrap" },
+                { text: "Tüm mağazaları gezip poşetleri doldurur", scene: "shopping_gifts" },
+                { text: "Kendi elleriyle kurabiye/el yapımı sürpriz yapar", scene: "baking" },
+                { text: "Birlikte gidebilecekleri bir deneyim/tatil seçer", scene: "travel_luggage" }
+            ]},
+            { cat: "Stres Atma 🧘", q: "Çok bunaldığında kafasını dağıtmak için ne yapar?", opts: [
+                { text: "Kulaklığı takıp uzun bir yürüyüşe çıkar", scene: "snow_walk" },
+                { text: "Uyuyup her şeye reset atar", scene: "sleeping" },
+                { text: "En yakın arkadaşıyla kahve içip dertleşir", scene: "coffee_chat" },
+                { text: "Sevdiği şarkıları son ses açıp dans eder", scene: "party_dance" }
+            ]},
+            { cat: "Tatil Rüyası ✈️", q: "Rüya gibi bir kış tatili onun için hangisidir?", opts: [
+                { text: "Valizi toplayıp spontane yeni bir şehre uçmak", scene: "travel_luggage" },
+                { text: "Karlı dağ evinde şömine & sıcak çikolata", scene: "hot_cocoa" },
+                { text: "Evde sıfır alarm, pijama ve film maratonu", scene: "movie_couch" },
+                { text: "Arkadaş grubuyla eğlenceli oyun geceleri", scene: "board_game" }
+            ]},
+            { cat: "Yılbaşı Sofrası 🍽️", q: "Yılbaşı akşamı mutfakla arası nasıldır?", opts: [
+                { text: "Dev bir ziyafet sofrası kurmayı sever", scene: "cooking_feast" },
+                { text: "Tarçınlı kurabiye ve tatlı işleri ondan sorulur", scene: "baking" },
+                { text: "Sıcak içeceğini alıp sofranın keyfini çıkarır", scene: "hot_cocoa" },
+                { text: "Yemekten çok sohbet ve eğlenceye odaklanır", scene: "party_dance" }
+            ]},
+            { cat: "İltifat Tepkisi 😊", q: "Beklenmedik ve çok güzel bir iltifat alınca tepkisi ne olur?", opts: [
+                { text: "İçi sıcacık olur, kocaman gülümser", scene: "hug_heart" },
+                { text: "Utanıp hemen telefonuna veya başka konuya bakar", scene: "phone_2am" },
+                { text: "'Gerçekten mi dedi acaba?' diye uzun uzun düşünür", scene: "overthinking" },
+                { text: "Neşeli bir espri yapıp ortamı şenlendirir", scene: "party_dance" }
+            ]},
+            { cat: "Müzik Modu 🎧", q: "Modu düşük olduğunda nasıl toparlanır?", opts: [
+                { text: "Kulaklığı takıp favori listesini açar", scene: "music_headphones" },
+                { text: "Sıcacık bir kahve eşliğinde dertleşir", scene: "coffee_chat" },
+                { text: "Komik bir film/dizi açıp kafasını dağıtır", scene: "movie_couch" },
+                { text: "Dışarı çıkıp temiz hava ve hareketle açılır", scene: "workout_active" }
+            ]},
+            { cat: "Yeni Ortam 👋", q: "Kimseyi tanımadığı bir yılbaşı partisine girse ne yapar?", opts: [
+                { text: "10 dakikada herkesle kaynaşıp ortamın neşesi olur", scene: "party_dance" },
+                { text: "Bir köşede 1-2 kişiyle derin sohbete girer", scene: "coffee_chat" },
+                { text: "Evde bir kedi/köpek varsa hemen onun yanına gider", scene: "cat_pet" },
+                { text: "Telefonuna bakıp eve dönme saatini bekler", scene: "phone_2am" }
+            ]},
+            { cat: "Sabah Modu ☀️", q: "Tatilde sabah uyandığında ilk 30 dakikası nasıldır?", opts: [
+                { text: "Alarmları erteleyip uyumaya devam eder", scene: "sleeping" },
+                { text: "Kahvesini almadan kimseyle konuşamaz", scene: "hot_cocoa" },
+                { text: "Zımba gibi kalkar, hemen güne başlar", scene: "workout_active" },
+                { text: "Yatakta telefona bakıp dünyayı yakalar", scene: "phone_2am" }
+            ]},
+            { cat: "Alışveriş 🛍️", q: "Yılbaşı alışverişinde hangisi onu en iyi anlatır?", opts: [
+                { text: "İndirim görünce poşetleri doldurmadan çıkamaz", scene: "shopping_gifts" },
+                { text: "Online sepete 20 şey atıp telefonla saatlerce bakar", scene: "phone_2am" },
+                { text: "Herkese en anlamlı hediyeyi bulup paketler", scene: "gift_wrap" },
+                { text: "Alışverişi hızlıca bitirip kahve molası verir", scene: "coffee_chat" }
+            ]},
+            { cat: "Dostluk Rolü 🤝", q: "Arkadaş grubundaki gizli görevi nedir?", opts: [
+                { text: "Grubun psikoloğu ve en iyi dert ortağı", scene: "coffee_chat" },
+                { text: "Ortamı kahkahaya boğan enerji kaynağı", scene: "party_dance" },
+                { text: "Her çılgın geziye 'Hadi gidelim!' diyen maceracı", scene: "travel_luggage" },
+                { text: "Herkesi koruyup kollayan sıcak kalpli dost", scene: "hug_heart" }
+            ]},
+            { cat: "Saat 00:00 🎆", q: "Yılbaşı gecesi saat tam 00:00'da onu nerede bulursun?", opts: [
+                { text: "Gökyüzüne bakıp yeni yıl dileği tutarken", scene: "stargazing" },
+                { text: "Geri sayımla çığlık atıp herkese sarılırken", scene: "hug_heart" },
+                { text: "Sevdiklerine yeni yıl mesajı yazarken", scene: "phone_2am" },
+                { text: "Çoktan battaniyenin altında uyumuş halde", scene: "sleeping" }
+            ]},
+            { cat: "Yalnızlık 🏡", q: "Evde tek başına kaldığı bir akşamda en çok ne yapar?", opts: [
+                { text: "Dizi/film açıp mısırla keyif yapar", scene: "movie_couch" },
+                { text: "Müzik açıp kendi kendine konser verir", scene: "music_headphones" },
+                { text: "Mutfakta yeni bir tarif dener", scene: "baking" },
+                { text: "Hayatını ve geleceğini düşünüp plan yapar", scene: "overthinking" }
+            ]},
+            { cat: "Büyük İkramiye 💰", q: "Yılbaşı piyangosundan büyük ikramiye çıksa ilk ne yapar?", opts: [
+                { text: "Dünya turu bileti alıp bavulunu toplar", scene: "travel_luggage" },
+                { text: "Tüm sevdiklerine hayalindeki hediyeleri alır", scene: "shopping_gifts" },
+                { text: "Kimseye söylemeden sessizce plan kurar", scene: "overthinking" },
+                { text: "Unutulmaz bir yılbaşı ziyafeti & parti verir", scene: "cooking_feast" }
+            ]},
+            { cat: "Hayvan Sevgisi 🐾", q: "Soğuk bir kış gününde sokakta tatlı bir kedi görse ne yapar?", opts: [
+                { text: "Hemen eğilip sever, dakikalarca başından ayrılmaz", scene: "cat_pet" },
+                { text: "Fotoğrafını çekip arkadaş grubuna atar", scene: "phone_2am" },
+                { text: "Ona hemen mama/sıcak bir yer bulmaya çalışır", scene: "hug_heart" },
+                { text: "Gülümseyip yürüyüşüne neşeyle devam eder", scene: "snow_walk" }
+            ]},
+            { cat: "Yeni Yıl Kararı 🌟", q: "Yeni yıl için en çok hangi kararı alır?", opts: [
+                { text: "Bu sene kesin daha aktif ve sporcu olacağım!", scene: "workout_active" },
+                { text: "Daha çok gezip yeni yerler keşfedeceğim!", scene: "travel_luggage" },
+                { text: "Artık erken yatıp uykumu alacağım!", scene: "sleeping" },
+                { text: "Sevdiklerime daha çok vakit ayıracağım!", scene: "hug_heart" }
+            ]},
+            { cat: "Film Gecesi 🎬", q: "Film seçme sırası ona gelse ne açar?", opts: [
+                { text: "Evde Tek Başına gibi sıcacık yılbaşı klasiği", scene: "movie_couch" },
+                { text: "Bol kahkahalı eğlenceli bir komedi", scene: "party_dance" },
+                { text: "Derin, düşündüren ters köşeli bir film", scene: "overthinking" },
+                { text: "İzlerken 20. dakikada uyuyakalır 😅", scene: "sleeping" }
+            ]},
+            { cat: "Kriz Anı 🚨", q: "Beklenmedik bir aksilik çıktığında nasıl tepki verir?", opts: [
+                { text: "Önce biraz kafasında büyütüp analiz eder", scene: "overthinking" },
+                { text: "Derin nefes alıp enerjik şekilde çözüme koşar", scene: "workout_active" },
+                { text: "En yakın arkadaşını arayıp fikir alır", scene: "coffee_chat" },
+                { text: "Akışına bırakır, moralini hiç bozmaz", scene: "stargazing" }
+            ]},
+            { cat: "Hafta Sonu 🗓️", q: "Kusursuz bir kış hafta sonu nasıl başlar?", opts: [
+                { text: "Öğlene kadar kesintisiz uykuyla", scene: "sleeping" },
+                { text: "Fırından taze kurabiye/kahvaltı kokusuyla", scene: "baking" },
+                { text: "Karlı havada sabah yürüyüşüyle", scene: "snow_walk" },
+                { text: "Arkadaşlarla uzun kahve buluşmasıyla", scene: "coffee_chat" }
+            ]},
+            { cat: "Sır Saklama 🤫", q: "Ona çok büyük bir sır versen ne olur?", opts: [
+                { text: "Mezara kadar gider, güvenilir bir limandır", scene: "hug_heart" },
+                { text: "Ağzından çıkmaz ama günlerce kafasında analiz eder", scene: "overthinking" },
+                { text: "Sadece kedisine/kendine fısıldar 😄", scene: "cat_pet" },
+                { text: "Kahve içerken seni en iyi şekilde destekler", scene: "coffee_chat" }
+            ]},
+            { cat: "Tombala 🎲", q: "Yılbaşı gecesi oyun oynarken nasıl bir oyuncudur?", opts: [
+                { text: "Çok hırslıdır, 'ÇİNKOOO!' diye ortalığı inletir", scene: "board_game" },
+                { text: "Kazanmaktan çok eğlenmeye ve gülmeye bakar", scene: "party_dance" },
+                { text: "Bir yandan atıştırmalıkları hiç boş bırakmaz", scene: "cooking_feast" },
+                { text: "Arada telefona dalıp sayıları kaçırır", scene: "phone_2am" }
+            ]},
+            { cat: "Yolculuk 🚗", q: "Uzun bir kış yolculuğunda hangi roldedir?", opts: [
+                { text: "DJ'lik yapıp şarkı listesini yönetir", scene: "music_headphones" },
+                { text: "Yolun 15. dakikasında camda uyuyakalır", scene: "sleeping" },
+                { text: "Manzarayı izleyip hayallere dalar", scene: "stargazing" },
+                { text: "Yeni rota ve duraklar planlar", scene: "travel_luggage" }
+            ]},
+            { cat: "WhatsApp 📱", q: "Mesajlara cevap verme tarzı nasıldır?", opts: [
+                { text: "Anında döner, telefon hep elindedir", scene: "phone_2am" },
+                { text: "Kafasında cevaplar ama yazmayı unutur", scene: "overthinking" },
+                { text: "Yazmak yerine 'Gel kahve içelim' der", scene: "coffee_chat" },
+                { text: "Bol kalpli, sıcak ve uzun mesajlar yazar", scene: "hug_heart" }
+            ]},
+            { cat: "Gizli Yetenek ✨", q: "İnsanların ilk bakışta fark etmediği en güçlü yanı nedir?", opts: [
+                { text: "Çok derin ve sevgi dolu bir kalbi olması", scene: "hug_heart" },
+                { text: "Harika yemek/tatlı yapma yeteneği", scene: "cooking_feast" },
+                { text: "İnanılmaz güçlü sezgileri ve zekası", scene: "overthinking" },
+                { text: "Her ortamı anında neşelendirebilmesi", scene: "party_dance" }
+            ]},
+            { cat: "Noel Baba Dileği 🎅", q: "Noel Baba ona tek bir dilek hakkı verse ne isterdi?", opts: [
+                { text: "Sevdikleriyle sonsuz sağlık ve huzur", scene: "hug_heart" },
+                { text: "Sınırsız seyahat ve özgürlük", scene: "travel_luggage" },
+                { text: "Hiç kilo almadan istediği her şeyi yemek", scene: "cooking_feast" },
+                { text: "Hayalindeki büyük sürpriz hediye", scene: "gift_wrap" }
+            ]}
+        ];
+
+        const CORRECT_MSGS = [
+            "Tam isabet! Noel Baba bile bu kadar iyi bilmezdi! 🎅✨",
+            "Harikasın! Gerçek dostluk böyle bir şey! 🎄💚",
+            "Süpersin! Zihnini mi okuyorsun yoksa? 🔮⭐",
+            "ÇİNKOOO! Mükemmel tahmin! 🎲🎉"
+        ];
+        const WRONG_MSGS = [
+            "Eyvah, kar fırtınasına yakalandın! ❄️😅",
+            "Olsun, yeni yıl hediyesi olarak bunu öğrenmiş oldun! 🎁",
+            "Yaklaştın ama tam değil! Bir sonrakinde telafi edersin! ⛄",
+            "Ah be! Demek ki daha çok kahve içmeniz lazım ☕😄"
+        ];
+
+        /* =========================================================
+           5. UTF-8 BASE64URL KODLAMA & DURUM YÖNETİMİ
+           ========================================================= */
+        function toBase64Url(obj) {
+            const bytes = new TextEncoder().encode(JSON.stringify(obj));
+            let bin = '';
+            bytes.forEach(b => bin += String.fromCharCode(b));
+            return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function fromBase64Url(str) {
+            try {
+                let b64 = str.trim().replace(/-/g, '+').replace(/_/g, '/');
+                while (b64.length % 4) b64 += '=';
+                const bin = atob(b64);
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                return JSON.parse(new TextDecoder().decode(bytes));
+            } catch (e) { return null; }
+        }
+
+        const STORAGE_QUIZ_KEY = 'yilbasi_v3_latest_quiz';
+        const STORAGE_BOARD_PREFIX = 'yilbasi_v3_board_';
+
+        const state = {
+            creatorName: '',
+            creatorAvatar: 'santa',
+            selectedIdxList: [],
+            creatorAnswers: [],
+            createStep: 0,
+
+            activeQuiz: null,       // { id, n, a, q:[], r:[] }
+            activeQuizEncoded: '',
+
+            friendName: '',
+            friendAvatar: 'reindeer',
+            playStep: 0,
+            playScore: 0,
+            friendGuesses: [],      // Arkadaşın 10 sorudaki tahmin indeksleri
+            isAnswering: false
+        };
+
+        const $ = id => document.getElementById(id);
+
+        function getBoard(quizId) {
+            try {
+                const raw = localStorage.getItem(STORAGE_BOARD_PREFIX + quizId);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) { return []; }
+        }
+
+        function saveBoard(quizId, list) {
+            try { localStorage.setItem(STORAGE_BOARD_PREFIX + quizId, JSON.stringify(list)); } catch (e) {}
+        }
+
+        function addFriendToBoard(quizId, entry) {
+            const list = getBoard(quizId);
+            const idx = list.findIndex(x => x.n.toLowerCase() === entry.n.toLowerCase());
+            const item = {
+                n: entry.n,
+                a: entry.a || 'reindeer',
+                s: Math.max(0, Math.min(10, Number(entry.s) || 0)),
+                t: Date.now()
+            };
+            if (idx >= 0) list[idx] = item;
+            else list.push(item);
+            list.sort((a, b) => b.s - a.s || b.t - a.t);
+            saveBoard(quizId, list);
+        }
+
+        function getFriendshipRank(score) {
+            if (score >= 9) return { emoji: '🎅', title: "Ruh İkizi & Noel Baba'nın Sağ Kolu", comment: "İnanılmaz! Neredeyse zihnini okuyorsun. Yeni yılda da ayrılmaz ikilisiniz!" };
+            if (score >= 7) return { emoji: '🎄', title: "Gerçek Dost & Kuzey Yıldızı", comment: "Harika bir skor! Aranızda çok güçlü bir bağ var, yılbaşı hediyesini hak ettin!" };
+            if (score >= 4) return { emoji: '🍪', title: "Tatlı Kurabiye & Tombala Arkadaşı", comment: "Fena değil! Birkaç sürpriz çıktı ama birlikte bir yılbaşı gecesi geçirseniz her şeyi çözersiniz." };
+            return { emoji: '⛄', title: "Kardan Adam Kadar Sürprizli 😅", comment: "Oops! Yeni yılda bol bol kahve içip birbirinizi daha iyi tanıma sözü verin!" };
+        }
+
+        function escapeHtml(s) {
+            const d = document.createElement('div');
+            d.textContent = s;
+            return d.innerHTML;
+        }
+
+        /* =========================================================
+           6. PANORAMİK 16:9 "NOEL BABA'NIN GÖKYÜZÜ YARIŞI" KARTPOSTALI
+           ========================================================= */
+        function buildSkyRacePostcardSVG(quizObj, participants) {
+            const titleText = `${escapeHtml(quizObj.n)} • Yılbaşı Dostluk Yarışı`;
+            // 0..10 arası parabolik gökyüzü yayı: x = 95..740, y = 375..155
+            const getArcPos = (score) => {
+                const t = Math.max(0, Math.min(1, score / 10));
+                const x = 95 + t * 635;
+                // Yumuşak yükselen kavis
+                const y = 365 - Math.sin(t * Math.PI * 0.62) * 185 - t * 25;
+                return { x, y };
+            };
+
+            // Skorlara göre dikey çakışmayı önleyen akıllı yerleştirme
+            const scoreBuckets = {};
+            const racersMarkup = participants.slice(0, 12).map((p, idx) => {
+                const key = p.s;
+                const countInBucket = scoreBuckets[key] || 0;
+                scoreBuckets[key] = countInBucket + 1;
+
+                const base = getArcPos(p.s);
+                const offsetY = (countInBucket % 2 === 0 ? -1 : 1) * Math.ceil(countInBucket / 2) * 52;
+                const offsetX = (countInBucket % 2 === 0 ? -12 : 12) * Math.min(2, countInBucket);
+                const rx = Math.max(60, Math.min(760, base.x + offsetX));
+                const ry = Math.max(92, Math.min(410, base.y + offsetY));
+
+                const balloonColors = ['#ef4444', '#fbbf24', '#10b981', '#38bdf8', '#f472b6', '#a78bfa'];
+                const bColor = balloonColors[idx % balloonColors.length];
+                const safeName = escapeHtml(p.n.length > 10 ? p.n.slice(0, 10) + '…' : p.n);
+
+                return `
+                    <g transform="translate(${rx.toFixed(1)}, ${ry.toFixed(1)})">
+                        <!-- Parlayan Hediye Balonu -->
+                        <line x1="0" y1="-26" x2="0" y2="-4" stroke="#fde68a" stroke-width="1.8" opacity="0.85"/>
+                        <circle cx="0" cy="-34" r="11" fill="${bColor}" stroke="#fff" stroke-width="1.4"/>
+                        <path d="M-4,-38 Q0,-42 4,-38" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
+                        <!-- Mini Kızak Sepeti -->
+                        <path d="M-20,16 Q0,24 20,16" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+                        <rect x="-15" y="4" width="30" height="12" rx="4" fill="#991b1b" stroke="#fbbf24" stroke-width="1.2"/>
+                        <!-- Avatar -->
+                        ${renderAvatarHeadSVG(p.a, 0, -2, 0.72)}
+                        <!-- İsim & Skor Etiketi -->
+                        <rect x="-44" y="22" width="88" height="20" rx="10" fill="rgba(4,12,26,0.88)" stroke="#fbbf24" stroke-width="1.2"/>
+                        <text x="0" y="35.5" text-anchor="middle" fill="#fef08a" font-family="Nunito, sans-serif" font-size="11" font-weight="800">${safeName} ${p.s}/10</text>
+                    </g>
+                `;
+            }).join('');
+
+            const emptyHint = participants.length === 0
+                ? `<rect x="290" y="250" width="380" height="38" rx="19" fill="rgba(4,12,26,0.82)" stroke="#fbbf24" stroke-width="1.2"/>
+                   <text x="480" y="274" text-anchor="middle" fill="#fde68a" font-family="Nunito, sans-serif" font-size="14" font-weight="800">Henüz yarışçı yok! "✨ Örnek Arkadaş Ekle" ile dene 🛷</text>`
+                : '';
+
+            return `
+            <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#050d1f"/>
+                        <stop offset="52%" stop-color="#0d2647"/>
+                        <stop offset="100%" stop-color="#193c5e"/>
+                    </linearGradient>
+                    <linearGradient id="aurora1" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#10b981" stop-opacity="0"/>
+                        <stop offset="35%" stop-color="#34d399" stop-opacity="0.34"/>
+                        <stop offset="70%" stop-color="#38bdf8" stop-opacity="0.28"/>
+                        <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="stardustGrad" x1="0" y1="1" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.35"/>
+                        <stop offset="50%" stop-color="#fef08a" stop-opacity="0.9"/>
+                        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.95"/>
+                    </linearGradient>
+                    <radialGradient id="noseGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#ff2e2e" stop-opacity="1"/>
+                        <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+
+                <!-- Gece Gökyüzü -->
+                <rect width="960" height="540" fill="url(#skyGrad)"/>
+
+                <!-- Kuzey Işıkları (Aurora Borealis) -->
+                <path d="M0,150 Q240,55 480,130 T960,95 L960,185 Q720,220 480,175 T0,210 Z" fill="url(#aurora1)"/>
+
+                <!-- Hilal Ay & Yıldızlar -->
+                <circle cx="115" cy="96" r="34" fill="#fef08a" opacity="0.95"/>
+                <circle cx="130" cy="88" r="30" fill="#081730"/>
+                <g fill="#fff" opacity="0.85">
+                    <circle cx="210" cy="64" r="2.2"/><circle cx="310" cy="48" r="1.8"/><circle cx="420" cy="72" r="2.5"/>
+                    <circle cx="540" cy="44" r="2"/><circle cx="660" cy="66" r="2.4"/><circle cx="790" cy="52" r="2"/>
+                    <circle cx="885" cy="84" r="2.2"/><circle cx="265" cy="128" r="1.6"/><circle cx="595" cy="112" r="1.8"/>
+                </g>
+
+                <!-- Uzak Karlı Dağlar -->
+                <polygon points="-20,455 150,275 320,455" fill="#102a46"/>
+                <polygon points="105,323 150,275 195,323 172,334 150,320 128,334" fill="#dbeafe" opacity="0.75"/>
+                <polygon points="210,455 410,250 610,455" fill="#0d223b"/>
+                <polygon points="355,307 410,250 465,307 438,318 410,300 382,318" fill="#dbeafe" opacity="0.72"/>
+                <polygon points="490,455 700,265 920,455" fill="#102a46"/>
+                <polygon points="645,315 700,265 755,315 728,325 700,310 672,325" fill="#dbeafe" opacity="0.78"/>
+
+                <!-- Karlı Zemin -->
+                <path d="M0,430 Q240,395 480,430 T960,415 L960,540 L0,540 Z" fill="#e2e8f0"/>
+                <path d="M0,458 Q300,432 600,462 T960,448 L960,540 L0,540 Z" fill="#f8fafc"/>
+
+                <!-- Çam Ağaçları -->
+                <g fill="#065f46">
+                    <polygon points="75,380 48,448 102,448"/><polygon points="125,396 102,452 148,452"/>
+                    <polygon points="315,392 292,452 338,452"/><polygon points="615,398 592,454 638,454"/>
+                </g>
+
+                <!-- 10/10 Bitiş Noktası: Sıcacık Yılbaşı Kulübesi (Dumanlı Baca) -->
+                <g transform="translate(805, 342)">
+                    <circle cx="76" cy="-16" r="9" fill="#e2e8f0" opacity="0.55"/>
+                    <circle cx="88" cy="-32" r="12" fill="#e2e8f0" opacity="0.4"/>
+                    <rect x="64" y="-6" width="16" height="32" fill="#7c2d12"/>
+                    <rect x="10" y="34" width="90" height="62" rx="4" fill="#92400e" stroke="#451a03" stroke-width="2"/>
+                    <polygon points="0,38 55,-8 110,38" fill="#b91c1c"/>
+                    <path d="M-2,38 L55,-8 L112,38" fill="none" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
+                    <!-- Parlayan Pencereler -->
+                    <rect x="22" y="48" width="22" height="22" rx="3" fill="#fde047" stroke="#78350f" stroke-width="2"/>
+                    <rect x="66" y="48" width="22" height="22" rx="3" fill="#fde047" stroke="#78350f" stroke-width="2"/>
+                    <rect x="46" y="66" width="18" height="30" rx="2" fill="#451a03"/>
+                    <text x="55" y="114" text-anchor="middle" fill="#b91c1c" font-family="Fredoka, sans-serif" font-size="13" font-weight="700">10/10 HEDİYE EVİ</text>
+                </g>
+
+                <!-- Altın Yıldız Tozu Yarış Yayı (0 -> 10) -->
+                <path d="M85,372 Q390,140 765,162" fill="none" stroke="url(#stardustGrad)" stroke-width="8" stroke-dasharray="10 10" stroke-linecap="round"/>
+                <text x="85" y="405" text-anchor="middle" fill="#1e293b" font-family="Fredoka, sans-serif" font-size="13" font-weight="700">0 Başlangıç</text>
+
+                <!-- ÖNDE UÇAN NOEL BABA, KIZAĞI VE PARLAYAN BURUNLU RUDOLPH -->
+                <g transform="translate(755, 118)">
+                    <!-- Dizgin -->
+                    <path d="M35,34 Q68,38 96,26" fill="none" stroke="#fbbf24" stroke-width="2"/>
+                    <!-- Noel Baba Kızağı -->
+                    <path d="M-46,48 Q-10,56 44,44" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M-40,20 L-32,44 L36,44 L44,24 Q24,30 14,22 L-40,20 Z" fill="#dc2626" stroke="#fbbf24" stroke-width="2"/>
+                    <!-- Hediye Çuvalı -->
+                    <circle cx="-22" cy="18" r="14" fill="#b45309"/>
+                    <rect x="-26" y="4" width="10" height="8" rx="2" fill="#10b981"/>
+                    <!-- Noel Baba -->
+                    ${renderAvatarHeadSVG('santa', 6, 12, 0.78)}
+                    <!-- Rudolph Ren Geyiği -->
+                    <g transform="translate(92, 18)">
+                        <ellipse cx="0" cy="14" rx="18" ry="10" fill="#92400e"/>
+                        <circle cx="16" cy="2" r="9" fill="#b45309"/>
+                        <path d="M14,-6 L10,-18 M18,-6 L22,-18" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="-10" y1="22" x2="-16" y2="34" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="10" y1="22" x2="18" y2="32" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Parlayan Kırmızı Burun -->
+                        <circle cx="26" cy="4" r="9" fill="url(#noseGlow)"/>
+                        <circle cx="26" cy="4" r="3.5" fill="#ef4444"/>
+                    </g>
+                </g>
+
+                <!-- Yarışan Arkadaş Avatarları -->
+                ${racersMarkup}
+                ${emptyHint}
+
+                <!-- Kartpostal Üst Başlık Bandı -->
+                <rect x="26" y="20" width="370" height="36" rx="18" fill="rgba(4,12,26,0.78)" stroke="rgba(251,191,36,0.55)" stroke-width="1.3"/>
+                <text x="44" y="43" fill="#fef08a" font-family="Fredoka, sans-serif" font-size="16" font-weight="700">🎄 ${titleText}</text>
+
+                <!-- Kartpostal Alt İmza -->
+                <text x="936" y="522" text-anchor="end" fill="#475569" font-family="Nunito, sans-serif" font-size="12" font-weight="800">Yılbaşı Özel Dostluk Testi • 2027</text>
+            </svg>`;
+        }
+
+        function renderPostcardInto(containerId) {
+            if (!state.activeQuiz) return;
+            const list = getBoard(state.activeQuiz.id);
+            $(containerId).innerHTML = buildSkyRacePostcardSVG(state.activeQuiz, list);
+        }
+
+        function downloadPostcardPNG(containerId) {
+            const svgEl = $(containerId).querySelector('svg');
+            if (!svgEl) return;
+            AudioEngine.chime();
+            const svgData = new XMLSerializer().serializeToString(svgEl);
+            const blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = 1920;
+                canvas.height = 1080;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, 1920, 1080);
+                URL.revokeObjectURL(url);
+                const a = document.createElement('a');
+                a.download = 'noel-baba-gokyuzu-yarisi.png';
+                a.href = canvas.toDataURL('image/png');
+                a.click();
+                showToast('📸 Kartpostal PNG olarak indirildi!');
+            };
+            img.src = url;
+        }
+
+        function addSampleFriendAndRefresh(containerId) {
+            const samples = [
+                { n: 'Zeynep', a: 'santa',    s: 10 },
+                { n: 'Mert',   a: 'reindeer', s: 8 },
+                { n: 'Elif',   a: 'cookie',   s: 6 },
+                { n: 'Kerem',  a: 'snowman',  s: 4 },
+                { n: 'Selin',  a: 'elf',      s: 9 },
+                { n: 'Can',    a: 'scarf',    s: 3 }
+            ];
+            const existing = getBoard(state.activeQuiz.id);
+            const pick = samples[existing.length % samples.length];
+            addFriendToBoard(state.activeQuiz.id, pick);
+            AudioEngine.fanfare();
+            renderPostcardInto(containerId);
+            showToast(`✨ ${pick.n} (${pick.s}/10) gökyüzü yarışına katıldı!`);
+        }
+
+        /* =========================================================
+           7. EKRAN, TOAST & AVATAR SEÇİCİ YARDIMCILARI
+           ========================================================= */
+        function showScreen(id) {
+            ['screen-home', 'screen-create-profile', 'screen-create-quiz', 'screen-share', 'screen-friend-intro', 'screen-friend-quiz', 'screen-friend-result']
+                .forEach(s => $(s).classList.toggle('hidden', s !== id));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showToast(msg, isError = false) {
+            const box = $('toast-container');
+            const el = document.createElement('div');
+            el.className = 'toast' + (isError ? ' error' : '');
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(8px)';
+                setTimeout(() => el.remove(), 300);
+            }, 2800);
+        }
+
+        function copyText(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (e) {
+                showToast('Kopyalama başarısız oldu.', true);
+            }
+            document.body.removeChild(ta);
+        }
+
+        function getBaseUrl() {
+            if (window.location.protocol === 'file:') return window.location.href.split('?')[0].split('#')[0];
+            return `${window.location.origin}${window.location.pathname}`;
+        }
+
+        function renderAvatarPicker(containerId, selectedId, onSelect) {
+            const grid = $(containerId);
+            grid.innerHTML = '';
+            AVATARS.forEach(av => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'avatar-card' + (av.id === selectedId ? ' selected' : '');
+                btn.innerHTML = `${renderStandaloneAvatarSVG(av.id, 48)}<span>${av.name}</span>`;
+                btn.addEventListener('click', () => {
+                    AudioEngine.chime();
+                    onSelect(av.id);
+                    renderAvatarPicker(containerId, av.id, onSelect);
+                });
+                grid.appendChild(btn);
+            });
+        }
+
+        /* =========================================================
+           8. TEST OLUŞTURMA AKIŞI
+           ========================================================= */
+        function openCreateProfile() {
+            AudioEngine.chime();
+            state.creatorName = '';
+            state.creatorAvatar = 'santa';
+            $('input-creator-name').value = '';
+            renderAvatarPicker('creator-avatar-grid', state.creatorAvatar, id => state.creatorAvatar = id);
+            showScreen('screen-create-profile');
+        }
+
+        function startCreateQuestions() {
+            const name = $('input-creator-name').value.trim();
+            if (!name) {
+                AudioEngine.wrong();
+                showToast('Lütfen adını veya lakabını yaz! 🎅', true);
+                $('input-creator-name').focus();
+                return;
+            }
+            AudioEngine.sparkle();
+            state.creatorName = name;
+            const pool = QUESTIONS.map((_, i) => i).sort(() => Math.random() - 0.5);
+            state.selectedIdxList = pool.slice(0, 10);
+            state.creatorAnswers = [];
+            state.createStep = 0;
+            renderCreateQuestion();
+            showScreen('screen-create-quiz');
+        }
+
+        function renderCreateQuestion() {
+            const step = state.createStep;
+            const qObj = QUESTIONS[state.selectedIdxList[step]];
+            $('create-progress-text').textContent = `Soru ${step + 1} / 10`;
+            $('create-cat-badge').textContent = qObj.cat;
+            $('create-progress-bar').style.width = `${(step + 1) * 10}%`;
+            $('create-question-text').textContent = qObj.q;
+
+            const list = $('create-options-list');
+            list.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            qObj.opts.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'visual-option-card';
+                btn.innerHTML = `
+                    <div class="scene-frame">
+                        ${renderOptionScene(opt.scene, state.creatorAvatar)}
+                        <span class="option-badge-letter">${letters[i]}</span>
+                    </div>
+                    <div class="option-caption">${opt.text}</div>
+                `;
+                btn.addEventListener('click', () => {
+                    AudioEngine.chime();
+                    state.creatorAnswers[step] = i;
+                    state.createStep++;
+                    if (state.createStep < 10) renderCreateQuestion();
+                    else finishCreateQuiz();
+                });
+                list.appendChild(btn);
+            });
+        }
+
+        function swapCreateQuestion() {
+            const used = new Set(state.selectedIdxList);
+            const unused = QUESTIONS.map((_, i) => i).filter(i => !used.has(i));
+            if (unused.length === 0) { showToast('Havuzdaki tüm soruları gördün!', true); return; }
+            AudioEngine.sparkle();
+            state.selectedIdxList[state.createStep] = unused[Math.floor(Math.random() * unused.length)];
+            renderCreateQuestion();
+            showToast('Yeni görselli soru getirildi! ✨');
+        }
+
+        function finishCreateQuiz() {
+            const quizObj = {
+                id: Math.random().toString(36).substring(2, 8).toUpperCase(),
+                n: state.creatorName,
+                a: state.creatorAvatar,
+                q: state.selectedIdxList,
+                r: state.creatorAnswers
+            };
+            const encoded = toBase64Url(quizObj);
+            state.activeQuiz = quizObj;
+            state.activeQuizEncoded = encoded;
+            try { localStorage.setItem(STORAGE_QUIZ_KEY, JSON.stringify({ quiz: quizObj, encoded })); } catch (e) {}
+
+            openSharePanel();
+            AudioEngine.fanfare();
+            triggerFireworks(4);
+        }
+
+        function openSharePanel() {
+            $('share-creator-name').textContent = state.activeQuiz.n;
+            $('local-file-warning').classList.toggle('hidden', window.location.protocol !== 'file:');
+            renderPostcardInto('share-postcard-wrap');
+            showScreen('screen-share');
+        }
+
+        /* =========================================================
+           9. ARKADAŞ TESTİ ÇÖZME & ANINDA SONUÇ AKIŞI
+           ========================================================= */
+        function openFriendIntro(quizObj, encodedStr) {
+            state.activeQuiz = quizObj;
+            state.activeQuizEncoded = encodedStr;
+            state.friendName = '';
+            state.friendAvatar = 'reindeer';
+
+            $('friend-creator-avatar-wrap').innerHTML = renderStandaloneAvatarSVG(quizObj.a || 'santa', 74);
+            $('friend-creator-name').textContent = quizObj.n;
+            $('input-friend-name').value = '';
+            renderAvatarPicker('friend-avatar-grid', state.friendAvatar, id => state.friendAvatar = id);
+            showScreen('screen-friend-intro');
+        }
+
+        function startFriendQuiz() {
+            const name = $('input-friend-name').value.trim();
+            if (!name) {
+                AudioEngine.wrong();
+                showToast('Yarışa katılmak için adını yazmalısın! 🦌', true);
+                $('input-friend-name').focus();
+                return;
+            }
+            AudioEngine.sparkle();
+            state.friendName = name;
+            state.playStep = 0;
+            state.playScore = 0;
+            state.friendGuesses = [];
+            state.isAnswering = false;
+            renderFriendQuestion();
+            showScreen('screen-friend-quiz');
+        }
+
+        function renderFriendQuestion() {
+            const step = state.playStep;
+            const qObj = QUESTIONS[state.activeQuiz.q[step]] || QUESTIONS[0];
+
+            $('play-progress-text').textContent = `Soru ${step + 1} / 10`;
+            $('play-score-badge').textContent = `Skor: ${state.playScore}`;
+            $('play-progress-bar').style.width = `${(step + 1) * 10}%`;
+            $('play-owner-hint').textContent = `${state.activeQuiz.n} için tahminin:`;
+            $('play-question-text').textContent = qObj.q;
+
+            const fb = $('play-feedback-box');
+            fb.className = 'feedback-box hidden';
+
+            const list = $('play-options-list');
+            list.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            qObj.opts.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'visual-option-card';
+                // Soruyu çözerken test sahibinin avatarını sahnelerde göster!
+                btn.innerHTML = `
+                    <div class="scene-frame">
+                        ${renderOptionScene(opt.scene, state.activeQuiz.a || 'santa')}
+                        <span class="option-badge-letter">${letters[i]}</span>
+                    </div>
+                    <div class="option-caption">${opt.text}</div>
+                `;
+                btn.addEventListener('click', () => handleFriendGuess(i, btn, qObj));
+                list.appendChild(btn);
+            });
+        }
+
+        function handleFriendGuess(chosenIdx, clickedBtn, qObj) {
+            if (state.isAnswering) return;
+            state.isAnswering = true;
+            state.friendGuesses[state.playStep] = chosenIdx;
+
+            const correctIdx = state.activeQuiz.r[state.playStep];
+            const allBtns = $('play-options-list').querySelectorAll('button');
+            allBtns.forEach(b => b.disabled = true);
+
+            const fb = $('play-feedback-box');
+            fb.classList.remove('hidden');
+
+            if (chosenIdx === correctIdx) {
+                state.playScore++;
+                $('play-score-badge').textContent = `Skor: ${state.playScore}`;
+                clickedBtn.classList.add('opt-correct');
+                fb.classList.add('feedback-ok');
+                fb.textContent = CORRECT_MSGS[Math.floor(Math.random() * CORRECT_MSGS.length)];
+                AudioEngine.correct();
+            } else {
+                clickedBtn.classList.add('opt-wrong');
+                if (allBtns[correctIdx]) allBtns[correctIdx].classList.add('opt-correct');
+                fb.classList.add('feedback-no');
+                fb.innerHTML = `${WRONG_MSGS[Math.floor(Math.random() * WRONG_MSGS.length)]}<div style="font-size:12px; color:#fde68a; margin-top:4px;">Doğru cevap: <strong>${qObj.opts[correctIdx].text}</strong></div>`;
+                AudioEngine.wrong();
+            }
+
+            setTimeout(() => {
+                state.playStep++;
+                state.isAnswering = false;
+                if (state.playStep < 10) renderFriendQuestion();
+                else finishFriendQuiz();
+            }, 1350);
+        }
+
+        function finishFriendQuiz() {
+            const score = state.playScore;
+            const rank = getFriendshipRank(score);
+
+            // Arkadaşın skorunu anında yerel panoya ekle ve kartpostalı çiz
+            addFriendToBoard(state.activeQuiz.id, {
+                n: state.friendName,
+                a: state.friendAvatar,
+                s: score
+            });
+
+            $('res-emoji').textContent = rank.emoji;
+            $('res-title').textContent = rank.title;
+            $('res-score').textContent = score;
+            $('res-percent').textContent = `(%${score * 10})`;
+            $('res-comment').textContent = rank.comment;
+            $('comp-owner-name').textContent = state.activeQuiz.n;
+
+            renderPostcardInto('result-postcard-wrap');
+
+            // 10 Soruluk Cevap Karşılaştırması
+            const compList = $('comparison-list');
+            compList.innerHTML = '';
+            state.activeQuiz.q.forEach((qIdx, step) => {
+                const qObj = QUESTIONS[qIdx] || QUESTIONS[0];
+                const gIdx = state.friendGuesses[step];
+                const rIdx = state.activeQuiz.r[step];
+                const isOk = gIdx === rIdx;
+
+                const div = document.createElement('div');
+                div.className = 'comp-item ' + (isOk ? 'ok' : 'no');
+                div.innerHTML = `
+                    <div class="comp-q">
+                        <span>${step + 1}. ${qObj.q}</span>
+                        <span>${isOk ? '✅' : '❌'}</span>
+                    </div>
+                    <div class="comp-meta">
+                        <span>Senin tahminin: <strong style="color:${isOk ? '#6ee7b7' : '#fca5a5'};">${qObj.opts[gIdx]?.text || '-'}</strong></span>
+                        ${!isOk ? `<span>${escapeHtml(state.activeQuiz.n)}'ın seçimi: <strong style="color:#fde68a;">${qObj.opts[rIdx]?.text || '-'}</strong></span>` : ''}
+                    </div>
+                `;
+                compList.appendChild(div);
+            });
+
+            showScreen('screen-friend-result');
+            AudioEngine.fanfare();
+            triggerFireworks(score >= 7 ? 7 : 4);
+        }
+
+        /* =========================================================
+           10. OLAY DİNLEYİCİLERİ
+           ========================================================= */
+        $('btn-music-toggle').addEventListener('click', () => {
+            AudioEngine.musicEnabled = !AudioEngine.musicEnabled;
+            $('music-label').textContent = AudioEngine.musicEnabled ? 'Müzik: Açık' : 'Müzik: Kapalı';
+            $('btn-music-toggle').classList.toggle('off', !AudioEngine.musicEnabled);
+            if (AudioEngine.musicEnabled) AudioEngine.startMusic();
+            else AudioEngine.stopMusic();
+        });
+
+        $('btn-sfx-toggle').addEventListener('click', () => {
+            AudioEngine.sfxEnabled = !AudioEngine.sfxEnabled;
+            $('sfx-icon').textContent = AudioEngine.sfxEnabled ? '🔊' : '🔇';
+            $('sfx-label').textContent = AudioEngine.sfxEnabled ? 'Efekt: Açık' : 'Efekt: Kapalı';
+            $('btn-sfx-toggle').classList.toggle('off', !AudioEngine.sfxEnabled);
+            if (AudioEngine.sfxEnabled) AudioEngine.chime();
+        });
+
+        $('btn-home-logo').addEventListener('click', () => showScreen('screen-home'));
+        $('btn-start-create').addEventListener('click', openCreateProfile);
+        $('btn-back-home').addEventListener('click', () => showScreen('screen-home'));
+        $('btn-begin-create-quiz').addEventListener('click', startCreateQuestions);
+        $('btn-swap-question').addEventListener('click', swapCreateQuestion);
+        $('btn-open-my-saved-quiz').addEventListener('click', () => { AudioEngine.chime(); openSharePanel(); });
+
+        $('btn-copy-link').addEventListener('click', () => {
+            AudioEngine.chime();
+            copyText(`${getBaseUrl()}?test=${state.activeQuizEncoded}`, 'Test linki kopyalandı! Arkadaşlarına gönder 🎁');
+        });
+        $('btn-share-wa').addEventListener('click', () => {
+            AudioEngine.chime();
+            const url = `${getBaseUrl()}?test=${state.activeQuizEncoded}`;
+            const msg = `🎄 Yılbaşı Özel Dostluk Testi! Bakalım beni (${state.activeQuiz.n}) ne kadar tanıyorsun? 10 görselli soruda tahmin et, Noel Baba'nın Gökyüzü Yarışı kartpostalında yerini al! 🛷👇\n${url}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        });
+        $('btn-preview-friend').addEventListener('click', () => {
+            AudioEngine.chime();
+            openFriendIntro(state.activeQuiz, state.activeQuizEncoded);
+        });
+
+        $('btn-share-add-sample').addEventListener('click', () => addSampleFriendAndRefresh('share-postcard-wrap'));
+        $('btn-share-download-png').addEventListener('click', () => downloadPostcardPNG('share-postcard-wrap'));
+
+        $('btn-start-friend-quiz').addEventListener('click', startFriendQuiz);
+        $('btn-res-add-sample').addEventListener('click', () => addSampleFriendAndRefresh('result-postcard-wrap'));
+        $('btn-res-download-png').addEventListener('click', () => downloadPostcardPNG('result-postcard-wrap'));
+
+        $('btn-share-res-wa').addEventListener('click', () => {
+            AudioEngine.chime();
+            const rank = getFriendshipRank(state.playScore);
+            const msg = `🎄 ${state.activeQuiz.n}'ın Yılbaşı Dostluk Testini çözdüm! Skorum: ${state.playScore}/10 (%${state.playScore * 10}) — ${rank.emoji} ${rank.title}! 🛷✨`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        });
+        $('btn-copy-res-text').addEventListener('click', () => {
+            AudioEngine.chime();
+            const rank = getFriendshipRank(state.playScore);
+            copyText(`🎄 ${state.activeQuiz.n}'ın Yılbaşı Dostluk Testi Skorum: ${state.playScore}/10 — ${rank.emoji} ${rank.title}`, 'Sonuç metni kopyalandı! 📋');
+        });
+        $('btn-create-own-after').addEventListener('click', openCreateProfile);
+
+        /* =========================================================
+           11. GÖRSEL EFEKTLER: IŞIKLAR, KAR & HAVAİ FİŞEK
+           ========================================================= */
+        const snowCanvas = $('snow-canvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        const fwCanvas = $('fireworks-canvas');
+        const fwCtx = fwCanvas.getContext('2d');
+        let flakes = [], particles = [], fwActive = false;
+
+        function buildLights() {
+            const ul = $('fairy-lights');
+            const n = Math.ceil(window.innerWidth / 44) + 2;
+            ul.innerHTML = '';
+            for (let i = 0; i < n; i++) ul.appendChild(document.createElement('li'));
+        }
+
+        function resizeAll() {
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+            fwCanvas.width = window.innerWidth;
+            fwCanvas.height = window.innerHeight;
+            buildLights();
+        }
+
+        function initSnow() {
+            flakes = [];
+            const count = Math.min(100, Math.floor(window.innerWidth / 11));
+            for (let i = 0; i < count; i++) {
+                flakes.push({
+                    x: Math.random() * snowCanvas.width,
+                    y: Math.random() * snowCanvas.height,
+                    r: Math.random() * 3 + 1,
+                    vy: Math.random() * 1.1 + 0.4,
+                    vx: Math.random() * 0.5 - 0.25,
+                    a: Math.random() * 0.65 + 0.25
+                });
+            }
+        }
+
+        function drawSnow() {
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            for (const f of flakes) {
+                f.y += f.vy;
+                f.x += f.vx + Math.sin(f.y * 0.01) * 0.28;
+                if (f.y > snowCanvas.height) { f.y = -4; f.x = Math.random() * snowCanvas.width; }
+                if (f.x > snowCanvas.width) f.x = 0;
+                if (f.x < 0) f.x = snowCanvas.width;
+                snowCtx.beginPath();
+                snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                snowCtx.fillStyle = `rgba(255,255,255,${f.a})`;
+                snowCtx.fill();
+            }
+            requestAnimationFrame(drawSnow);
+        }
+
+        function triggerFireworks(bursts = 4) {
+            const colors = ['#fbbf24', '#ef4444', '#10b981', '#38bdf8', '#f472b6', '#ffffff'];
+            for (let b = 0; b < bursts; b++) {
+                setTimeout(() => {
+                    AudioEngine.pop();
+                    const cx = fwCanvas.width * (0.18 + Math.random() * 0.64);
+                    const cy = fwCanvas.height * (0.12 + Math.random() * 0.42);
+                    for (let i = 0; i < 38; i++) {
+                        const ang = (Math.PI * 2 * i) / 38 + Math.random() * 0.2;
+                        const spd = Math.random() * 4.8 + 1.8;
+                        particles.push({
+                            x: cx, y: cy,
+                            vx: Math.cos(ang) * spd,
+                            vy: Math.sin(ang) * spd,
+                            alpha: 1,
+                            decay: 0.014 + Math.random() * 0.015,
+                            color: colors[Math.floor(Math.random() * colors.length)],
+                            size: Math.random() * 3.2 + 1.8
+                        });
+                    }
+                    if (!fwActive) { fwActive = true; drawFireworks(); }
+                }, b * 320);
+            }
+        }
+
+        function drawFireworks() {
+            fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx; p.y += p.vy; p.vy += 0.065; p.alpha -= p.decay;
+                if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+                fwCtx.globalAlpha = p.alpha;
+                fwCtx.fillStyle = p.color;
+                fwCtx.beginPath();
+                fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                fwCtx.fill();
+            }
+            fwCtx.globalAlpha = 1;
+            if (particles.length > 0) requestAnimationFrame(drawFireworks);
+            else fwActive = false;
+        }
+
+        /* =========================================================
+           12. BAŞLANGIÇ & URL YÖNLENDİRMESİ (?test=...)
+           ========================================================= */
+        function boot() {
+            resizeAll();
+            initSnow();
+            drawSnow();
+            window.addEventListener('resize', () => { resizeAll(); initSnow(); });
+
+            let savedData = null;
+            try {
+                const raw = localStorage.getItem(STORAGE_QUIZ_KEY);
+                if (raw) savedData = JSON.parse(raw);
+            } catch (e) {}
+
+            if (savedData && savedData.quiz) {
+                state.activeQuiz = savedData.quiz;
+                state.activeQuizEncoded = savedData.encoded;
+                $('saved-quiz-shortcut').classList.remove('hidden');
+            }
+
+            const params = new URLSearchParams(window.location.search);
+            const testParam = params.get('test');
+            if (testParam) {
+                const qData = fromBase64Url(testParam);
+                if (qData && qData.n && Array.isArray(qData.q) && Array.isArray(qData.r)) {
+                    openFriendIntro(qData, testParam);
+                    return;
+                }
+            }
+            showScreen('screen-home');
+        }
+
+        window.onload = boot;
+    })();
+    </script>
+</body>
+</html>
