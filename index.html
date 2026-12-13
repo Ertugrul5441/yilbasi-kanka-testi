@@ -1703,23 +1703,6 @@
                     `;
                     break;
 
-                case 'shopping_street':
-                    content = `
-                        <rect width="320" height="190" fill="#10253f"/>
-                        <rect x="0" y="144" width="320" height="46" fill="#cbd5e1"/>
-                        <!-- Işıklı Mağaza Vitrinleri -->
-                        <rect x="14" y="34" width="106" height="110" rx="4" fill="#7c2d12" stroke="#fbbf24" stroke-width="2"/>
-                        <rect x="24" y="52" width="86" height="62" rx="3" fill="#fef08a" opacity="0.85"/>
-                        <text x="67" y="46" text-anchor="middle" fill="#fde047" font-family="Fredoka" font-size="10" font-weight="700">BUTİK ✨</text>
-                        <rect x="218" y="40" width="90" height="104" rx="4" fill="#1e3a5f" stroke="#38bdf8" stroke-width="2"/>
-                        <rect x="228" y="58" width="70" height="56" rx="3" fill="#bae6fd" opacity="0.75"/>
-                        <!-- Geyik & Renkli Alışveriş Poşetleri + Köpek -->
-                        ${renderDeerChar(charId, 162, 94, 0.9, { pose: 'full', outfit: 'coat', expr: 'excited' })}
-                        <rect x="118" y="122" width="22" height="26" rx="3" fill="#ef4444"/><rect x="184" y="124" width="22" height="24" rx="3" fill="#10b981"/>
-                        ${drawCuteDog(64, 152, 0.85)}
-                    `;
-                    break;
-
                 case 'party_friends':
                     content = `
                         <rect width="320" height="190" fill="#241338"/>
@@ -2574,6 +2557,43 @@
                 renderLeaderboardInto('result-leaderboard-list', false, state.friendName);
             }
         }
+
+        /* =========================================================
+           7. HTML GÜVENLİĞİ, 10 EVLİK KÖY SEVİYELERİ & NOEL BABA HARİTASI
+           ========================================================= */
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        const HOUSE_LEVELS = [
+            { score: 0,  emoji: '⛄', name: 'Yeni Tanışık Durağı',  comment: 'Harika bir başlangıç! Yeni yılda birlikte kahve içip birbirinizi daha yakından tanıma zamanı! ☕✨' },
+            { score: 1,  emoji: '🕯️', name: 'Tatlı Tanıdık Evi',   comment: 'İlk kıvılcım çaktı! Önümüzdeki yıl güzel anılar biriktirmeye hazırsınız! 🎄' },
+            { score: 2,  emoji: '☕', name: 'Hoş Sohbet Evi',       comment: 'Muhabbetiniz tatlı, bir iki yılbaşı akşamı daha geçirseniz tamamdır! 😊' },
+            { score: 3,  emoji: '🧤', name: 'İyi Arkadaş Evi',      comment: 'Temel alışkanlıklarını yakalamışsın, dostluk ısınmaya başladı! 🔥' },
+            { score: 4,  emoji: '🧣', name: 'Samimi Arkadaş Evi',   comment: 'Güzel detaylar biliyorsun! Birlikte vakit geçirmekten keyif alan harika bir ikilisiniz! 🎁' },
+            { score: 5,  emoji: '🏠', name: 'Yakın Arkadaş Evi',    comment: 'Yarıyı geçtin! Onun günlük rutinlerini ve zevklerini gayet iyi tanıyorsun! ⭐' },
+            { score: 6,  emoji: '🏡', name: 'Kanka Evi',            comment: 'Resmen Kanka Evi’ne yerleştin! Bir bakışta ne istediğini anlayan o kişi sensin! 😎🎄' },
+            { score: 7,  emoji: '🎉', name: 'Has Kanka Evi',        comment: 'Has Kanka seviyesi! Çoğu detayda tam isabet, bu dostluk çok sağlam! 💪✨' },
+            { score: 8,  emoji: '🌟', name: 'En Yakın Arkadaş Evi', comment: 'İnanılmaz! En Yakın Arkadaş Evi’ne ulaştın, onun dünyasını avucunun içi gibi biliyorsun! 💛' },
+            { score: 9,  emoji: '💖', name: 'Can Dostu Evi',        comment: 'Neredeyse kusursuz! Can Dostu Evi’nin baş köşesi senin, her zaman sırtını yaslayabileceği kişisin! 🥂' },
+            { score: 10, emoji: '🏰', name: 'Öz Kardeş Şatosu',     comment: '10/10 EFSANE! Öz Kardeş Şatosu’nun anahtarı senin! Zihin okuyorsun resmen! 👑🎅🎆' }
+        ];
+
+        function getFriendshipRank(score) {
+            const idx = Math.max(0, Math.min(10, Number(score) || 0));
+            const lvl = HOUSE_LEVELS[idx];
+            return {
+                emoji: lvl.emoji,
+                title: `${idx}. Ev: ${lvl.name}`,
+                comment: lvl.comment
+            };
+        }
+
         function renderMiniSantaSVG(x, y, name, score, isCurrentPlayer = false) {
             const safeName = escapeHtml(name.length > 9 ? name.slice(0, 9) + '…' : name);
             const aura = isCurrentPlayer
@@ -3265,10 +3285,6 @@
         $('btn-preview-friend').addEventListener('click', () => {
             AudioEngine.chime();
             openFriendIntro(state.activeQuiz, state.activeQuizEncoded, true);
-        });
-        $('btn-preview-friend').addEventListener('click', () => {
-            AudioEngine.chime();
-            openFriendIntro(state.activeQuiz, state.activeQuizEncoded);
         });
 
         $('btn-share-add-sample').addEventListener('click', () => addSampleFriendAndRefresh('share-postcard-wrap'));
